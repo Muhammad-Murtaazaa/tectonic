@@ -1,0 +1,318 @@
+{
+ "generated_by": "v3 auxiliary cleanup 2026-12-25 (rows fetched 2026-12-25 by aux-fetch.ts / stream H; provenance preserved from former auxiliary/manifest.json + manifest-extra.json)",
+ "v3_classification_date": "2026-12-25",
+ "scope": "EXCLUDED from training. Nothing in this directory is SFT data; do not merge into training mixes. Rows keep source+licence tags and meta.v3_status=\"excluded\" with meta.exclusion_reason.",
+ "function_calling_rows": 0,
+ "function_mix_note": "Function-calling train-ready rows are 319 total in ../auxiliary/function-calling.jsonl (Hermes 150 + Glaive 82 + ToolACE 87 = 6.4% of core 5000). No-call rows (81) and When2Call (100) here are excluded and do not count.",
+ "total_rows": 3162,
+ "datasets": [
+  {
+   "key": "taskmaster",
+   "name": "Taskmaster-2",
+   "status": "excluded",
+   "source_url": "https://github.com/google-research-datasets/Taskmaster/tree/master/TM-2-2020",
+   "licence": "CC-BY-4.0",
+   "attribution": "Google Taskmaster-2, CC BY 4.0 (Byrne, Krishnamoorthi, Ganesh, Dubey, Kim & Cedilnik, Google LLC). Sampled domains: food-ordering + music (smallest files; dialogue mechanics only).",
+   "fetch_date": "2026-12-25",
+   "aux_task": "onboarding-aux",
+   "file": "taskmaster-dialogues.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "fetched": 300,
+   "kept": 0,
+   "dropped": {},
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://raw.githubusercontent.com/google-research-datasets/Taskmaster/master/TM-2-2020/data/food-ordering.json + https://raw.githubusercontent.com/google-research-datasets/Taskmaster/master/TM-2-2020/data/music.json",
+   "notes": "Canonical GitHub files (HF script dataset has no rows API). Domain dialogues available: {\"food-ordering\":1050,\"music\":1603}; stride-sampled up to 600/domain, presented in chunks until cap. Other domains not fetched (19-23 MB each, off-topic).",
+   "v3_status": "excluded",
+   "rows": 300,
+   "exclusion_reason": "false-claim: system prompt frames food-ordering/music dialogues as Tectonic onboarding with a business owner; content does not match the claim"
+  },
+  {
+   "key": "banking77",
+   "name": "Banking77 (PolyAI)",
+   "status": "excluded",
+   "v3_status": "excluded",
+   "source_url": "https://huggingface.co/datasets/PolyAI/banking77",
+   "licence": "CC BY 4.0",
+   "attribution": "PolyAI Banking77, CC BY 4.0",
+   "fetch_date": "2026-12-25",
+   "file": "extra-banking77.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "exclusion_reason": "generic consumer-banking intent classification, not SME/ERP language; excluded from v3 training",
+   "fetched": 1000,
+   "kept": 0,
+   "rows": 199,
+   "dropped": {},
+   "revision": "1846984189f2 (HF sha prefix, checked 2026-12-25)",
+   "sampling": "10 pages of 100 spread over train (offsets 0..9000 step 1000), round-robin by intent label to 200"
+  },
+  {
+   "key": "clinc",
+   "name": "CLINC150 / CLINC-OOS (plus config)",
+   "status": "excluded",
+   "v3_status": "excluded",
+   "source_url": "https://huggingface.co/datasets/clinc/clinc_oos",
+   "licence": "CC BY 3.0",
+   "attribution": "CLINC150 (Larson et al.), CC BY 3.0",
+   "fetch_date": "2026-12-25",
+   "file": "extra-clinc-oos.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "exclusion_reason": "generic assistant intent/out-of-scope classification, not SME/ERP language; excluded from v3 training",
+   "fetched": 1000,
+   "kept": 0,
+   "rows": 200,
+   "dropped": {},
+   "revision": "155b9c710419 (HF sha prefix)",
+   "sampling": "10 pages spread over plus/train, round-robin by intent to 200 (includes oos)"
+  },
+  {
+   "key": "when2call",
+   "name": "NVIDIA When2Call (train_sft, no-call rows only)",
+   "status": "excluded",
+   "v3_status": "excluded",
+   "source_url": "https://huggingface.co/datasets/nvidia/When2Call",
+   "licence": "CC BY 4.0",
+   "attribution": "NVIDIA When2Call, CC BY 4.0",
+   "fetch_date": "2026-12-25",
+   "file": "extra-when2call-nocall.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "exclusion_reason": "mislabelled: plain replies labelled when-not-to-call/function-mix; dropped from training and does not count toward function-calling rows",
+   "fetched": 500,
+   "kept": 0,
+   "rows": 100,
+   "dropped": {
+    "scrub_url": 5,
+    "scrub_email": 3,
+    "scrub_phone_like": 3,
+    "scrub_iban_like": 1
+   },
+   "revision": "0582f7749df6 (HF sha prefix)",
+   "sampling": "5 pages spread over train_sft, plain-reply (no tool call) rows only, stride to 100"
+  },
+  {
+   "key": "uci-wholesale",
+   "name": "UCI Wholesale customers",
+   "status": "excluded",
+   "v3_status": "excluded",
+   "source_url": "https://archive.ics.uci.edu/dataset/292/wholesale+customers",
+   "licence": "CC BY 4.0",
+   "attribution": "Cardoso, M. (2013). Wholesale customers [Dataset]. UCI Machine Learning Repository. DOI 10.24432/C5030X",
+   "fetch_date": "2026-12-25",
+   "file": "extra-uci-wholesale.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "exclusion_reason": "channel/region label prediction from spend profile, off-task and label-leakage-prone; excluded from v3 training",
+   "fetched": 440,
+   "kept": 0,
+   "rows": 200,
+   "dropped": {},
+   "revision": "UCI id 292, DOI 10.24432/C5030X, data.csv via UCI static API",
+   "sampling": "stride over 440 to 200; channel/region are source labels, total/top computed deterministically"
+  },
+  {
+   "key": "uci-ai4i",
+   "name": "UCI AI4I 2020 Predictive Maintenance (synthetic)",
+   "status": "excluded",
+   "v3_status": "excluded",
+   "source_url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+   "licence": "CC BY 4.0",
+   "attribution": "AI4I 2020 Predictive Maintenance Dataset [Dataset]. (2020). UCI Machine Learning Repository. DOI 10.24432/C5HS5C",
+   "fetch_date": "2026-12-25",
+   "file": "extra-uci-ai4i-maintenance.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "exclusion_reason": "synthetic predictive-maintenance failure labels, off-task for ERP builder/onboarding; excluded from v3 training",
+   "fetched": 10000,
+   "kept": 0,
+   "rows": 200,
+   "dropped": {},
+   "revision": "UCI id 601, DOI 10.24432/C5HS5C, data.csv via UCI static API",
+   "sampling": "stratified: 50 of 339 failure rows + 150 non-failure, stride within stratum (failures oversampled vs 3.4% base rate)"
+  },
+  {
+   "key": "massive-remainder",
+   "name": "MASSIVE ur-PK",
+   "status": "excluded",
+   "source_url": "https://huggingface.co/datasets/AmazonScience/massive",
+   "licence": "CC-BY-4.0",
+   "attribution": "Amazon MASSIVE (ur-PK), CC BY 4.0. Cite FitzGerald et al. 2022. Text MASSIVE only — not Speech-MASSIVE (CC BY-NC-SA).",
+   "fetch_date": "2026-12-25",
+   "aux_task": "onboarding-aux",
+   "file": "massive-urdu-remainder.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "fetched": 1100,
+   "kept": 0,
+   "dropped": {
+    "duplicate_auxiliary": 2,
+    "over_cap": 298
+   },
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz",
+   "revision": "ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740",
+   "notes": "Official S3 tarball (40 MB) downloaded once; only 1.1/data/ur-PK.jsonl extracted. ur-PK rows in file: 16521, train partition: 11514, stride-sampled 1100. HF rows API does not serve this script dataset, hence the official tarball.",
+   "v3_status": "excluded",
+   "rows": 720,
+   "exclusion_reason": "over v3 cap: MASSIVE Urdu slice capped at 200 train-ready rows (system prompt corrected here too, so the false small-business-owner framing does not survive anywhere)"
+  },
+  {
+   "key": "aya-remainder",
+   "name": "Aya dataset — Urdu subset",
+   "status": "excluded",
+   "source_url": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+   "licence": "Apache-2.0",
+   "attribution": "Cohere Labs Aya Dataset (Urdu subset, language_code=urd), Apache-2.0. Cite Singh et al. 2024, arXiv:2402.06619. Dataset only — Aya models are CC-BY-NC and were not used. Demographics config excluded; annotator user_id not carried into rows.",
+   "fetch_date": "2026-12-25",
+   "aux_task": "urdu-sft",
+   "file": "aya-urdu-remainder.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "fetched": 600,
+   "kept": 0,
+   "dropped": {
+    "aux_invalid:assistant_too_long": 12,
+    "aux_invalid:row_too_long": 8,
+    "duplicate_auxiliary": 34,
+    "non_urdu_script": 18,
+    "over_cap": 28
+   },
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs/aya_dataset&where=%22language_code%22%3D'urd'",
+   "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+   "notes": "Urdu rows total: 654 (original-annotations: 439); sampled from all Urdu (originals too few), strided pages.",
+   "extra": {
+    "urdu_total": 654,
+    "urdu_original_annotations": 439
+   },
+   "v3_status": "excluded",
+   "rows": 400,
+   "exclusion_reason": "over v3 cap: Aya Urdu slice capped at 250 train-ready rows"
+  },
+  {
+   "key": "tatoeba-remainder",
+   "name": "Tatoeba en-ur (OPUS v2023-04-12)",
+   "status": "excluded",
+   "v3_status": "excluded",
+   "source_url": "https://opus.nlpl.eu/datasets/Tatoeba?pair=en&ur",
+   "licence": "CC BY 2.0 FR",
+   "attribution": "Tatoeba contributors via OPUS, CC BY 2.0 FR (author attribution per Tatoeba terms; sentence-level authors not in OPUS package)",
+   "fetch_date": "2026-12-25",
+   "file": "extra-tatoeba-en-ur-remainder.jsonl",
+   "training_use": "excluded-from-training (v3)",
+   "exclusion_reason": "over v3 cap: Tatoeba en-ur slice capped at 150 train-ready rows",
+   "fetched": 1670,
+   "kept": 0,
+   "rows": 240,
+   "revision": "OPUS Tatoeba v2023-04-12, en-ur Moses package",
+   "sampling": "stride 5 over filtered pairs, alternating direction"
+  },
+  {
+   "key": "retail",
+   "name": "Online Retail II (UCI 502) — aggregated invoice sample",
+   "status": "excluded",
+   "source_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+   "licence": "CC-BY-4.0",
+   "attribution": "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D — CC BY 4.0. UK 2009-2011 gift-ware retailer; sampled invoice windows aggregated to invoice rows, customer IDs dropped, not Pakistani data.",
+   "fetch_date": "2026-12-25",
+   "aux_task": "retail-sample",
+   "file": "online-retail-invoices.jsonl",
+   "training_use": "excluded-from-training (v3) — demo/testing only, never SFT",
+   "fetched": 15400,
+   "kept": 0,
+   "dropped": {
+    "aux_invalid:row_too_long": 59,
+    "cancelled_invoice": 114,
+    "over_cap": 162
+   },
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+   "notes": "Official UCI zip (45 MB) -> xlsx sheet 1 (Year 2009-2010, 525461 lines). 70 strided windows x 220 contiguous lines sampled (15400 lines), aggregated to 835 invoices, capped at 500 kept. Sheet 2 (2010-2011) not sampled.",
+   "extra": {
+    "sheet1_lines": 525461,
+    "windows": 70,
+    "window_lines": 220,
+    "invoices_in_sample": 835
+   },
+   "v3_status": "excluded",
+   "rows": 500,
+   "exclusion_reason": "demo-only: UK 2009-2011 retail sample for demo/testing seed data, never SFT (online-retail-seed.json alongside, same status)"
+  },
+  {
+   "key": "function-nocall",
+   "name": "Glaive/ToolACE no-call question-kind rows",
+   "status": "excluded",
+   "v31_status": "excluded",
+   "file": "function-calling-nocall.jsonl",
+   "rows": 81,
+   "kept": 0,
+   "training_use": "excluded-from-training (v3.1)",
+   "exclusion_reason": "no-call rows in change-agent {\"kind\":\"question\"} format; 51/81 contain no question (haiku/dplyr junk) — teaches question kind can hold any text"
+  },
+  {
+   "key": "cord-ungrounded",
+   "name": "CORD v2 ungrounded rows",
+   "status": "excluded",
+   "v31_status": "excluded",
+   "file": "cord-ungrounded.jsonl",
+   "rows": 22,
+   "kept": 0,
+   "training_use": "excluded-from-training (v3.1)",
+   "exclusion_reason": "answer value(s) not present in receipt text (word-order scramble/bad source value)"
+  }
+ ],
+ "files": {
+  "aya-urdu-remainder.jsonl": {
+   "rows": 400,
+   "sha256": "3c1181871aa9b04991daf05cfe294501b986502a50540367594bc75deca0d85f"
+  },
+  "cord-ungrounded.jsonl": {
+   "rows": 22,
+   "sha256": "c24a540c65aaa4394dabf2a361c1a1394921a093fc6b3dadb50b8ae7a88bbde9"
+  },
+  "extra-banking77.jsonl": {
+   "rows": 199,
+   "sha256": "b62f0447c620abba410141506fdd3157c5463bbb8a0b6ea968561ad37387e859"
+  },
+  "extra-clinc-oos.jsonl": {
+   "rows": 200,
+   "sha256": "c214432ebbab69663ee4d87a3d5a0ec4455ca32b606b20c129aee6bf4e4740fb"
+  },
+  "extra-tatoeba-en-ur-remainder.jsonl": {
+   "rows": 240,
+   "sha256": "67b1ca9fa4c86846cd762fffcefb7a83a41e3b0e1da9cdfd130361d86f5c465c"
+  },
+  "extra-uci-ai4i-maintenance.jsonl": {
+   "rows": 200,
+   "sha256": "13a75b3d43019782c9a7d82825390bd91a016763ca12bdba6436ec990ff7163f"
+  },
+  "extra-uci-wholesale.jsonl": {
+   "rows": 200,
+   "sha256": "4cde3d261bc1559942710a48bdb58f39d4aec11c7b66c437be8fef7dcb8ddc60"
+  },
+  "extra-when2call-nocall.jsonl": {
+   "rows": 100,
+   "sha256": "c8a36a768ee49ff9f36eaf829b5f9a309f7c00bcb3fbd6ed03451b713f89ace8"
+  },
+  "function-calling-nocall.jsonl": {
+   "rows": 81,
+   "sha256": "c1ed6d3e16b793c4dbc5d3d11739e3f29d463fc5a37bd7e42d1c2e134e6f4bc3"
+  },
+  "massive-urdu-remainder.jsonl": {
+   "rows": 720,
+   "sha256": "e95e2353e21b039d30c531f713b42a5902534f0272caef4a984c718095dc7bb8"
+  },
+  "online-retail-invoices.jsonl": {
+   "rows": 500,
+   "sha256": "ce341107becc2e14c77735a043c6636ba0f8fb89db788d043276046f1a803407"
+  },
+  "online-retail-seed.json": {
+   "rows": 0,
+   "sha256": "0e49fdad4dd339e8f6fc465596dae5d6739977a23c2f87ae41cc3d7664fe1f77"
+  },
+  "taskmaster-dialogues.jsonl": {
+   "rows": 300,
+   "sha256": "a87f1f8efca66e57b1bb632aca2db7eff1cda6cacade957174a6f054bd0a36c6"
+  }
+ },
+ "v31_cleanup": "2026-12-26: +81 no-call, +22 CORD ungrounded, +360 onboard-aux trim remainder."
+}
