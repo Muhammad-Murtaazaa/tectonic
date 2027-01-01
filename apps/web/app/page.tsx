@@ -3,13 +3,13 @@
 import './landing.css';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { ThemeToggle } from './landing-theme';
-import { Blobby } from '@tectonic/ui';
+import { Blobby, type BlobbyHandle } from '@tectonic/ui';
 import {
   ArrowRight, Briefcase, Building2, Calculator, ChartColumn, Check, ChevronDown,
   CircleCheck, Factory, Globe, Headset, History, Languages, Lock, MessagesSquare,
-  Package, Receipt, RotateCcw, ShieldCheck, ShoppingCart, Sparkles, SquareKanban,
+  Menu, Package, Receipt, RotateCcw, ShieldCheck, ShoppingCart, Sparkles, SquareKanban,
   Truck, Users, Wallet, Workflow, X,
 } from 'lucide-react';
 
@@ -69,6 +69,60 @@ const BUILD_STEPS = [
   { label: 'Purchasing & approvals', status: 'Testing', tone: 'running' },
   { label: 'Finance & ledger', status: 'Queued', tone: 'todo' },
 ] as const;
+
+type StepTone = 'done' | 'running' | 'todo';
+const STEP_LABEL: Record<StepTone, string> = { done: 'Ready', running: 'Testing', todo: 'Queued' };
+const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** The hero card builds an ERP on a loop: each module goes Queued → Testing → Ready, then Blobby celebrates. */
+function LiveBuild() {
+  // tick 0..8: module i is testing at tick 2i+1 and ready from 2i+2; 8 = all ready
+  const [tick, setTick] = useState(5); // first paint matches the old still: two ready, one testing
+  const blobby = useRef<BlobbyHandle>(null);
+  useEffect(() => {
+    if (reducedMotion()) return;
+    const iv = setInterval(() => setTick((t) => (t >= 10 ? 0 : t + 1)), 1100);
+    return () => clearInterval(iv);
+  }, []);
+  useEffect(() => { if (tick === 8) blobby.current?.trick('backflip'); }, [tick]);
+  const tone = (i: number): StepTone => (Math.min(tick, 8) >= 2 * i + 2 ? 'done' : Math.min(tick, 8) === 2 * i + 1 ? 'running' : 'todo');
+  const done = tick >= 8;
+  return (
+    <div className="ld-build" role="group" aria-label="Example live build">
+      <div className="ld-build-head">
+        <Blobby ref={blobby} size={56} mood={done ? 'success' : 'working'} interactive={false} followPointer={false}
+          sleepAfterMs={null} label={done ? 'Blobby: your ERP is ready' : 'Blobby building an ERP'} />
+        <div>
+          <b>{done ? 'Your ERP is ready' : 'Building your ERP'}</b>
+          <span>{done ? 'Four modules, tested and connected' : 'From your description, step by step'}</span>
+        </div>
+        <span className="ld-live"><i />Live build</span>
+      </div>
+      <ul className="ld-steps">
+        {BUILD_STEPS.map((s, i) => {
+          const t = tone(i);
+          return (
+            <li key={s.label} className={`is-${t}`}>
+              <span className={`ld-step-ic ${t === 'done' ? 'is-done' : t === 'running' ? 'is-running' : ''}`}>
+                {t === 'done'
+                  ? <Check aria-hidden="true" focusable="false" size={14} strokeWidth={2.5} />
+                  : t === 'running'
+                    ? <Workflow aria-hidden="true" focusable="false" size={14} strokeWidth={2} />
+                    : <span aria-hidden="true">·</span>}
+              </span>
+              {s.label}
+              <span className={`st ${t}`}>{STEP_LABEL[t]}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="ld-build-foot">
+        <ShieldCheck aria-hidden="true" focusable="false" size={17} strokeWidth={1.5} />
+        Every module passes schema, rule and dry-run checks before it goes live.
+      </div>
+    </div>
+  );
+}
 
 const MODULES = [
   { icon: Receipt, name: 'Sales & invoicing', text: 'Quotes, orders, deliveries, invoices and receipts.', tag: 'At launch' },
@@ -154,8 +208,28 @@ const FAQ = [
 
 export default function LandingPage() {
   const [cur, setCur] = useState<'PKR' | 'USD'>('PKR');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // Sections fade up as they scroll into view. Content stays visible without JS or with reduced motion.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || reducedMotion() || !('IntersectionObserver' in window)) return;
+    const els = [...root.querySelectorAll<HTMLElement>('[data-reveal]')];
+    root.classList.add('ld-js');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
   return (
-    <div className="ld">
+    <div className="ld" ref={rootRef}>
       <a className="ld-skip" href="#main">Skip to main content</a>
       <div className="ld-announce">
         <span>Founding access opens in small cohorts. Founding businesses keep 30% off for life.</span>
@@ -177,8 +251,23 @@ export default function LandingPage() {
             <ThemeToggle />
             <Link href="/sign-in" className="ld-signin">Sign in</Link>
             <Link href="/onboarding" className="ld-btn ld-btn-ghost ld-btn-sm">Start building</Link>
+            <button type="button" className="ld-menu-btn" aria-expanded={menuOpen} aria-controls="ld-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((o) => !o)}>
+              {menuOpen ? <X aria-hidden="true" focusable="false" size={20} strokeWidth={1.75} /> : <Menu aria-hidden="true" focusable="false" size={20} strokeWidth={1.75} />}
+            </button>
           </div>
         </div>
+        {menuOpen && (
+          <nav id="ld-menu" className="ld-menu" aria-label="Menu" onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false); }}>
+            <a href="#how">How it works</a>
+            <a href="#modules">Modules</a>
+            <a href="#agent">The agent</a>
+            <a href="#safety">Safety</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <Link href="/sign-in" className="ld-menu-signin">Sign in</Link>
+          </nav>
+        )}
       </header>
 
       <main id="main" tabIndex={-1}>
@@ -200,35 +289,7 @@ export default function LandingPage() {
                 <span><Check aria-hidden="true" focusable="false" size={15} strokeWidth={2} />Live in about 20 minutes</span>
               </div>
             </div>
-            <div className="ld-build" role="group" aria-label="Example live build">
-              <div className="ld-build-head">
-                <Blobby size={56} mood="working" interactive={false} label="Blobby building an ERP" />
-                <div>
-                  <b>Building your ERP</b>
-                  <span>From your description, step by step</span>
-                </div>
-                <span className="ld-live"><i />Live build</span>
-              </div>
-              <ul className="ld-steps">
-                {BUILD_STEPS.map((s) => (
-                  <li key={s.label}>
-                    <span className={`ld-step-ic ${s.tone === 'done' ? 'is-done' : s.tone === 'running' ? 'is-running' : ''}`}>
-                      {s.tone === 'done'
-                        ? <Check aria-hidden="true" focusable="false" size={14} strokeWidth={2.5} />
-                        : s.tone === 'running'
-                          ? <Workflow aria-hidden="true" focusable="false" size={14} strokeWidth={2} />
-                          : <span aria-hidden="true">·</span>}
-                    </span>
-                    {s.label}
-                    <span className={`st ${s.tone}`}>{s.status}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="ld-build-foot">
-                <ShieldCheck aria-hidden="true" focusable="false" size={17} strokeWidth={1.5} />
-                Every module passes schema, rule and dry-run checks before it goes live.
-              </div>
-            </div>
+            <LiveBuild />
           </div>
         </section>
 
@@ -244,7 +305,7 @@ export default function LandingPage() {
         </div>
 
         {/* Problem */}
-        <section className="ld-sec">
+        <section data-reveal className="ld-sec">
           <div className="ld-wrap">
             <div className="ld-sec-head">
               <p className="ld-kicker">The problem</p>
@@ -272,7 +333,7 @@ export default function LandingPage() {
         </section>
 
         {/* How it works */}
-        <section className="ld-sec" id="how" style={{ paddingTop: 0 }}>
+        <section data-reveal className="ld-sec" id="how" style={{ paddingTop: 0 }}>
           <div className="ld-wrap">
             <div className="ld-sec-head">
               <p className="ld-kicker">How it works</p>
@@ -317,7 +378,7 @@ export default function LandingPage() {
         </section>
 
         {/* Modules */}
-        <section className="ld-sec" id="modules" style={{ paddingTop: 0 }}>
+        <section data-reveal className="ld-sec" id="modules" style={{ paddingTop: 0 }}>
           <div className="ld-wrap">
             <div className="ld-sec-head">
               <p className="ld-kicker">Modules</p>
@@ -345,7 +406,7 @@ export default function LandingPage() {
         </section>
 
         {/* Agent */}
-        <section className="ld-sec" id="agent" style={{ paddingTop: 0 }}>
+        <section data-reveal className="ld-sec" id="agent" style={{ paddingTop: 0 }}>
           <div className="ld-wrap ld-split">
             <div>
               <p className="ld-kicker">The agent inside</p>
@@ -362,9 +423,12 @@ export default function LandingPage() {
             <div className="ld-agent-card" role="group" aria-label="Example agent conversation">
               <div className="ld-chat">
                 <div className="ld-bubble me">Reorder cotton whenever we are under two weeks of stock.</div>
-                <div className="ld-bubble agent">
-                  Done. I checked usage at about 85 bales a day and set the reorder point at 1,190
-                  bales. I drafted the first purchase order and it waits for your approval.
+                <div className="ld-agent-row">
+                  <Blobby size={44} mood="happy" sleepAfterMs={null} label="Blobby, the Tectonic agent" />
+                  <div className="ld-bubble agent">
+                    Done. I checked usage at about 85 bales a day and set the reorder point at 1,190
+                    bales. I drafted the first purchase order and it waits for your approval.
+                  </div>
                 </div>
               </div>
               <ul className="ld-mini-steps">
@@ -380,7 +444,7 @@ export default function LandingPage() {
         </section>
 
         {/* SafeApply safety */}
-        <section className="ld-sec" id="safety" style={{ paddingTop: 0 }}>
+        <section data-reveal className="ld-sec" id="safety" style={{ paddingTop: 0 }}>
           <div className="ld-wrap">
             <div className="ld-safe">
               <p className="ld-kicker">SafeApply safety</p>
@@ -409,7 +473,7 @@ export default function LandingPage() {
         </section>
 
         {/* Pricing */}
-        <section className="ld-sec" id="pricing" style={{ paddingTop: 0 }}>
+        <section data-reveal className="ld-sec" id="pricing" style={{ paddingTop: 0 }}>
           <div className="ld-wrap">
             <div className="ld-plans-head">
               <div className="ld-sec-head">
@@ -429,7 +493,7 @@ export default function LandingPage() {
                     {p.badge ? <span className="ld-tag is-lime">{p.badge}</span> : null}
                   </div>
                   <p className="who">{p.who}</p>
-                  <div className="was">{p.was[cur] || ' '}</div>
+                  <div className={`was${p.was[cur] ? '' : ' is-empty'}`} aria-hidden={!p.was[cur] || undefined}>{p.was[cur] || '\u00a0'}</div>
                   <div className="price">{p.price[cur]}</div>
                   <div className="per">{p.per}</div>
                   <ul>
@@ -447,7 +511,7 @@ export default function LandingPage() {
         </section>
 
         {/* FAQ */}
-        <section className="ld-sec" id="faq" style={{ paddingTop: 0 }}>
+        <section data-reveal className="ld-sec" id="faq" style={{ paddingTop: 0 }}>
           <div className="ld-wrap ld-faq">
             <div>
               <p className="ld-kicker">FAQ</p>
@@ -469,7 +533,7 @@ export default function LandingPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="ld-final">
+        <section data-reveal className="ld-final">
           <div className="ld-wrap">
             <div className="ld-final-card">
               <div>
@@ -490,7 +554,7 @@ export default function LandingPage() {
       <footer className="ld-footer">
         <div className="ld-wrap ld-footer-in">
           <Brand />
-          <span className="ld-copy">© 2026 Tectonic. An ERP that forms around your business.</span>
+          <span className="ld-copy">© {new Date().getFullYear()} Tectonic. An ERP that forms around your business.</span>
           <nav aria-label="Footer">
             <a href="#how">How it works</a>
             <a href="#modules">Modules</a>
