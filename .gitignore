@@ -1,0 +1,22 @@
+node_modules/
+.next/
+.env
+.env.local
+data/
+*.log
+coverage/
+_pack_extract/
+screenshots/*.tmp
+
+# Training dataset v0 is a deliverable, not runtime data
+!packages/training/data/
+!packages/training/data/**
+# Generated synthetic JSONL is deterministically regenerable (npm run train:data);
+# keep gold/seeds/DATA_CARD/stats in git, ship full data in tectonic-datasets-v1.zip (v0 DO-NOT-TRAIN)
+packages/training/data/sft/
+packages/training/data/raw/
+tectonic-datasets-v*.zip
+
+.venv-preflight/
+_training_pack/
+__pycache__/
