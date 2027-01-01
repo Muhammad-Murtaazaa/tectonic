@@ -1,0 +1,46 @@
+.mb{max-width:1280px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-12);color:var(--ink)}
+.mb-head{display:flex;gap:var(--space-3);align-items:flex-start;flex-wrap:wrap;margin-bottom:var(--space-5)}
+.mb-head h1{font-size:28px;line-height:34px;font-weight:500;margin:0}
+.mb-head p{color:var(--ink-muted);margin:4px 0 0}
+.mb-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--space-4);align-items:start}
+@media(max-width:900px){.mb-cols{grid-template-columns:1fr}}
+.mb-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);padding:var(--space-5);margin-bottom:var(--space-4)}
+.mb-panel h2{font-size:16px;margin:0 0 var(--space-3)}
+.mb-btn{display:inline-flex;align-items:center;gap:var(--space-2);height:var(--control-md);padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid var(--line-strong);background:transparent;color:var(--ink);font-size:14px;font-weight:500}
+.mb-btn:hover{background:var(--surface-strong)}
+.mb-btn.primary{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.mb-btn.primary:hover{background:var(--lime-soft)}
+.mb-btn:disabled{opacity:.4;cursor:not-allowed}
+.mb-chat{display:flex;flex-direction:column;gap:var(--space-3);max-height:520px;overflow:auto;margin-bottom:var(--space-3)}
+.mb-msg{max-width:88%;padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);font-size:14px;line-height:21px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mb-msg.user{align-self:flex-end;background:var(--inverse);color:var(--on-inverse)}
+.mb-msg.agent{align-self:flex-start;background:var(--surface-raised);border:1px solid var(--line)}
+.mb-msg.agent.question{border-color:var(--caution-text)}
+.mb-msg.agent.refuse,.mb-msg.agent.error{border-color:var(--danger-text)}
+.mb-who{font-size:12px;font-weight:600;color:var(--lime-text);margin-bottom:4px;display:flex;gap:6px;align-items:center}
+.mb-composer{display:flex;gap:var(--space-2);align-items:flex-end}
+.mb-textarea{flex:1;padding:10px var(--space-4);border-radius:var(--radius-md);border:1px solid var(--line-strong);background:var(--surface-raised);color:var(--ink);font:inherit;resize:vertical}
+.mb-sug{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-3) 0}
+.mb-chip{height:var(--control-sm);padding:0 var(--space-3);border-radius:var(--radius-full);border:1px solid var(--line-strong);background:transparent;color:var(--ink);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.mb-chip:hover{background:var(--surface-strong)}
+.mb-tabs{display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-4)}
+.mb-tab{height:var(--control-md);padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid var(--line-strong);background:transparent;color:var(--ink);font-weight:500}
+.mb-tab.sel{background:var(--inverse);color:var(--on-inverse);border-color:var(--inverse)}
+.mb-table{width:100%;border-collapse:collapse;font-size:13px}
+.mb-table th{text-align:start;color:var(--ink-muted);font-weight:500;padding:var(--space-2);border-bottom:1px solid var(--line)}
+.mb-table td{padding:var(--space-2);border-bottom:1px solid var(--line);vertical-align:top}
+.mb-tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--radius-full);background:var(--lime-tint);color:var(--lime-text);white-space:nowrap}
+.mb-tag.neutral{background:var(--surface-strong);color:var(--ink-muted)}
+.mb-tag.danger{background:var(--danger-fill);color:var(--danger-text)}
+.mb-check{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-2) 0;border-bottom:1px solid var(--line);font-size:14px}
+.mb-check:last-child{border-bottom:0}
+.mb-alert{border-radius:var(--radius-lg);padding:var(--space-4);margin:var(--space-3) 0;font-size:14px;line-height:20px}
+.mb-alert.agent{background:var(--lime-tint);border:1px solid var(--lime)}
+.mb-alert.warning{background:var(--warning-fill);color:var(--warning-text)}
+.mb-alert.danger{background:var(--danger-fill);color:var(--danger-text)}
+.mb-muted{color:var(--ink-muted);font-size:13px;line-height:19px}
+.mb-spin{animation:mbspin 1s linear infinite}
+@keyframes mbspin{to{transform:rotate(360deg)}}
+.mb-ver{display:flex;gap:var(--space-3);align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mb-ver:last-child{border-bottom:0}
+.mb-diff{margin:0;padding-inline-start:18px;font-size:14px;line-height:22px}
