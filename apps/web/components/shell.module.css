@@ -120,7 +120,7 @@
 /* --- C15 visual/a11y additions --- */
 .skipLink{position:fixed;top:12px;inset-inline-start:12px;z-index:100;padding:10px 16px;border-radius:9999px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:600;transform:translateY(-300%);transition:transform .15s ease}
 .skipLink:focus-visible{transform:none}
-.srOnly{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.srOnly{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .previewPill{flex:0 0 auto;padding:1px 7px;border-radius:9999px;background:var(--surface-strong);color:var(--ink-muted);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.02em}
 .railPreview{position:absolute;top:7px;inset-inline-end:7px;width:7px;height:7px;border-radius:9999px;background:var(--ink-muted);border:1px solid var(--surface)}
 .scrimBtn{padding:0;border:none;cursor:pointer;z-index:35;justify-content:flex-start}
@@ -147,7 +147,17 @@
   .paletteFoot{display:none}
   .scrim{padding:16px}
 }
+.narrowOnly{display:none}
+.agentFab{display:none}
+@media (max-width:640px){
+  .searchBtn .kbd{display:none}
+}
 @media (max-width:520px){
+  .wideOnly{display:none}
+  .narrowOnly{display:flex}
+  /* the agent becomes a floating Blobby, bottom corner, above the content */
+  .agentFab{display:grid;place-items:center;position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:64px;height:64px;border-radius:9999px;border:1px solid var(--line);background:var(--surface-raised);box-shadow:var(--shadow-float);padding:0}
+  .agentFab:active{transform:scale(.96)}
   .sparkBtn{display:none}
   .crumb .mod,.crumb .sep{display:none}
   .topbar{gap:8px;padding-inline:12px}

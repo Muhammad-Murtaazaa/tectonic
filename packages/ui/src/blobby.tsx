@@ -44,6 +44,8 @@ export type BlobbyProps = {
   sleepAfterMs?: number | null;
   /** accessible name; default "Blobby, <mood>" */
   label?: string;
+  /** purely visual (e.g. inside a labelled button): hidden from assistive tech */
+  decorative?: boolean;
   className?: string;
   style?: CSSProperties;
   onPoke?: () => void;
@@ -53,7 +55,7 @@ type Fx = { id: number; ch: string; left: number; dx: number; delay: number };
 
 export const Blobby = forwardRef<BlobbyHandle, BlobbyProps>(function Blobby(
   { mood = "idle", size = 160, say, interactive = true, followPointer, autoTricks = false, sleepAfterMs = 30000,
-    label, className, style, onPoke },
+    label, decorative = false, className, style, onPoke },
   ref,
 ) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
@@ -250,7 +252,8 @@ export const Blobby = forwardRef<BlobbyHandle, BlobbyProps>(function Blobby(
     .filter(Boolean).join(" ");
   const id = (n: string) => `${uid}-${n}`;
   return (
-    <div ref={rootRef} className={cls} role="img" aria-label={label ?? `Blobby, ${MOODS[shown].label}`}
+    <div ref={rootRef} className={cls} role={decorative ? undefined : "img"} aria-hidden={decorative || undefined}
+      aria-label={decorative ? undefined : label ?? `Blobby, ${MOODS[shown].label}`}
       style={{ ["--s" as string]: `${size}px`, ["--d" as string]: `${size * 0.2}px`, ...style }}
       onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
       <div className="blobby-shadow" />

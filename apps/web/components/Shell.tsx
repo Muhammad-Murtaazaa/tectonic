@@ -6,13 +6,12 @@ import {
   BarChart3, Bell, Building2, Calculator, Check, ChevronDown, ChevronLeft, ChevronRight,
   Factory, Headset, KanbanSquare, LoaderCircle, LogOut, Menu, Moon, Package,
   PanelLeftOpen, Search, Send, Settings, ShoppingCart, Sparkles, Sun,
-  TrendingUp, Truck, Users, Workflow, X,
-} from 'lucide-react';
+  TrendingUp, Truck, Users, Workflow, X, Languages } from 'lucide-react';
 import { Blobby, type BlobbyHandle, type BlobbyMood } from '@tectonic/ui';
 import { act, postJson } from '../lib/api';
 import LocaleToggle from './LocaleToggle';
 export { applyLocale } from '../lib/i18n';
-import { getStoredLocale, t, type Locale } from '../lib/i18n';
+import { applyLocale as setLocaleNow, getStoredLocale, t, type Locale } from '../lib/i18n';
 import { groupForPath, groupLabel, humanise, visibleGroups, type ModuleGroup } from './nav';
 import s from './shell.module.css';
 
@@ -255,7 +254,7 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
       className={`${s.side} ${railView ? s.rail : ''} ${mobileOpen ? s.mobileOpen : ''}`}>
       <div className={s.brand}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/app-icon.png" alt="" width={32} height={32} />
+        <img src="/brand/app-icon.svg" alt="" width={32} height={32} />
         {!railView && <span className={s.brandName}>Tectonic</span>}
         {mobileOpen ? (
           <button type="button" ref={drawerCloseRef} className={`${s.iconBtn} ${s.ghost}`}
@@ -387,11 +386,11 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
                 </div>
               )}
             </div>
-            <button type="button" className={s.iconBtn} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            <button type="button" className={`${s.iconBtn} ${s.wideOnly}`} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
               onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); }}>
               {theme === 'dark' ? <Sun size={18} strokeWidth={1.5} /> : <Moon size={18} strokeWidth={1.5} />}
             </button>
-            <LocaleToggle />
+            <span className={s.wideOnly}><LocaleToggle /></span>
             <button type="button" className={`${s.iconBtn} ${s.lime} ${s.sparkBtn}`} onClick={openDock}
               aria-keyshortcuts="Meta+J Control+J" aria-label={`Ask Tectonic (${modKey}J)`}>
               <Sparkles size={18} strokeWidth={1.5} />
@@ -412,6 +411,15 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
                   </div>
                   {canSettings && <Link role="menuitem" className={s.menuItem} href={`/${slug}/settings/company`}><Settings size={16} strokeWidth={1.5} /> Company settings</Link>}
                   {canSettings && <Link role="menuitem" className={s.menuItem} href={`/${slug}/settings/modules`}><Workflow size={16} strokeWidth={1.5} /> Modules</Link>}
+                  {/* on phones the theme and language switches live here instead of the top bar */}
+                  <button type="button" role="menuitem" className={`${s.menuItem} ${s.narrowOnly}`}
+                    onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); setMenu(null); }}>
+                    {theme === 'dark' ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />} {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+                  </button>
+                  <button type="button" role="menuitem" className={`${s.menuItem} ${s.narrowOnly}`} lang={locale === 'ur' ? 'en' : 'ur'}
+                    onClick={() => { setLocaleNow(locale === 'ur' ? 'en' : 'ur'); window.location.reload(); }}>
+                    <Languages size={16} strokeWidth={1.5} /> {locale === 'ur' ? 'English' : 'اردو'}
+                  </button>
                   <button type="button" role="menuitem" className={s.menuItem} onClick={signOut}><LogOut size={16} strokeWidth={1.5} /> Sign out</button>
                 </div>
               )}
@@ -423,6 +431,12 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
       {paletteOpen && (
         <Palette slug={slug} groups={groups} modKey={modKey} onClose={(restore) => closePalette(restore)}
           onAsk={(q) => { setInitialAsk(q); openDock(); }} />
+      )}
+      {!dockOpen && (
+        // phones: the agent lives in a floating Blobby instead of the top bar spark button
+        <button type="button" className={s.agentFab} onClick={openDock} aria-label="Ask Tectonic">
+          <Blobby size={52} mood="idle" interactive={false} followPointer={false} sleepAfterMs={60000} decorative />
+        </button>
       )}
       {dockOpen && <AgentDock slug={slug} path={pathname} canAct={canAct} initialAsk={initialAsk} modKey={modKey} onClose={() => closeDock()} />}
     </div>
@@ -648,7 +662,7 @@ function AgentDock({ slug, path, canAct, initialAsk, modKey, onClose }: { slug: 
   useEffect(() => () => clearTimeout(moodTimer.current), []);
   const bodyRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => { composerRef.current?.focus(); }, []);
+  useEffect(() => { composerRef.current?.focus(); const t = setTimeout(() => blobby.current?.trick('boing'), 250); return () => clearTimeout(t); }, []);
   const conversationId = useRef<string | undefined>(undefined);
 
   useEffect(() => { bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight }); }, [msgs, busy]);
