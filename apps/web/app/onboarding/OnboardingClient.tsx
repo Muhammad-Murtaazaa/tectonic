@@ -334,6 +334,8 @@ function Building({st,update,go}:{st:OnbState;update:(f:(s:OnbState)=>OnbState)=
   },[hash,modules.join(','),steps.length]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{if(started.current)return;started.current=true;
     if(st.builtFor===hash&&st.buildResult){setDoneCount(steps.length);setFinished(true);return;}
+    // Opened directly (bookmark, refresh in a new tab) with nothing to build yet: start at the beginning instead of failing.
+    if(!st.profile?.business_type){go('business-type');return;}
     run();},[]); // eslint-disable-line react-hooks/exhaustive-deps
   const pct=Math.round((doneCount/steps.length)*100);
   return <>
