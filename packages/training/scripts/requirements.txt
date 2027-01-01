@@ -1,0 +1,17 @@
+# Tectonic training deps -- exact pins for reproducibility.
+# VERIFY ON THE PLATFORM before a long run: Kaggle/Colab preinstall torch +
+# CUDA builds, and Unsloth caps trl/transformers versions it supports, so if
+# pip reports a conflict, install Unsloth FIRST and let it choose, then update
+# these pins to what actually resolved (pip freeze) and commit that.
+# torch is intentionally NOT pinned here: use the platform's CUDA build
+# (Kaggle/Colab preinstall it; Modal image installs it -- see modal_train.py).
+# Unsloth's own install docs are the authority for the torch/CUDA pairing.
+unsloth==2026.11.13
+# trl is no longer used by the trainer (pre-masked labels + HF Trainer,
+# FIX-E); pin kept for platform compatibility, safe to drop later.
+trl==1.19.0
+transformers==5.24.1
+datasets==5.2.0
+peft==0.22.0
+accelerate==1.12.0
+bitsandbytes==0.50.2

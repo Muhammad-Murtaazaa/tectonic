@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "onboard-turn",
+  "title": "OnboardTurn",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reply",
+    "language",
+    "profile_update",
+    "missing_slots",
+    "done"
+  ],
+  "properties": {
+    "reply": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1200
+    },
+    "language": {
+      "enum": [
+        "en",
+        "ur",
+        "ur-Latn"
+      ]
+    },
+    "profile_update": {
+      "type": "object"
+    },
+    "missing_slots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "done": {
+      "type": "boolean"
+    }
+  }
+}

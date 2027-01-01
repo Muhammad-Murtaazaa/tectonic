@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "module-patch",
+  "title": "ModulePatch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "module",
+    "base_version",
+    "summary",
+    "ops",
+    "diff_plain",
+    "risk"
+  ],
+  "properties": {
+    "module": {
+      "enum": [
+        "finance",
+        "sales",
+        "inventory",
+        "purchasing",
+        "pos",
+        "people",
+        "manufacturing",
+        "projects",
+        "service"
+      ]
+    },
+    "base_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "ops": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "op",
+          "path"
+        ],
+        "properties": {
+          "op": {
+            "enum": [
+              "add",
+              "remove",
+              "replace",
+              "move",
+              "copy",
+              "test"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(/[^/]*)+$"
+          },
+          "from": {
+            "type": "string"
+          },
+          "value": {}
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "op": {
+                  "enum": [
+                    "add",
+                    "replace",
+                    "test"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "value"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "op": {
+                  "enum": [
+                    "move",
+                    "copy"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "from"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "diff_plain": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  }
+}

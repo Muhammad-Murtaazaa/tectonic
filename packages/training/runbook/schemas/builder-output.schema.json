@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "builder-output",
+  "title": "BuilderOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "plan"
+  ],
+  "properties": {
+    "profile": {
+      "$ref": "business-profile.schema.json"
+    },
+    "plan": {
+      "$ref": "module-plan.schema.json"
+    }
+  }
+}

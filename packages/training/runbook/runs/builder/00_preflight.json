@@ -1,0 +1,27 @@
+{
+  "model": "builder",
+  "stats_hash": "1d30b49874816922f51deb83449df1651b1fb182847b5e80077378dd8db2dc0d",
+  "data_lock": {
+    "train_file": "0996f9af6cf6816a0acbd34c95ed368110ab963f6de30b6bc45f81aecbf74eec",
+    "val_file": "68e328163d1ce68667323d4a028839e4db4a0def4d181cfd6f9cb709e7c4437a"
+  },
+  "rows": {
+    "train": 5161,
+    "val": 582
+  },
+  "tokens": {
+    "max": 1886,
+    "p95": 1471,
+    "loss_share": 0.2047
+  },
+  "sample_render_tail": " order par munafa kitna hai, yeh andazay se nahi hisaab se pata chale.\",\"settings\":{\"chart_template\":\"generic_services\",\"currency\":\"PKR\",\"fiscal_year_start_month\":7}},{\"key\":\"sales\",\"reason\":\"Akram Services ke bill aur payment roz ke khata se agay track honay chahiyein.\",\"settings\":{\"credit_control\":false}}],\"questions\":[\"Dukaan ke counter ka register bhi chahiye ya nahi?\",\"Team ki payroll yahan rakhni hai ya bahar se hoti hai?\",\"Stock ya kacha maal apne paas rakhte hain?\"],\"notes\":\"Service module abhi nahi: warranty brand/company sambhalti hai, yeh karobar sirf claim likhta hai.\"}}<|im_end|>\n",
+  "sample_loss_text": "<think>\n\n</think>\n\n{\"profile\":{\"business_name\":\"Akram Services\",\"business_type\":\"services\",\"industry\":\"translation service\",\"country\":\"PK\",\"city\":\"Khairpur\",\"language\":\"ur-Latn\",\"currency\":\"PKR\",\"locations\":[{\"name\":\"Civil Lines head office\",\"kind\":\"office\"}],\"staff_count\":23,\"sells\":[\"services\"],\"buys_from_suppliers\":false,\"holds_stock\":false,\"manufactures\":false,\"credit_sales\":false,\"after_sales_service\":true,\"confidence\":{\"credit_sales\":0.95,\"manufactures\":0.95,\"after_sales_service\":0.95,\"buys_from_suppliers\":0.7,\"holds_stock\":0.7}},\"plan\":{\"modules\":[{\"key\":\"finance\",\"reason\":\"Har order pa",
+  "label_failures": {},
+  "mix": {
+    "builder:core": 1798,
+    "change:core": 2694,
+    "builder:external": 669
+  },
+  "verdict": "PASS",
+  "fails": []
+}

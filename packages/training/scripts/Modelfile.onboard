@@ -1,0 +1,17 @@
+# Tectonic onboarding model (Gemma E4B-class QLoRA -> GGUF Q4_K_M).
+# export_gguf.py copies this next to the exported GGUF. FROM path is relative
+# to where you run `ollama create`, so run it from the export dir:
+#   cd exports/onboard-v1
+#   ollama create tectonic-onboard:v1 -f Modelfile.onboard
+# If your GGUF lives elsewhere, edit the FROM line to its real path.
+FROM ./model.gguf
+
+# Onboarding is conversational (docs/06: 0.6).
+PARAMETER temperature 0.6
+PARAMETER num_ctx 8192
+# Gemma 4 turn end, verified against google/gemma-4-E4B-it
+# chat_template.jinja (2026-12-25): turns are <|turn>user / <|turn>model
+# closed by <turn|>. (Gemma 3 used <end_of_turn>; do not use that here.)
+# Keep in sync with FAMILY_MARKERS in train_common.py.
+PARAMETER stop "<turn|>"
+PARAMETER stop "<eos>"

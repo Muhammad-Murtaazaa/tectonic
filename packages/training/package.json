@@ -1,0 +1,1 @@
+{"exports":{".":"./src/index.ts","./*":"./src/*.ts"},"main":"src/index.ts","name":"@tectonic/training","private":true,"scripts":{"data":"tsx src/cli.ts","test":"vitest run packages/training"},"type":"module","types":"src/index.ts","version":"0.1.0"}

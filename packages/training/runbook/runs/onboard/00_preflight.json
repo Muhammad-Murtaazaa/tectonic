@@ -1,0 +1,26 @@
+{
+  "model": "onboard",
+  "stats_hash": "1d30b49874816922f51deb83449df1651b1fb182847b5e80077378dd8db2dc0d",
+  "data_lock": {
+    "train_file": "e0b653e94d04e8a45dbd50f722947881c0ba99bfe68f5dfb8b0f843f8ba52b86",
+    "val_file": "96b4bb1a3d6a3f5bde546dbb5ab3f86312395127b5ac95867e8905b17e74fe75"
+  },
+  "rows": {
+    "train": 1737,
+    "val": 196
+  },
+  "tokens": {
+    "max": 1998,
+    "p95": 1729,
+    "loss_share": 0.5345
+  },
+  "sample_render_tail": "ate\":{\"language\":\"en\",\"business_name\":\"Chand Medical\",\"confidence\":{\"business_name\":0.912}},\"missing_slots\":[\"pain_points\"],\"done\":false}<turn|>\n<|turn>user\nIt keeps coming back every month. Near-expiry stock is found too late. And another thing: accounts are wrong more often than right.<turn|>\n<|turn>model\n{\"reply\":\"I have the full picture now. Ready for me to set it up?\",\"language\":\"en\",\"profile_update\":{\"language\":\"en\",\"pain_points\":[\"Near-expiry stock is found too late.\",\"Accounts are wrong more often than right.\"],\"confidence\":{\"pain_points\":0.928}},\"missing_slots\":[],\"done\":true}<turn|>\n",
+  "sample_loss_text": "{\"reply\":\"Acha, note kar liya. Aap samaan bechte hain ya services dete hain?\",\"language\":\"ur-Latn\",\"profile_update\":{\"language\":\"ur-Latn\",\"business_type\":\"pharmacy\",\"industry\":\"pharmacy\",\"city\":\"Islamabad\",\"country\":\"PK\",\"currency\":\"PKR\",\"confidence\":{\"business_type\":0.972,\"city\":0.893}},\"missing_slots\":[\"sells\",\"locations\",\"holds_stock\",\"buys_from_suppliers\",\"credit_sales\",\"pos_needed\",\"staff_count\",\"payroll_needed\",\"manufactures\",\"business_name\",\"pain_points\"],\"done\":false}<turn|>{\"reply\":\"Samajh gaya main. Aap ke paas kaun kaun si jagah hain, shop, warehouse, office?\",\"language\":\"ur-Latn\",\"",
+  "label_failures": {},
+  "mix": {
+    "onboarding:core": 1522,
+    "onboarding:external": 215
+  },
+  "verdict": "PASS",
+  "fails": []
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "change-response",
+  "title": "ChangeResponse",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "patch"
+      ],
+      "properties": {
+        "kind": {
+          "const": "patch"
+        },
+        "patch": {
+          "$ref": "module-patch.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "question"
+      ],
+      "properties": {
+        "kind": {
+          "const": "question"
+        },
+        "question": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reason"
+      ],
+      "properties": {
+        "kind": {
+          "const": "refuse"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    }
+  ]
+}

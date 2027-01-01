@@ -1,0 +1,8 @@
+# GPU box (training + export). Install in a fresh venv, then record `pip freeze > runs/pip-freeze.txt`.
+unsloth            # pulls a matching torch / transformers / peft / bitsandbytes / trl
+unsloth_zoo
+datasets
+jsonschema>=4.20
+referencing
+requests
+# Ollama box only needs: requests jsonschema referencing transformers (tokenizer-free scripts: 40_ollama_check.py needs none)

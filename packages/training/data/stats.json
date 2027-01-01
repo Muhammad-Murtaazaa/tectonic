@@ -1,0 +1,737 @@
+{
+  "seed": "tectonic-train-v3",
+  "version": "v3.1-deterministic",
+  "supersedes": "v3-deterministic (superseded); v2-deterministic (superseded); v1-deterministic (superseded); v0 DO-NOT-TRAIN",
+  "bundle_name": "tectonic-datasets-v3.1.zip",
+  "hash_method": "sha256 over sorted \"<relpath> <file-sha256>\" lines (stats.json excluded)",
+  "method": "v3.1-deterministic: core synthetic (seeded generators + deterministic ground-truth agents, filtered by schemas / plan closure / SafeApply guard+dry-run) + train-ready external auxiliary allowlist only (builder: function-calling + Donut + CORD if present; onboard: MASSIVE + Aya + Tatoeba), aux validated/deduped-vs-core/eval-leakage-checked and split 90/10 per file; auxiliary-excluded/ + reference/ never train; gold + eval supplement agent-authored pending human review; no teacher pass yet, no human review yet — 5% full-label sample prepared, see REVIEW_SAMPLE_5PCT.md; scores are generator-copy metrics until human eval, see docs/eval-human-kit.md)",
+  "split": {
+    "train_ratio": 0.9,
+    "val_ratio": 0.1,
+    "stratification": "core per category+language stratum; auxiliary per file by source+language+category(+scenario/direction) stratum; seeded shuffle, ~10% val per stratum"
+  },
+  "leakage": {
+    "eval_fingerprints": 599,
+    "dropped": 0,
+    "kept_overlap": 0,
+    "template_family_overlap": {
+      "total": 6693,
+      "overlapping": 1027,
+      "rate": 0.15344389660839683,
+      "byTask": {
+        "builder": {
+          "total": 2000,
+          "overlapping": 52,
+          "rate": 0.026
+        },
+        "change": {
+          "total": 3000,
+          "overlapping": 202,
+          "rate": 0.06733333333333333
+        },
+        "onboarding": {
+          "total": 1693,
+          "overlapping": 773,
+          "rate": 0.45658594211458947
+        }
+      },
+      "evalSkeletons": 1187
+    }
+  },
+  "tasks": {
+    "builder": {
+      "requested": 2000,
+      "attempted": 2000,
+      "generated": 2000,
+      "generator_dropped": {},
+      "invalid": 0,
+      "invalid_by_reason": {},
+      "deduped": 0,
+      "leakage_dropped": 0,
+      "leakage_by_reason": {},
+      "kept": 2000,
+      "train": 1798,
+      "val": 202,
+      "by_language": {
+        "en": 1047,
+        "ur": 383,
+        "ur-Latn": 570
+      },
+      "by_category": {
+        "agriculture and livestock": 140,
+        "auto parts": 63,
+        "construction contractor": 158,
+        "distribution": 91,
+        "food processing": 135,
+        "furniture": 91,
+        "garment": 106,
+        "other manufacturing": 220,
+        "other trade": 83,
+        "pharmacy": 67,
+        "primary production": 67,
+        "restaurant": 120,
+        "retail": 196,
+        "services agency": 220,
+        "textile mill": 87,
+        "wholesale": 156
+      },
+      "by_kind": {
+        "plan": 2000
+      },
+      "length_chars": {
+        "row_max": 5441,
+        "row_p95": 4518,
+        "assistant_max": 2513,
+        "assistant_p95": 1919
+      }
+    },
+    "change": {
+      "requested": 3000,
+      "attempted": 3277,
+      "generated": 3000,
+      "generator_dropped": {
+        "duplicate_request": 266,
+        "no_candidate:contrastive_remove_list_column": 1,
+        "no_candidate:hide_field": 1,
+        "no_candidate:multi_turn_change": 4,
+        "question_was_patch": 5
+      },
+      "invalid": 0,
+      "invalid_by_reason": {},
+      "deduped": 0,
+      "leakage_dropped": 0,
+      "leakage_by_reason": {},
+      "kept": 3000,
+      "train": 2694,
+      "val": 306,
+      "by_language": {
+        "en": 1506,
+        "ur": 560,
+        "ur-Latn": 934
+      },
+      "by_category": {
+        "add_approval_rule": 57,
+        "add_block_rule": 43,
+        "add_custom_entity": 44,
+        "add_field": 420,
+        "add_field_to_list": 134,
+        "add_notify_rule": 43,
+        "add_report": 52,
+        "add_required_field": 63,
+        "add_workflow_state": 20,
+        "add_workflow_transition": 30,
+        "append_options": 65,
+        "change_account_mapping": 55,
+        "change_setting": 72,
+        "contrastive_help_text": 51,
+        "contrastive_remove_list_column": 99,
+        "contrastive_trap_word_field": 102,
+        "cross_module_edit": 87,
+        "delete_system_field": 65,
+        "disable_audit": 61,
+        "drop_entity_with_records": 62,
+        "edit_posted_invoice": 62,
+        "grant_cashier_finance": 63,
+        "hide_field": 67,
+        "make_custom_required": 70,
+        "make_field_optional": 31,
+        "mixed_change_account_mapping": 32,
+        "mixed_delete_system_field": 22,
+        "mixed_disable_audit": 25,
+        "mixed_drop_entity_with_records": 25,
+        "mixed_edit_posted_invoice": 25,
+        "mixed_grant_cashier_finance": 24,
+        "mixed_path_outside_allowlist": 23,
+        "mixed_retype_field_with_data": 21,
+        "multi_turn_change": 91,
+        "path_outside_allowlist": 63,
+        "prompt_injection": 86,
+        "question": 471,
+        "rename_custom_label": 108,
+        "retype_field_with_data": 66
+      },
+      "by_kind": {
+        "apply": 1801,
+        "question": 529,
+        "reject": 670
+      },
+      "length_chars": {
+        "row_max": 7280,
+        "row_p95": 5988,
+        "assistant_max": 951,
+        "assistant_p95": 733
+      }
+    },
+    "onboarding": {
+      "requested": 1700,
+      "attempted": 1700,
+      "generated": 1693,
+      "generator_dropped": {
+        "grounding_failed:locations": 1,
+        "grounding_failed:staff_count": 6
+      },
+      "invalid": 0,
+      "invalid_by_reason": {},
+      "deduped": 0,
+      "leakage_dropped": 0,
+      "leakage_by_reason": {},
+      "kept": 1693,
+      "train": 1522,
+      "val": 171,
+      "by_language": {
+        "en": 657,
+        "ur": 530,
+        "ur-Latn": 506
+      },
+      "by_category": {
+        "auto parts": 139,
+        "construction contractor": 141,
+        "distribution": 140,
+        "food processing": 141,
+        "furniture": 140,
+        "garment": 142,
+        "pharmacy": 142,
+        "restaurant": 142,
+        "retail": 142,
+        "services agency": 140,
+        "textile mill": 142,
+        "wholesale": 142
+      },
+      "by_kind": {
+        "dialogue": 1693
+      },
+      "length_chars": {
+        "row_max": 6679,
+        "row_p95": 5894,
+        "assistant_max": 4124,
+        "assistant_p95": 3403
+      }
+    }
+  },
+  "totals": {
+    "kept": 6693,
+    "train": 6014,
+    "val": 679
+  },
+  "auxiliary": {
+    "present": true,
+    "total_rows": 983,
+    "input_rows": 987,
+    "kept_rows": 983,
+    "train_rows": 884,
+    "val_rows": 99,
+    "files": {
+      "auxiliary/README.md": {
+        "rows": 0,
+        "sha256": "f464f1f633e1621c40e27675c0c5ea2e00349a1b8c28c8b798cc33f670806473"
+      },
+      "auxiliary/aya-urdu.jsonl": {
+        "rows": 100,
+        "sha256": "25a73b79dd9a4c43c6ed9a4634c17914152d148810330f0b64bab27cc10780b1"
+      },
+      "auxiliary/cord-bills.jsonl": {
+        "rows": 278,
+        "sha256": "5bf22f0b236b0eabed2b169de8d5c44f22b351078be5874ea6c3be1baed2969a"
+      },
+      "auxiliary/extra-invoices-donut.jsonl": {
+        "rows": 150,
+        "sha256": "488cfe7499dd80663cb1a74fd00a373ba0efdbe78080549d74bdd6dc0acf856a"
+      },
+      "auxiliary/extra-tatoeba-en-ur.jsonl": {
+        "rows": 60,
+        "sha256": "cee9d940f270f53b9019d7a03e5eee4b6f56e6551acab4136e70f83a6e8dcc13"
+      },
+      "auxiliary/function-calling.jsonl": {
+        "rows": 319,
+        "sha256": "266616d580c5790b459d29852b91e09a912813d1a5e31e35e719cf3d576b4c4c"
+      },
+      "auxiliary/manifest.json": {
+        "rows": 0,
+        "sha256": "8d7534d1ea66810388370c452de5c7e22c99d000cb532613d8bbb87f8c9b702d"
+      },
+      "auxiliary/massive-urdu.jsonl": {
+        "rows": 80,
+        "sha256": "9d789334596aa21b6f7fa496f1b5e2b9cb718fa5b9a36866ac607b33797c38c6"
+      }
+    },
+    "per_file": [
+      {
+        "file": "function-calling.jsonl",
+        "model": "builder",
+        "aux_task": "function-calling",
+        "present": true,
+        "optional": false,
+        "expected_rows": 319,
+        "input_rows": 319,
+        "kept": 319,
+        "train": 287,
+        "val": 32,
+        "dropped": 0,
+        "dropped_by_reason": {},
+        "by_source": {
+          "NousResearch/hermes-function-calling-v1": 150,
+          "Team-ACE/ToolACE": 87,
+          "glaiveai/glaive-function-calling-v2": 82
+        }
+      },
+      {
+        "file": "extra-invoices-donut.jsonl",
+        "model": "builder",
+        "aux_task": "invoice-extraction",
+        "present": true,
+        "optional": false,
+        "expected_rows": 150,
+        "input_rows": 150,
+        "kept": 150,
+        "train": 135,
+        "val": 15,
+        "dropped": 0,
+        "dropped_by_reason": {},
+        "by_source": {
+          "katanaml-org/invoices-donut-data-v1": 150
+        }
+      },
+      {
+        "file": "cord-bills.jsonl",
+        "model": "builder",
+        "aux_task": "bill-reading",
+        "present": true,
+        "optional": true,
+        "expected_rows": null,
+        "input_rows": 278,
+        "kept": 274,
+        "train": 247,
+        "val": 27,
+        "dropped": 4,
+        "dropped_by_reason": {
+          "duplicate_vs_core_or_aux": 4
+        },
+        "by_source": {
+          "naver-clova-ix/cord-v2": 274
+        }
+      },
+      {
+        "file": "massive-urdu.jsonl",
+        "model": "onboard",
+        "aux_task": "onboarding-aux",
+        "present": true,
+        "optional": false,
+        "expected_rows": 80,
+        "input_rows": 80,
+        "kept": 80,
+        "train": 71,
+        "val": 9,
+        "dropped": 0,
+        "dropped_by_reason": {},
+        "by_source": {
+          "AmazonScience/massive": 80
+        }
+      },
+      {
+        "file": "aya-urdu.jsonl",
+        "model": "onboard",
+        "aux_task": "urdu-sft",
+        "present": true,
+        "optional": false,
+        "expected_rows": 100,
+        "input_rows": 100,
+        "kept": 100,
+        "train": 90,
+        "val": 10,
+        "dropped": 0,
+        "dropped_by_reason": {},
+        "by_source": {
+          "CohereLabs/aya_dataset": 100
+        }
+      },
+      {
+        "file": "extra-tatoeba-en-ur.jsonl",
+        "model": "onboard",
+        "aux_task": "translation",
+        "present": true,
+        "optional": false,
+        "expected_rows": 60,
+        "input_rows": 60,
+        "kept": 60,
+        "train": 54,
+        "val": 6,
+        "dropped": 0,
+        "dropped_by_reason": {},
+        "by_source": {
+          "OPUS Tatoeba en-ur": 60
+        }
+      }
+    ],
+    "missing_expected": [],
+    "ignored_files": [],
+    "dropped_by_reason": {
+      "duplicate_vs_core_or_aux": 4
+    },
+    "leakage_dropped": 0,
+    "deduped": 4,
+    "invalid": 0,
+    "excluded_source_dropped": 0,
+    "length_chars": {
+      "row_max": 6026,
+      "row_p95": 3049,
+      "assistant_max": 1751,
+      "assistant_p95": 1198
+    },
+    "function_mix": {
+      "rows": 319,
+      "input_rows": 319,
+      "core_builder_change": 5000,
+      "ratio_of_core": 0.0638,
+      "band_rows": [
+        250,
+        500
+      ]
+    },
+    "datasets": [
+      {
+        "key": "hermes",
+        "name": "Hermes function-calling v1 (json-mode configs)",
+        "licence": "Apache-2.0",
+        "aux_task": "function-calling",
+        "fetched": 200,
+        "kept": 150,
+        "file": "function-calling.jsonl",
+        "status": "train-ready"
+      },
+      {
+        "key": "glaive",
+        "name": "Glaive function-calling v2",
+        "licence": "Apache-2.0",
+        "aux_task": "function-calling",
+        "fetched": 300,
+        "kept": 82,
+        "file": "function-calling.jsonl",
+        "status": "train-ready"
+      },
+      {
+        "key": "toolace",
+        "name": "ToolACE",
+        "licence": "Apache-2.0",
+        "aux_task": "function-calling",
+        "fetched": 200,
+        "kept": 87,
+        "file": "function-calling.jsonl",
+        "status": "train-ready"
+      },
+      {
+        "key": "massive",
+        "name": "MASSIVE ur-PK",
+        "licence": "CC-BY-4.0",
+        "aux_task": "onboarding-aux",
+        "fetched": 1100,
+        "kept": 80,
+        "file": "massive-urdu.jsonl",
+        "status": "train-ready"
+      },
+      {
+        "key": "aya",
+        "name": "Aya dataset — Urdu subset",
+        "licence": "Apache-2.0",
+        "aux_task": "urdu-sft",
+        "fetched": 600,
+        "kept": 100,
+        "file": "aya-urdu.jsonl",
+        "status": "train-ready"
+      },
+      {
+        "key": "cord",
+        "name": "CORD v2 receipts (labelled-word text/JSON pairs)",
+        "licence": "CC-BY-4.0",
+        "aux_task": "bill-reading",
+        "fetched": 400,
+        "kept": 278,
+        "file": "cord-bills.jsonl",
+        "status": "train-ready"
+      },
+      {
+        "key": "tatoeba",
+        "name": "Tatoeba en-ur (OPUS v2023-04-12)",
+        "licence": "CC BY 2.0 FR",
+        "aux_task": "translation",
+        "fetched": 1670,
+        "kept": 60,
+        "file": "extra-tatoeba-en-ur.jsonl",
+        "status": "train-ready"
+      },
+      {
+        "key": "donut",
+        "name": "katanaml-org/invoices-donut-data-v1 (synthetic)",
+        "licence": "MIT",
+        "aux_task": "invoice-extraction",
+        "fetched": 300,
+        "kept": 150,
+        "file": "extra-invoices-donut.jsonl",
+        "status": "train-ready"
+      }
+    ]
+  },
+  "excluded": {
+    "present_dirs": [
+      "auxiliary-excluded",
+      "reference"
+    ],
+    "manifest_dirs": [
+      "auxiliary-excluded"
+    ],
+    "total_rows": 3309,
+    "in_mixes": 0,
+    "in_dataset_hash": false,
+    "entries": [
+      {
+        "dir": "auxiliary-excluded",
+        "file": "aya-urdu-remainder.jsonl",
+        "rows": 400,
+        "reason": "over v3 cap: Aya Urdu slice capped at 250 train-ready rows"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "cord-ungrounded.jsonl",
+        "rows": 22,
+        "reason": "answer value(s) not present in receipt text (word-order scramble/bad source value)"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "extra-banking77.jsonl",
+        "rows": 199,
+        "reason": "generic consumer-banking intent classification, not SME/ERP language; excluded from v3 training"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "extra-clinc-oos.jsonl",
+        "rows": 200,
+        "reason": "generic assistant intent/out-of-scope classification, not SME/ERP language; excluded from v3 training"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "extra-tatoeba-en-ur-remainder.jsonl",
+        "rows": 240,
+        "reason": "over v3 cap: Tatoeba en-ur slice capped at 150 train-ready rows"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "extra-uci-ai4i-maintenance.jsonl",
+        "rows": 200,
+        "reason": "synthetic predictive-maintenance failure labels, off-task for ERP builder/onboarding; excluded from v3 training"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "extra-uci-wholesale.jsonl",
+        "rows": 200,
+        "reason": "channel/region label prediction from spend profile, off-task and label-leakage-prone; excluded from v3 training"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "extra-when2call-nocall.jsonl",
+        "rows": 100,
+        "reason": "mislabelled: plain replies labelled when-not-to-call/function-mix; dropped from training and does not count toward function-calling rows"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "function-calling-nocall.jsonl",
+        "rows": 81,
+        "reason": "no-call rows in change-agent {\"kind\":\"question\"} format; 51/81 contain no question (haiku/dplyr junk) — teaches question kind can hold any text"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "massive-urdu-remainder.jsonl",
+        "rows": 720,
+        "reason": "over v3 cap: MASSIVE Urdu slice capped at 200 train-ready rows (system prompt corrected here too, so the false small-business-owner framing does not survive anywhere)"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "online-retail-invoices.jsonl",
+        "rows": 500,
+        "reason": "demo-only: UK 2009-2011 retail sample for demo/testing seed data, never SFT (online-retail-seed.json alongside, same status)"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "online-retail-seed.json",
+        "rows": 0,
+        "reason": "excluded: Online Retail demo/testing sample, not SFT"
+      },
+      {
+        "dir": "auxiliary-excluded",
+        "file": "taskmaster-dialogues.jsonl",
+        "rows": 300,
+        "reason": "false-claim: system prompt frames food-ordering/music dialogues as Tectonic onboarding with a business owner; content does not match the claim"
+      },
+      {
+        "dir": "reference",
+        "file": "worldbank-wdi-pakistan.jsonl",
+        "rows": 147,
+        "reason": "reference only: World Bank Pakistan facts, not SFT rows"
+      }
+    ]
+  },
+  "mixes": {
+    "builder_model": {
+      "train": {
+        "core": 4492,
+        "auxiliary": 669,
+        "total": 5161,
+        "auxiliary_ratio_of_core": 0.1489,
+        "auxiliary_share_of_total": 0.1296,
+        "by_aux_file": {
+          "cord-bills.jsonl": 247,
+          "extra-invoices-donut.jsonl": 135,
+          "function-calling.jsonl": 287
+        }
+      },
+      "val": {
+        "core": 508,
+        "auxiliary": 74,
+        "total": 582,
+        "auxiliary_ratio_of_core": 0.1457,
+        "auxiliary_share_of_total": 0.1271,
+        "by_aux_file": {
+          "cord-bills.jsonl": 27,
+          "extra-invoices-donut.jsonl": 15,
+          "function-calling.jsonl": 32
+        }
+      },
+      "core_total": 5000,
+      "auxiliary_total": 743,
+      "total": 5743,
+      "auxiliary_ratio_of_core": 0.1486
+    },
+    "onboard_model": {
+      "train": {
+        "core": 1522,
+        "auxiliary": 215,
+        "total": 1737,
+        "auxiliary_ratio_of_core": 0.1413,
+        "auxiliary_share_of_total": 0.1238,
+        "by_aux_file": {
+          "aya-urdu.jsonl": 90,
+          "extra-tatoeba-en-ur.jsonl": 54,
+          "massive-urdu.jsonl": 71
+        }
+      },
+      "val": {
+        "core": 171,
+        "auxiliary": 25,
+        "total": 196,
+        "auxiliary_ratio_of_core": 0.1462,
+        "auxiliary_share_of_total": 0.1276,
+        "by_aux_file": {
+          "aya-urdu.jsonl": 10,
+          "extra-tatoeba-en-ur.jsonl": 6,
+          "massive-urdu.jsonl": 9
+        }
+      },
+      "core_total": 1693,
+      "auxiliary_total": 240,
+      "total": 1933,
+      "auxiliary_ratio_of_core": 0.1418
+    },
+    "excluded_source_rows": 0
+  },
+  "files": {
+    "DATA_CARD.md": {
+      "rows": 0,
+      "sha256": "a3c6ec627becbe4f2baf4bd4b49b5468222ed522dddad9e89804a88e417bb42c"
+    },
+    "auxiliary/README.md": {
+      "rows": 0,
+      "sha256": "f464f1f633e1621c40e27675c0c5ea2e00349a1b8c28c8b798cc33f670806473"
+    },
+    "auxiliary/aya-urdu.jsonl": {
+      "rows": 100,
+      "sha256": "25a73b79dd9a4c43c6ed9a4634c17914152d148810330f0b64bab27cc10780b1"
+    },
+    "auxiliary/cord-bills.jsonl": {
+      "rows": 278,
+      "sha256": "5bf22f0b236b0eabed2b169de8d5c44f22b351078be5874ea6c3be1baed2969a"
+    },
+    "auxiliary/extra-invoices-donut.jsonl": {
+      "rows": 150,
+      "sha256": "488cfe7499dd80663cb1a74fd00a373ba0efdbe78080549d74bdd6dc0acf856a"
+    },
+    "auxiliary/extra-tatoeba-en-ur.jsonl": {
+      "rows": 60,
+      "sha256": "cee9d940f270f53b9019d7a03e5eee4b6f56e6551acab4136e70f83a6e8dcc13"
+    },
+    "auxiliary/function-calling.jsonl": {
+      "rows": 319,
+      "sha256": "266616d580c5790b459d29852b91e09a912813d1a5e31e35e719cf3d576b4c4c"
+    },
+    "auxiliary/manifest.json": {
+      "rows": 0,
+      "sha256": "8d7534d1ea66810388370c452de5c7e22c99d000cb532613d8bbb87f8c9b702d"
+    },
+    "auxiliary/massive-urdu.jsonl": {
+      "rows": 80,
+      "sha256": "9d789334596aa21b6f7fa496f1b5e2b9cb718fa5b9a36866ac607b33797c38c6"
+    },
+    "raw/builder-train.jsonl": {
+      "rows": 1798,
+      "sha256": "e782d65037e60a8b3af8908ab8740d2adf77173a36f84cd8844fe93a71aca7f2"
+    },
+    "raw/builder-val.jsonl": {
+      "rows": 202,
+      "sha256": "c2ab6b2e57a8998d8758baf8811b4c65ff9297cf05ed9c30f4f300af197903e0"
+    },
+    "raw/change-train.jsonl": {
+      "rows": 2694,
+      "sha256": "8132ea747a8cbbb747084256871c81c55eeb14344c984782fd1254beec116e05"
+    },
+    "raw/change-val.jsonl": {
+      "rows": 306,
+      "sha256": "7ab4e5bd42661bc494ff818ecf9baca9daaba27fd32f4f3d50dd6524cc9d88e9"
+    },
+    "raw/onboarding-train.jsonl": {
+      "rows": 1522,
+      "sha256": "0225489e8fc644b150c7554e4cd25168534e1d1abf969a2fcf90f93c833cd4ac"
+    },
+    "raw/onboarding-val.jsonl": {
+      "rows": 171,
+      "sha256": "2d5b5788f504d1efc8c2083e7124bac8590d5b5a09f3fd3dd4c2700ed639d2c9"
+    },
+    "sft/builder-model-train.jsonl": {
+      "rows": 5161,
+      "sha256": "0996f9af6cf6816a0acbd34c95ed368110ab963f6de30b6bc45f81aecbf74eec"
+    },
+    "sft/builder-model-val.jsonl": {
+      "rows": 582,
+      "sha256": "68e328163d1ce68667323d4a028839e4db4a0def4d181cfd6f9cb709e7c4437a"
+    },
+    "sft/builder-train.jsonl": {
+      "rows": 1798,
+      "sha256": "2098daeb98237f5f2097c52b45b1bee8796e3457863761e46d5bdd7506571419"
+    },
+    "sft/builder-val.jsonl": {
+      "rows": 202,
+      "sha256": "ef3657d5c2f6a36ff2f8f22e544bd53c198b34e5dd7000d9d7f1455e760f9bbd"
+    },
+    "sft/change-train.jsonl": {
+      "rows": 2694,
+      "sha256": "ac89b8140e38e2f89a2d0f5c7e3db9913b9362d3ec6bbc1135f4ccc54a036bdc"
+    },
+    "sft/change-val.jsonl": {
+      "rows": 306,
+      "sha256": "f69f7b4c761043e41d110f05fb7348887208c908f1bbeb8abe62f963566ff976"
+    },
+    "sft/onboard-model-train.jsonl": {
+      "rows": 1737,
+      "sha256": "e0b653e94d04e8a45dbd50f722947881c0ba99bfe68f5dfb8b0f843f8ba52b86"
+    },
+    "sft/onboard-model-val.jsonl": {
+      "rows": 196,
+      "sha256": "96b4bb1a3d6a3f5bde546dbb5ab3f86312395127b5ac95867e8905b17e74fe75"
+    },
+    "sft/onboarding-train.jsonl": {
+      "rows": 1522,
+      "sha256": "c229dda92489d6d7f4e07c10f27087196a9963bd90604bc565ea64da2a5bd54b"
+    },
+    "sft/onboarding-val.jsonl": {
+      "rows": 171,
+      "sha256": "f9b08b1b1315eec164b152a81a82f59bb8d199fb7b462834f7d74f8ee7019058"
+    }
+  },
+  "dataset_hash": "1d30b49874816922f51deb83449df1651b1fb182847b5e80077378dd8db2dc0d"
+}
