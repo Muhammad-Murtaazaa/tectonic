@@ -1,0 +1,196 @@
+{
+  "key": "inventory",
+  "version": 7,
+  "library_version": "1.0.0",
+  "name": "Inventory",
+  "icon": "box",
+  "settings": {
+    "track_lots": true,
+    "allow_negative": false
+  },
+  "entities": [
+    {
+      "key": "product",
+      "label": "Product",
+      "plural": "Products",
+      "table": "products",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "sku",
+          "label": "SKU",
+          "type": "text",
+          "required": true,
+          "unique": true,
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "system": true
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "ref",
+          "ref": "category",
+          "system": true
+        },
+        {
+          "key": "base_uom",
+          "label": "Unit",
+          "type": "ref",
+          "ref": "uom",
+          "required": true,
+          "system": true
+        },
+        {
+          "key": "track_lots",
+          "label": "Track lots",
+          "type": "bool",
+          "system": true
+        },
+        {
+          "key": "reorder_point",
+          "label": "Reorder at",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "sale_price",
+          "label": "Sale price",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "dye_house",
+          "label": "Dye house",
+          "type": "ref",
+          "ref": "supplier",
+          "custom": true,
+          "added_in": 7
+        },
+        {
+          "key": "staple_mm",
+          "label": "Staple length",
+          "type": "number",
+          "unit": "mm",
+          "custom": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "name",
+          "sku",
+          "category",
+          "on_hand",
+          "status"
+        ],
+        "filters": [
+          "category",
+          "location"
+        ],
+        "search": [
+          "name",
+          "sku",
+          "barcode"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "name",
+              "sku",
+              "category",
+              "base_uom"
+            ]
+          },
+          {
+            "title": "Custom",
+            "fields": [
+              "dye_house",
+              "staple_mm"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "stock_count",
+      "states": [
+        "draft",
+        "counting",
+        "review",
+        "posted"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "counting",
+          "action": "start",
+          "permission": "inventory.count.create"
+        },
+        {
+          "from": "counting",
+          "to": "review",
+          "action": "submit"
+        },
+        {
+          "from": "review",
+          "to": "posted",
+          "action": "post",
+          "permission": "inventory.count.approve",
+          "guards": [
+            "variance_reviewed"
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "low_stock_alert",
+      "entity": "product",
+      "when": {
+        "field": "on_hand",
+        "op": "<",
+        "value": "reorder_point"
+      },
+      "then": {
+        "notify": "store_keeper"
+      }
+    }
+  ],
+  "permissions": [
+    "inventory.product.view",
+    "inventory.product.edit",
+    "inventory.move.create",
+    "inventory.count.create",
+    "inventory.count.approve"
+  ],
+  "screens": [
+    "Inventory_01_Dashboard",
+    "Inventory_02_Products",
+    "Inventory_03_Product",
+    "Inventory_04_StockLevels",
+    "Inventory_05_Movements",
+    "Inventory_06_Transfer",
+    "Inventory_07_Count",
+    "Inventory_08_Reorder"
+  ],
+  "reports": [
+    "stock_valuation",
+    "slow_movers",
+    "reorder"
+  ]
+}

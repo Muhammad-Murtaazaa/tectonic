@@ -1,0 +1,55 @@
+{
+  "modules": [
+    {
+      "key": "finance",
+      "reason": "Every sale and purchase needs to post to your books.",
+      "settings": {
+        "chart_template": "pk_sme_manufacturing"
+      }
+    },
+    {
+      "key": "inventory",
+      "reason": "You hold cotton, yarn and fabric in two places.",
+      "settings": {
+        "track_lots": true,
+        "uoms": [
+          {
+            "name": "bale",
+            "base": "kg",
+            "factor": 170
+          }
+        ]
+      }
+    },
+    {
+      "key": "purchasing",
+      "reason": "You buy cotton from suppliers and want approvals.",
+      "settings": {
+        "approval_threshold": 500000
+      }
+    },
+    {
+      "key": "sales",
+      "reason": "You sell on credit to wholesale buyers.",
+      "settings": {
+        "credit_control": true
+      }
+    },
+    {
+      "key": "pos",
+      "reason": "Your Lahore shop sells walk-in.",
+      "settings": {
+        "locations": [
+          "Lahore shop"
+        ]
+      }
+    },
+    {
+      "key": "manufacturing",
+      "reason": "You turn cotton into yarn and fabric.",
+      "settings": {}
+    }
+  ],
+  "questions": [],
+  "notes": "People can be added later for 48 staff payroll."
+}

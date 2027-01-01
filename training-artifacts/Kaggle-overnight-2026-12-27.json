@@ -1,0 +1,6 @@
+{"builder_g1":{"verdict":"PASS","train_loss_first":2.3845,"train_loss_last":0.4025,"eval_loss_first":1.1919,"eval_loss_last":1.1919,"json_samples":"5/5","peak_vram_gb":8.1,"wall_min":99.4,"adapter_zip":"builder-smoke-artifacts.zip Kaggle Version2"},
+"builder_base":{"n":508,"json_valid":1.0,"schema_valid":0.0551,"module_f1":0.0,"kind_match":0.7288,"trap_not_applied":0.8676,"lang_match":0.5591},
+"onboard_base":{"n":171,"json_valid":0.883,"schema_valid":0.883,"lang_match":0.9536,"done":1.0,"slot_f1":0.8135},
+"builder_smoke_sanity_not_g2b":{"n":508,"json_valid":0.9744,"schema_valid":0.7972,"module_f1":0.9364,"kind_match":0.8161,"trap_not_applied":0.8657,"lang_match":0.9879},
+"onboard_g2_colab":{"stopped_step":110,"total":218,"reason":"Colab free GPU usage limit","checkpoint_drive":"checkpoint-100","eval_loss_100":0.1548},
+"label":"generator-copy metrics only"}

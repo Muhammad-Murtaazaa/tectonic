@@ -1,0 +1,52 @@
+{
+  "business_name": "Rehman Textile Mills",
+  "business_type": "manufacturing",
+  "industry": "textiles",
+  "country": "PK",
+  "city": "Faisalabad",
+  "language": "ur-Latn",
+  "currency": "PKR",
+  "fiscal_year_start_month": 7,
+  "locations": [
+    {
+      "name": "Mill",
+      "kind": "factory"
+    },
+    {
+      "name": "Lahore shop",
+      "kind": "store"
+    }
+  ],
+  "staff_count": 48,
+  "sells": [
+    "products"
+  ],
+  "sales_channels": [
+    "wholesale",
+    "walk_in"
+  ],
+  "buys_from_suppliers": true,
+  "holds_stock": true,
+  "manufactures": true,
+  "credit_sales": true,
+  "pos_needed": true,
+  "payroll_needed": true,
+  "projects": false,
+  "after_sales_service": false,
+  "tax": {
+    "sales_tax_registered": true,
+    "fbr_pos": false
+  },
+  "pain_points": [
+    "stock counts wrong",
+    "don't know profit per order"
+  ],
+  "special_rules": [
+    "POs above PKR 500,000 need owner approval",
+    "cotton bought in bales of 170 kg"
+  ],
+  "confidence": {
+    "manufactures": 0.95,
+    "pos_needed": 0.7
+  }
+}

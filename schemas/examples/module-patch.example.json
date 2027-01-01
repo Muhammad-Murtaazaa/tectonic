@@ -1,0 +1,34 @@
+{
+  "module": "inventory",
+  "base_version": 6,
+  "summary": "Add a Dye house field to products and a Lots by dye house report.",
+  "ops": [
+    {
+      "op": "add",
+      "path": "/entities/0/fields/-",
+      "value": {
+        "key": "dye_house",
+        "label": "Dye house",
+        "type": "ref",
+        "ref": "supplier",
+        "custom": true
+      }
+    },
+    {
+      "op": "add",
+      "path": "/entities/0/form/sections/1/fields/-",
+      "value": "dye_house"
+    },
+    {
+      "op": "add",
+      "path": "/reports/-",
+      "value": "lots_by_dye_house"
+    }
+  ],
+  "diff_plain": [
+    "New field Dye house on Products (optional, picks a supplier)",
+    "Shown in the product form under Custom",
+    "New report: Lots by dye house"
+  ],
+  "risk": "low"
+}
