@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trial balance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; min-height: 1000px; display: flex; flex-wrap: wrap; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+  <dc-import name="GL_Sidebar" theme="{{theme}}" active="Trial balance" hint-size="248px,1000px"></dc-import>
+
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="GL_Topbar" theme="{{theme}}" crumb="Trial balance" hint-size="100%,64px"></dc-import>
+
+    <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px; min-width: 0;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em;">Trial balance</h1>
+          <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{subtitle}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="printer" title="Print  ⌘P">Print</x-import>
+          <div style="position: relative;">
+            <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="download" icon-end="chevron-down" title="Export  ⌘E">Export</x-import>
+            <sc-if value="{{showTips}}" hint-placeholder-val="{{false}}">
+              <div role="tooltip" style="position: absolute; top: 48px; right: 0; z-index: 6; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 8px 6px 10px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; box-shadow: var(--shadow-float);">Export PDF or Excel<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--on-inverse-muted);">⌘E</kbd></div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <div role="toolbar" aria-label="Report options" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="tb-period" style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted);">Period</label>
+          <div style="display: flex; align-items: center; gap: 8px; width: 200px; height: 36px; padding: 0 10px 0 12px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface);">
+            <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="calendar" size="{{n16}}"></x-import></span>
+            <input id="tb-period" role="combobox" aria-expanded="false" readonly value="{{period}}" title="Previous / next period  [ ]" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;">
+            <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n14}}"></x-import></span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <label for="tb-cmp" style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted);">Compare to</label>
+          <div style="display: flex; align-items: center; gap: 8px; width: 180px; height: 36px; padding: 0 10px 0 12px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface);">
+            <input id="tb-cmp" role="combobox" aria-expanded="false" readonly value="{{compare}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;">
+            <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n14}}"></x-import></span>
+          </div>
+        </div>
+        <div role="group" aria-label="Basis" style="display: inline-flex; padding: 2px; border-radius: 9999px; border: 1px solid var(--line-strong);">
+          <button type="button" aria-pressed="true" style="all: unset; box-sizing: border-box; height: 30px; padding: 0 12px; border-radius: 9999px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; font-weight: 500; cursor: pointer;">Unadjusted</button>
+          <button type="button" aria-pressed="false" style="all: unset; box-sizing: border-box; height: 30px; padding: 0 12px; border-radius: 9999px; color: var(--ink-muted); font-size: 12px; line-height: 16px; font-weight: 500; cursor: pointer;">Adjusted</button>
+        </div>
+        <span style="padding-bottom: 6px;"><x-import component-from-global-scope="Tectonic.Switch" label="Hide zero balances" default-checked="{{yes}}"></x-import></span>
+        <span style="flex: 1;"></span>
+        <div style="display: flex; align-items: center; gap: 8px; width: 240px; height: 36px; padding: 0 8px 0 12px; box-sizing: border-box; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--surface);">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="search" size="{{n16}}"></x-import></span>
+          <input aria-label="Find an account" readonly value="" placeholder="Find an account" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;">
+          <kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--ink-muted);">/</kbd>
+        </div>
+      </div>
+
+      <sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+          <div style="flex: 1 1 520px;">
+            <x-import component-from-global-scope="Tectonic.Alert" tone="danger" title="Out of balance by PKR 50,000.00">JE-2026-10-0398 posted a one-sided line to 9999 Suspense on 27 Oct. Correct or reverse it, then re-run the trial balance.</x-import>
+          </div>
+          <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="file">Open JE-2026-10-0398</x-import>
+          <x-import component-from-global-scope="Tectonic.Button" variant="inverse" icon="arrow-left">Reverse entry</x-import>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{hasData}}" hint-placeholder-val="{{true}}">
+        <section aria-label="Totals" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line);">
+            <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Total debits · Oct</span>
+            <span style="font-size: 18px; line-height: 26px; font-weight: 600; font-variant-numeric: tabular-nums;">PKR 1,862,416,880.00</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line);">
+            <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Total credits · Oct</span>
+            <span style="font-size: 18px; line-height: 26px; font-weight: 600; font-variant-numeric: tabular-nums;">{{totCr}}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: {{diffBorder}};">
+            <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Difference</span>
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px;"><span style="font-size: 18px; line-height: 26px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{diffColor}};">{{diff}}</span><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{diffTone}}" icon="{{diffIcon}}">{{diffLabel}}</x-import></span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line);">
+            <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Accounts with balances</span>
+            <span style="font-size: 18px; line-height: 26px; font-weight: 600; font-variant-numeric: tabular-nums;">{{acctCount}}</span>
+          </div>
+        </section>
+
+        <section aria-label="Trial balance by account" style="display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden;">
+          <div style="overflow: auto; max-height: 560px;">
+            <div role="table" aria-label="Trial balance, October 2026" style="min-width: 1000px; font-size: 13px; line-height: 18px;">
+              <div role="row" style="position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: minmax(240px, 1fr) 150px 150px 164px 164px 96px; align-items: center; height: 40px; background: var(--surface-strong); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted);">
+                <span role="columnheader" aria-sort="ascending" style="padding: 0 16px; display: inline-flex; align-items: center; gap: 4px; color: var(--ink);">Account<x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n14}}" title="Sorted by code"></x-import></span>
+                <span role="columnheader" style="padding: 0 12px; text-align: right;">Debits · Oct</span>
+                <span role="columnheader" style="padding: 0 12px; text-align: right;">Credits · Oct</span>
+                <span role="columnheader" style="padding: 0 12px; text-align: right;">Closing debit</span>
+                <span role="columnheader" style="padding: 0 12px; text-align: right;">Closing credit</span>
+                <span role="columnheader" style="padding: 0 16px 0 12px; text-align: right;">vs Sep</span>
+              </div>
+
+              <sc-if value="{{showRows}}" hint-placeholder-val="{{true}}">
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="20">
+                  <sc-if value="{{r.isGroup}}" hint-placeholder-val="{{false}}">
+                    <div role="row" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px; background: var(--surface-raised); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.02em;">
+                      <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n14}}"></x-import></span>{{r.name}}<span style="font-weight: 400; color: var(--ink-subtle);">{{r.count}}</span>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{r.isRow}}" hint-placeholder-val="{{true}}">
+                    <div role="row" aria-selected="{{r.selStr}}" style="display: grid; grid-template-columns: minmax(240px, 1fr) 150px 150px 164px 164px 96px; align-items: center; height: 36px; border-bottom: 1px solid var(--line); background: {{r.bg}};">
+                      <span role="cell" style="display: flex; align-items: center; gap: 10px; padding: 0 16px 0 38px; min-width: 0;">
+                        <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); width: 36px; flex: none;">{{r.code}}</span>
+                        <a href="#" style="color: var(--ink); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.name}}</a>
+                        <sc-if value="{{r.hover}}" hint-placeholder-val="{{false}}"><span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-muted); white-space: nowrap;">Open ledger<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--line-strong);">↵</kbd></span></sc-if>
+                      </span>
+                      <span role="cell" style="padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums;">{{r.dr}}</span>
+                      <span role="cell" style="padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums;">{{r.cr}}</span>
+                      <span role="cell" style="padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500;">{{r.cdr}}</span>
+                      <span role="cell" style="padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500;">{{r.ccr}}</span>
+                      <span role="cell" style="padding: 0 16px 0 12px; text-align: right; font-variant-numeric: tabular-nums; color: {{r.chgColor}}; font-weight: {{r.chgWeight}};">{{r.chg}}</span>
+                    </div>
+                  </sc-if>
+                </sc-for>
+              </sc-if>
+
+              <sc-if value="{{isLoading}}" hint-placeholder-val="{{false}}">
+                <div aria-busy="true">
+                  <sc-for list="{{skel}}" as="s" hint-placeholder-count="14">
+                    <div role="row" style="display: grid; grid-template-columns: minmax(240px, 1fr) 150px 150px 164px 164px 96px; align-items: center; height: 36px; border-bottom: 1px solid var(--line);">
+                      <span style="display: flex; gap: 10px; padding-left: 38px;"><span style="width: 36px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span><span style="width: {{s.w}}; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span></span>
+                      <span style="margin: 0 12px 0 40px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                      <span style="margin: 0 12px 0 40px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                      <span style="margin: 0 12px 0 40px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                      <span style="margin: 0 12px 0 40px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                      <span style="margin: 0 16px 0 40px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+          <div role="row" style="display: grid; grid-template-columns: minmax(240px, 1fr) 150px 150px 164px 164px 96px; align-items: center; min-height: 44px; border-top: 1px solid var(--line-strong); background: var(--surface-strong); font-size: 13px; line-height: 18px; font-weight: 700; min-width: 1000px;">
+            <span role="cell" style="padding: 0 16px;">Totals · {{acctCount}} accounts</span>
+            <span role="cell" style="padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums;">{{fDr}}</span>
+            <span role="cell" style="padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums; color: {{fCrColor}};">{{fCr}}</span>
+            <span role="cell" style="padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums;">{{fCdr}}</span>
+            <span role="cell" style="padding: 0 12px; text-align: right; font-variant-numeric: tabular-nums; color: {{fCrColor}};">{{fCcr}}</span>
+            <span role="cell"></span>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+        <section style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 96px 24px; text-align: center; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+          <span style="display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 9999px; background: var(--surface-strong); color: var(--ink-muted);"><x-import component-from-global-scope="Tectonic.Icon" name="calculator" size="{{n24}}"></x-import></span>
+          <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Nothing posted in November 2026 yet</h2>
+          <p style="margin: 0; max-width: 460px; color: var(--ink-muted);">The trial balance appears once the first November entry posts. October is still open with 12 drafts.</p>
+          <div style="display: flex; gap: 8px; margin-top: 4px;">
+            <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="chevron-left" title="Previous period  [">View October 2026</x-import>
+            <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="plus" title="New journal entry  N">New journal entry</x-import>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+
+  <sc-if value="{{isDrawer}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 20; background: rgba(11, 11, 11, 0.48);"></div>
+    <div style="position: absolute; top: 0; right: 0; z-index: 21; width: 640px;">
+      <dc-import name="GL_LedgerDrawer" theme="{{theme}}" hint-size="640px,1000px"></dc-import>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"state":{"editor":"enum","options":["default","drawer","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const isDefault = st === 'default', isDrawer = st === 'drawer', isEmpty = st === 'empty', isLoading = st === 'loading', isError = st === 'error';
+    const neg = 'var(--danger-text)';
+    const G = (name, count) => ({ isGroup: true, isRow: false, name, count });
+    const R = (code, name, dr, cr, cdr, ccr, chg) => {
+      const down = chg.startsWith('(');
+      const big = Math.abs(parseFloat(chg.replace(/[()+%]/g, ''))) >= 10;
+      return { isGroup: false, isRow: true, code, name, dr: dr || '—', cr: cr || '—', cdr: cdr || '—', ccr: ccr || '—', chg, chgColor: down ? neg : 'var(--ink-muted)', chgWeight: big ? 700 : 400 };
+    };
+    let rows = [
+      G('Assets', '· 64'),
+      R('1110', 'Cash in hand', '412,000.00', '386,400.00', '1,245,600.00', '', '+2.1%'),
+      R('1120', 'Bank · Indus Commercial ****0142', '188,420,600.50', '172,906,110.00', '39,880,214.50', '', '+63.7%'),
+      R('1125', 'Bank · First Lahore ****7781 (USD)', '5,178,240.00', '3,120,000.00', '7,352,544.00', '', '+38.9%'),
+      R('1200', 'Accounts receivable', '126,400,000.00', '118,232,000.00', '214,690,300.00', '', '+4.0%'),
+      R('1300', 'Inventory · raw cotton', '24,880,000.00', '31,204,500.00', '268,114,000.00', '', '(2.3%)'),
+      R('1525', 'Accumulated depreciation · plant & machinery', '', '2,850,000.00', '', '312,600,000.00', '+0.9%'),
+      G('Liabilities', '· 38'),
+      R('2110', 'Accounts payable', '98,400,000.00', '104,220,700.00', '', '186,402,700.00', '+3.2%'),
+      R('2150', 'Sales tax payable', '18,240,000.00', '21,880,400.00', '', '21,880,400.00', '+20.0%'),
+      R('2310', 'Payroll payable', '', '18,742,300.00', '', '18,742,300.00', '—'),
+      G('Equity', '· 9'),
+      R('3100', 'Share capital', '', '', '', '500,000,000.00', '0.0%'),
+      G('Income', '· 31'),
+      R('4100', 'Sales · yarn export', '', '78,240,000.00', '', '312,880,000.00', '+6.8%'),
+      R('4200', 'Sales · local fabric', '1,140,000.00', '48,160,000.00', '', '169,730,000.00', '(1.2%)'),
+      G('Expenses', '· 26'),
+      R('5100', 'Raw cotton consumed', '52,600,000.00', '', '214,180,000.00', '', '+3.9%'),
+      R('6105', 'Depreciation · plant & machinery', '2,850,000.00', '', '11,400,000.00', '', '0.0%'),
+      R('6200', 'Salaries & wages', '18,742,300.00', '', '73,512,600.00', '', '+1.4%'),
+      R('6300', 'Power & fuel', '14,900,000.00', '', '57,330,000.00', '', '+6.3%')
+    ];
+    if (isError) rows = rows.concat([G('Suspense', '· 1'), { ...R('9999', 'Suspense · one-sided line from JE-2026-10-0398', '50,000.00', '', '50,000.00', '', '—'), bg: 'var(--danger-fill)' }]);
+    rows = rows.map((r) => {
+      if (!r.isRow) return r;
+      const hover = isDefault && r.code === '1200';
+      const sel = isDrawer && r.code === '1200';
+      return { ...r, hover, selStr: sel ? 'true' : 'false', bg: r.bg || (sel ? 'var(--lime-tint)' : hover ? 'var(--surface-raised)' : 'transparent') };
+    });
+    return {
+      theme: this.props.theme ?? 'dark',
+      isDrawer, isEmpty, isLoading, isError,
+      showTips: isDefault,
+      hasData: !isEmpty,
+      showRows: !isLoading && !isEmpty,
+      period: isEmpty ? 'Nov 2026 · P5' : 'Oct 2026 · P4',
+      compare: isEmpty ? 'Oct 2026' : 'Sep 2026',
+      subtitle: isEmpty ? 'As of 30 Nov 2026 · unadjusted · PKR' : isLoading ? 'Calculating balances for 214 accounts…' : 'As of 31 Oct 2026 · unadjusted · PKR · 16 of 168 accounts shown',
+      totCr: isError ? 'PKR 1,862,366,880.00' : isLoading ? '…' : 'PKR 1,862,416,880.00',
+      diff: isError ? '(PKR 50,000.00)' : isLoading ? '…' : 'PKR 0.00',
+      diffColor: isError ? neg : 'var(--ink)',
+      diffBorder: isError ? '1px solid var(--danger-text)' : '1px solid var(--line)',
+      diffTone: isError ? 'danger' : isLoading ? 'neutral' : 'positive',
+      diffIcon: isError ? 'alert' : isLoading ? 'loader' : 'check-circle',
+      diffLabel: isError ? 'Out of balance' : isLoading ? 'Checking' : 'Balanced',
+      acctCount: isLoading ? '…' : isError ? '169' : '168',
+      fDr: isLoading ? '' : 'PKR 1,862,416,880.00',
+      fCr: isLoading ? '' : isError ? 'PKR 1,862,366,880.00' : 'PKR 1,862,416,880.00',
+      fCdr: isLoading ? '' : 'PKR 2,214,904,512.40',
+      fCcr: isLoading ? '' : isError ? 'PKR 2,214,854,512.40' : 'PKR 2,214,904,512.40',
+      fCrColor: isError ? neg : 'var(--ink)',
+      rows,
+      skel: [180, 220, 140, 260, 200, 160, 240, 190, 150, 230, 170, 210, 250, 180].map((w) => ({ w: w + 'px' })),
+      yes: true,
+      n14: 14, n16: 16, n24: 24
+    };
+  }
+}
+</script>
+</body>
+</html>

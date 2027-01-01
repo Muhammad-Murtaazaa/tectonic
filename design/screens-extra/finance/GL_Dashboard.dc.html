@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Finance dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; min-height: 1000px; display: flex; flex-wrap: wrap; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+  <dc-import name="GL_Sidebar" theme="{{theme}}" active="Dashboard" hint-size="248px,1000px"></dc-import>
+
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="GL_Topbar" theme="{{theme}}" crumb="Dashboard" hint-size="100%,64px"></dc-import>
+
+    <main style="flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 24px; min-width: 0;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em;">Finance overview</h1>
+          <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{subtitle}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <x-import component-from-global-scope="Tectonic.Tabs" label="Period range" items="{{tabs}}" value="mtd"></x-import>
+          <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="download" title="Export  ⌘E">Export</x-import>
+          <div style="position: relative;">
+            <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="plus" title="New journal entry  N">New journal entry</x-import>
+            <sc-if value="{{showTips}}" hint-placeholder-val="{{false}}">
+              <div role="tooltip" style="position: absolute; top: 48px; right: 0; z-index: 6; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 8px 6px 10px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; box-shadow: var(--shadow-float);">New journal entry<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--on-inverse-muted);">N</kbd></div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{showAgent}}" hint-placeholder-val="{{true}}">
+        <x-import component-from-global-scope="Tectonic.Alert" tone="agent" title="3 entries are waiting on you">October depreciation (draft), FX revaluation (pending approval) and the audit fee accrual (draft) · PKR 5,426,400.00 in total.</x-import>
+      </sc-if>
+      <sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <x-import component-from-global-scope="Tectonic.Alert" tone="danger" title="Some figures couldn't refresh">Revenue and expense totals didn't load (error 503 · ref GL-7F2A). Showing the last good figures from 14:02. Posting still works.</x-import>
+          <div style="display: flex; gap: 8px;">
+            <x-import component-from-global-scope="Tectonic.Button" variant="inverse" size="sm" icon="loader" title="Retry  R">Retry now</x-import>
+            <x-import component-from-global-scope="Tectonic.Button" variant="ghost" size="sm">Copy error details</x-import>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showKpis}}" hint-placeholder-val="{{true}}">
+        <section aria-label="Key figures" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+          <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+            <x-import component-from-global-scope="Tectonic.KpiCard" label="{{k.label}}" value="{{k.value}}" icon="{{k.icon}}" delta="{{k.delta}}" delta-tone="{{k.tone}}" direction="{{k.dir}}" caption="{{k.caption}}" trend="{{k.trend}}" trend-color="{{k.color}}"></x-import>
+          </sc-for>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{showCharts}}" hint-placeholder-val="{{true}}">
+        <section style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px;">
+          <div style="padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); min-width: 0;">
+            <sc-if value="{{chartOk}}" hint-placeholder-val="{{true}}">
+              <x-import component-from-global-scope="Tectonic.LineChart" title="Revenue vs expenses" subtitle="Last 12 months · PKR millions" height="{{n196}}" labels="{{months}}" series="{{series}}" format="{{fmtM}}"></x-import>
+            </sc-if>
+            <sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+              <div style="height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; border-radius: 12px; border: 1px dashed var(--line-strong);">
+                <span style="color: var(--danger-text); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="alert" size="{{n24}}"></x-import></span>
+                <span style="font-weight: 600;">Chart unavailable</span>
+                <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">Monthly totals failed to load.</span>
+                <x-import component-from-global-scope="Tectonic.Button" variant="outline" size="sm">Retry</x-import>
+              </div>
+            </sc-if>
+          </div>
+          <div style="padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); min-width: 0;">
+            <x-import component-from-global-scope="Tectonic.BreakdownBar" title="Expenses by category · October" total="PKR 108.2M" items="{{mix}}" format="{{fmtM}}"></x-import>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{showLists}}" hint-placeholder-val="{{true}}">
+        <section style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px;">
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); min-width: 0;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+              <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Needs attention</h2>
+              <a href="GL_PeriodClose.dc.html" style="font-size: 13px; line-height: 18px; color: var(--lime-text);">October close · 6 of 14</a>
+            </div>
+            <x-import component-from-global-scope="Tectonic.ProgressBar" value="{{n6}}" max="{{n14}}" size="sm" tone="lime" label="Close progress"></x-import>
+            <sc-for list="{{attention}}" as="a" hint-placeholder-count="4">
+              <a href="{{a.href}}" style="display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none;">
+                <span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 9999px; background: var(--surface-strong);"><x-import component-from-global-scope="Tectonic.Icon" name="{{a.icon}}" size="{{n16}}"></x-import></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+                  <span style="font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{a.title}}</span>
+                  <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{a.meta}}</span>
+                </span>
+                <span style="font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; color: {{a.amtColor}};">{{a.amt}}</span>
+                <x-import component-from-global-scope="Tectonic.StatusPill" tone="{{a.tone}}">{{a.status}}</x-import>
+              </a>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); min-width: 0;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px;">
+              <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Recent journal entries</h2>
+              <a href="GL_Journals.dc.html" style="font-size: 13px; line-height: 18px; color: var(--lime-text);">View all</a>
+            </div>
+            <sc-for list="{{recent}}" as="r" hint-placeholder-count="5">
+              <a href="#" style="display: grid; grid-template-columns: 132px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 13px; line-height: 18px;">
+                <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">{{r.id}}</span>
+                <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.memo}}</span>
+                <span style="text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: {{r.amtColor}};">{{r.amt}}</span>
+                <x-import component-from-global-scope="Tectonic.StatusPill" tone="{{r.tone}}">{{r.status}}</x-import>
+              </a>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+        <section style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px;">
+          <div style="display: flex; flex-direction: column; gap: 20px; padding: 32px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Your ledger has no postings yet</h2>
+              <p style="margin: 0; max-width: 560px; color: var(--ink-muted);">Figures and charts fill in as soon as the first entries post. Three steps get Indus Textiles running.</p>
+            </div>
+            <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-raised);">
+                <span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 9999px; background: {{s.discBg}}; color: {{s.discFg}}; font-weight: 600;">{{s.n}}</span>
+                <span style="flex: 1; display: flex; flex-direction: column;">
+                  <span style="font-weight: 600;">{{s.title}}</span>
+                  <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{s.meta}}</span>
+                </span>
+                <x-import component-from-global-scope="Tectonic.Button" variant="{{s.variant}}" size="sm" icon="{{s.icon}}">{{s.cta}}</x-import>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 16px; background: var(--lime); color: var(--on-lime);">
+            <x-import component-from-global-scope="Tectonic.AgentMark" size="{{n40}}"></x-import>
+            <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Or let the agent set it up</h2>
+            <p style="margin: 0; font-size: 14px; line-height: 20px;">Upload last year's trial balance as PDF or Excel. The agent maps it to your accounts and drafts the opening entry for you to approve.</p>
+            <x-import component-from-global-scope="Tectonic.Button" variant="inverse" icon="paperclip">Upload trial balance</x-import>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{isLoading}}" hint-placeholder-val="{{false}}">
+        <div aria-busy="true" aria-label="Loading finance figures" style="display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+            <sc-for list="{{four}}" as="x" hint-placeholder-count="4">
+              <div style="display: flex; flex-direction: column; gap: 14px; height: 148px; box-sizing: border-box; padding: 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+                <span style="width: 40%; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                <span style="width: 70%; height: 24px; border-radius: 8px; background: var(--surface-strong);"></span>
+                <span style="margin-top: auto; width: 100%; height: 32px; border-radius: 8px; background: var(--surface-strong);"></span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px;">
+            <div style="height: 284px; box-sizing: border-box; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px;">
+              <span style="width: 30%; height: 12px; border-radius: 9999px; background: var(--surface-strong);"></span>
+              <span style="flex: 1; border-radius: 12px; background: var(--surface-strong);"></span>
+            </div>
+            <div style="height: 284px; box-sizing: border-box; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px;">
+              <span style="width: 50%; height: 12px; border-radius: 9999px; background: var(--surface-strong);"></span>
+              <span style="height: 20px; border-radius: 9999px; background: var(--surface-strong);"></span>
+              <sc-for list="{{four}}" as="x" hint-placeholder-count="4"><span style="width: 80%; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span></sc-for>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px;">
+            <div style="height: 220px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);"></div>
+            <div style="height: 220px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);"></div>
+          </div>
+          <span role="status" style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Loading October 2026 figures…</span>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+
+  <sc-if value="{{isDrawer}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 20; background: rgba(11, 11, 11, 0.48);"></div>
+    <div style="position: absolute; top: 0; right: 0; z-index: 21; width: 640px;">
+      <dc-import name="GL_JEDrawer" theme="{{theme}}" state="empty" tips="{{no}}" hint-size="640px,1000px"></dc-import>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"state":{"editor":"enum","options":["default","drawer","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const isDefault = st === 'default', isDrawer = st === 'drawer', isEmpty = st === 'empty', isLoading = st === 'loading', isError = st === 'error';
+    const live = isDefault || isDrawer || isError;
+    const neg = 'var(--danger-text)', ink = 'var(--ink)';
+    const rev = [98.2, 104.6, 92.4, 101.8, 110.3, 114.9, 108.7, 112.5, 117.2, 113.8, 119.2, 126.4];
+    const exp = [88.1, 92.7, 86.9, 90.4, 95.2, 99.8, 97.1, 98.6, 101.9, 100.7, 104.9, 108.2];
+    const stale = isError ? 'as of 14:02' : null;
+    const kpisLive = [
+      { label: 'Cash & bank · PKR', value: '48.48M', icon: 'wallet', delta: '+4.2%', tone: 'positive', dir: 'up', caption: stale || 'vs 30 Sep', trend: [39.1, 41.6, 40.2, 43.8, 42.5, 44.9, 46.5, 48.48], color: 'var(--chart-1)' },
+      { label: 'Revenue · Oct · PKR', value: '126.4M', icon: 'receipt', delta: '+6.0%', tone: 'positive', dir: 'up', caption: stale || 'vs Sep', trend: rev, color: 'var(--chart-1)' },
+      { label: 'Expenses · Oct · PKR', value: '108.2M', icon: 'card', delta: '+3.1%', tone: 'warning', dir: 'up', caption: stale || 'vs Sep', trend: exp, color: 'var(--chart-2)' },
+      { label: 'Net profit · Oct · PKR', value: '18.2M', icon: 'chart', delta: '+1.8 pts', tone: 'positive', dir: 'up', caption: stale || '14.4% margin', trend: rev.map((r, i) => +(r - exp[i]).toFixed(1)), color: 'var(--chart-1)' }
+    ];
+    const kpisEmpty = kpisLive.map((k) => ({ ...k, value: '0.00', delta: null, tone: undefined, dir: undefined, caption: 'No postings yet', trend: undefined }));
+    return {
+      theme: this.props.theme ?? 'dark',
+      isDrawer, isEmpty, isLoading, isError,
+      showTips: isDefault,
+      showAgent: isDefault || isDrawer,
+      subtitle: isEmpty ? 'Indus Textiles (Pvt) Ltd · ledger created 30 Oct 2026 · base currency PKR' : 'Indus Textiles (Pvt) Ltd · October 2026 (P4 of FY 2026-27) · base currency PKR',
+      tabs: [{ id: 'mtd', label: 'Month' }, { id: 'qtd', label: 'Quarter' }, { id: 'ytd', label: 'Year to date' }],
+      showKpis: live || isEmpty,
+      kpis: isEmpty ? kpisEmpty : kpisLive,
+      showCharts: live,
+      chartOk: !isError,
+      months: ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+      series: [{ name: 'Revenue', values: rev }, { name: 'Expenses', values: exp }],
+      fmtM: (v) => 'PKR ' + (Math.round(v * 10) / 10) + 'M',
+      mix: [
+        { label: 'Raw cotton & yarn', value: 52.6 },
+        { label: 'Salaries & wages', value: 18.7 },
+        { label: 'Power & fuel', value: 14.9 },
+        { label: 'Freight', value: 6.1 },
+        { label: 'Depreciation', value: 3.45 },
+        { label: 'Other', value: 12.45 }
+      ],
+      showLists: live,
+      attention: [
+        { icon: 'building', title: 'Bank rec · Indus Commercial ****0142', meta: '3 unmatched lines · due 2 Nov', amt: 'PKR 412,750.00', amtColor: ink, status: 'In progress', tone: 'caution', href: 'GL_PeriodClose.dc.html' },
+        { icon: 'alert', title: 'AP control vs supplier sub-ledger', meta: 'Blocks the close · Bilal Ahmed', amt: '(PKR 18,200.00)', amtColor: neg, status: 'Blocked', tone: 'danger', href: 'GL_PeriodClose.dc.html' },
+        { icon: 'clock', title: '5 entries awaiting approval', meta: 'Oldest from 28 Oct', amt: 'PKR 21,904,700.00', amtColor: ink, status: 'Review', tone: 'caution', href: 'GL_Journals.dc.html' },
+        { icon: 'receipt', title: '9 customer invoices over 30 days', meta: 'Largest: Lumen Labs, USD 7,240.00', amt: 'PKR 11,742,300.00', amtColor: ink, status: 'Overdue', tone: 'warning', href: '#' }
+      ],
+      recent: [
+        { id: 'JE-2026-10-0412', memo: 'October depreciation', amt: 'PKR 3,450,000.00', amtColor: ink, status: 'Draft', tone: 'neutral' },
+        { id: 'JE-2026-10-0411', memo: 'Payroll October', amt: 'PKR 18,742,300.00', amtColor: ink, status: 'Pending', tone: 'caution' },
+        { id: 'JE-2026-10-0410', memo: 'INV-2026-0118 · Northwind Traders', amt: 'USD 18,600.00', amtColor: ink, status: 'Posted', tone: 'positive' },
+        { id: 'JE-2026-10-0409', memo: 'Wire received – Ravi Denim Exports', amt: 'PKR 6,200,000.00', amtColor: ink, status: 'Posted', tone: 'positive' },
+        { id: 'JE-2026-10-0405', memo: 'Reversal · duplicate utility accrual', amt: '(PKR 286,500.00)', amtColor: neg, status: 'Reversed', tone: 'warning' }
+      ],
+      steps: [
+        { n: '✓', title: 'Chart of accounts', meta: '186 accounts from the Textile manufacturing (Pakistan) template', cta: 'Review', variant: 'outline', icon: 'layers', discBg: 'var(--lime)', discFg: 'var(--on-lime)' },
+        { n: '2', title: 'Opening balances', meta: 'Import a trial balance as of 30 Jun 2026 (CSV or Excel)', cta: 'Import', variant: 'primary', icon: 'paperclip', discBg: 'var(--inverse)', discFg: 'var(--on-inverse)' },
+        { n: '3', title: 'First journal entry', meta: 'Or connect sales, purchasing and payroll to post automatically', cta: 'New entry', variant: 'outline', icon: 'plus', discBg: 'var(--surface-strong)', discFg: 'var(--ink)' }
+      ],
+      four: [1, 2, 3, 4],
+      no: false,
+      n6: 6, n14: 14, n16: 16, n24: 24, n40: 40, n196: 196
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sidebar navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="display: flex; font-family: var(--font-sans); color: var(--ink);">
+
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}">
+<nav aria-label="Main navigation" style="width: 248px; min-height: 1000px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 16px 12px; background: var(--surface); border-right: 1px solid var(--line);">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 0 4px 0 6px; height: 40px;">
+    <img src="/_blob/1de7ffe17ff61bc1ba1655a393dcd206" alt="" style="width: 32px; height: 32px; border-radius: 8px; display: block;">
+    <span style="flex: 1; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em;">Tectonic</span>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="chevron-left" label="Collapse sidebar ([)" title="Collapse sidebar  [" variant="ghost" size="sm"></x-import>
+  </div>
+
+  <a href="#" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 6px; border-radius: 9999px; background: var(--surface-strong); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 500;">
+    <x-import component-from-global-scope="Tectonic.AgentMark" size="{{n28}}"></x-import>
+    <span style="flex: 1;">Ask Tectonic</span>
+    <kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--ink-muted);">⌘J</kbd>
+  </a>
+
+  <div style="display: flex; flex-direction: column; gap: 2px;">
+    <sc-for list="{{top}}" as="it" hint-placeholder-count="2">
+      <a href="#" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 10px; color: var(--ink-muted); text-decoration: none; font-size: 14px; line-height: 20px;">
+        <x-import component-from-global-scope="Tectonic.Icon" name="{{it.icon}}" size="{{n18}}"></x-import>
+        <span style="flex: 1;">{{it.label}}</span>
+        <sc-if value="{{it.count}}" hint-placeholder-val="{{false}}">
+          <span style="min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 9999px; background: var(--lime); color: var(--on-lime); font-size: 11px; line-height: 20px; font-weight: 600; text-align: center;">{{it.count}}</span>
+        </sc-if>
+      </a>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px;">
+    <span style="padding: 0 10px 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-subtle);">Modules</span>
+    <sc-for list="{{modules}}" as="m" hint-placeholder-count="6">
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <button type="button" aria-expanded="{{m.openStr}}" style="all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 10px; cursor: pointer; color: var(--ink); font-size: 14px; line-height: 20px; font-weight: 500;">
+          <x-import component-from-global-scope="Tectonic.Icon" name="{{m.icon}}" size="{{n18}}"></x-import>
+          <span style="flex: 1;">{{m.name}}</span>
+          <span style="color: var(--ink-subtle); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="{{m.chev}}" size="{{n16}}"></x-import></span>
+        </button>
+        <sc-if value="{{m.open}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 2px; padding: 2px 0 6px 28px;">
+            <sc-for list="{{m.items}}" as="it" hint-placeholder-count="6">
+              <sc-if value="{{it.on}}" hint-placeholder-val="{{false}}">
+                <a href="{{it.href}}" aria-current="page" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 9999px; background: var(--inverse); color: var(--on-inverse); text-decoration: none; font-size: 13px; line-height: 18px; font-weight: 600;">
+                  <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--lime);"></span>
+                  <span style="flex: 1;">{{it.label}}</span>
+                </a>
+              </sc-if>
+              <sc-if value="{{it.off}}" hint-placeholder-val="{{true}}">
+                <a href="{{it.href}}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 9999px; color: var(--ink-muted); text-decoration: none; font-size: 13px; line-height: 18px;">
+                  <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--line-strong);"></span>
+                  <span style="flex: 1;">{{it.label}}</span>
+                  <sc-if value="{{it.count}}" hint-placeholder-val="{{false}}">
+                    <span style="font-size: 12px; line-height: 16px; color: var(--ink-subtle); font-variant-numeric: tabular-nums;">{{it.count}}</span>
+                  </sc-if>
+                </a>
+              </sc-if>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 12px; border-top: 1px solid var(--line);">
+    <a href="#" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 10px; color: var(--ink-muted); text-decoration: none; font-size: 14px; line-height: 20px;">
+      <x-import component-from-global-scope="Tectonic.Icon" name="workflow" size="{{n18}}"></x-import><span>Build a module</span>
+    </a>
+    <a href="#" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 10px; color: var(--ink-muted); text-decoration: none; font-size: 14px; line-height: 20px;">
+      <x-import component-from-global-scope="Tectonic.Icon" name="settings" size="{{n18}}"></x-import><span>Settings</span>
+    </a>
+  </div>
+</nav>
+</sc-if>
+
+<sc-if value="{{collapsed}}" hint-placeholder-val="{{false}}">
+<nav aria-label="Main navigation" style="width: 72px; min-height: 1000px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 0; background: var(--surface); border-right: 1px solid var(--line);">
+  <img src="/_blob/1de7ffe17ff61bc1ba1655a393dcd206" alt="Tectonic" style="width: 36px; height: 36px; border-radius: 9px; display: block;">
+  <x-import component-from-global-scope="Tectonic.IconButton" icon="chevron-right" label="Expand sidebar ([)" title="Expand sidebar  [" variant="ghost" size="sm"></x-import>
+  <x-import component-from-global-scope="Tectonic.AgentMark" size="{{n36}}"></x-import>
+  <div style="width: 32px; height: 1px; background: var(--line);"></div>
+  <sc-for list="{{rail}}" as="r" hint-placeholder-count="8">
+    <sc-if value="{{r.on}}" hint-placeholder-val="{{false}}">
+      <a href="#" aria-label="{{r.label}}" title="{{r.tip}}" aria-current="page" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; background: var(--inverse); color: var(--on-inverse);">
+        <x-import component-from-global-scope="Tectonic.Icon" name="{{r.icon}}" size="{{n20}}"></x-import>
+      </a>
+    </sc-if>
+    <sc-if value="{{r.off}}" hint-placeholder-val="{{true}}">
+      <a href="#" aria-label="{{r.label}}" title="{{r.tip}}" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; color: var(--ink-muted);">
+        <x-import component-from-global-scope="Tectonic.Icon" name="{{r.icon}}" size="{{n20}}"></x-import>
+      </a>
+    </sc-if>
+  </sc-for>
+  <div style="margin-top: auto;">
+    <a href="#" aria-label="Settings" title="Settings" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 9999px; color: var(--ink-muted);">
+      <x-import component-from-global-scope="Tectonic.Icon" name="settings" size="{{n20}}"></x-import>
+    </a>
+  </div>
+</nav>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"active":{"editor":"enum","options":["Dashboard","Chart of accounts","Journal entries","Trial balance","Period close"],"default":"Journal entries"},"collapsed":{"editor":"boolean","default":false},"$preview":{"width":248,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'Journal entries';
+    const collapsed = !!this.props.collapsed;
+    const fin = [
+      { label: 'Dashboard', href: 'GL_Dashboard.dc.html' },
+      { label: 'Chart of accounts', href: 'GL_Accounts.dc.html' },
+      { label: 'Journal entries', href: 'GL_Journals.dc.html', count: '12' },
+      { label: 'Trial balance', href: 'GL_TrialBalance.dc.html' },
+      { label: 'Period close', href: 'GL_PeriodClose.dc.html' },
+      { label: 'Reports', href: '#' }
+    ].map((it) => ({ ...it, on: it.label === active, off: it.label !== active, count: it.label === active ? '' : (it.count || '') }));
+    const mod = (name, icon, open, items) => ({ name, icon, open, openStr: open ? 'true' : 'false', chev: open ? 'chevron-down' : 'chevron-right', items: items || [] });
+    return {
+      theme: this.props.theme ?? 'dark',
+      expanded: !collapsed,
+      collapsed,
+      n16: 16, n18: 18, n20: 20, n28: 28, n36: 36,
+      top: [
+        { label: 'Home', icon: 'home', count: '' },
+        { label: 'Inbox', icon: 'mail', count: '4' }
+      ],
+      modules: [
+        mod('Sales', 'cart', false),
+        mod('Inventory', 'box', false),
+        mod('Purchasing', 'truck', false),
+        mod('Manufacturing', 'factory', false),
+        mod('Finance', 'calculator', true, fin),
+        mod('People', 'briefcase', false)
+      ],
+      rail: [
+        { label: 'Home', icon: 'home', tip: 'Home  G H' },
+        { label: 'Inbox', icon: 'mail', tip: 'Inbox  G I' },
+        { label: 'Sales', icon: 'cart', tip: 'Sales  G S' },
+        { label: 'Inventory', icon: 'box', tip: 'Inventory  G V' },
+        { label: 'Purchasing', icon: 'truck', tip: 'Purchasing  G P' },
+        { label: 'Manufacturing', icon: 'factory', tip: 'Manufacturing  G M' },
+        { label: 'Finance', icon: 'calculator', tip: 'Finance  G F', active: true },
+        { label: 'People', icon: 'briefcase', tip: 'People  G E' }
+      ].map((r) => ({ ...r, on: !!r.active, off: !r.active }))
+    };
+  }
+}
+</script>
+</body>
+</html>

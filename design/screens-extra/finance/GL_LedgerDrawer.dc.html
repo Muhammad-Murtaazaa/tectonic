@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ledger drill-down drawer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<aside role="dialog" aria-modal="true" aria-labelledby="led-title" data-theme="{{theme}}" style="width: 640px; height: 1000px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-float); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+  <header style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px 16px; border-bottom: 1px solid var(--line);">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+      <h2 id="led-title" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;"><span style="font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--ink-muted);">1200</span> Accounts receivable</h2>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-muted);">
+        <span>Ledger · 1–31 Oct 2026 · PKR</span>
+        <x-import component-from-global-scope="Tectonic.StatusPill" tone="neutral" icon="clock">Control account</x-import>
+      </div>
+    </div>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="chevron-left" label="Previous account (K)" title="Previous account  K" variant="ghost" size="sm"></x-import>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="chevron-right" label="Next account (J)" title="Next account  J" variant="ghost" size="sm"></x-import>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="x" label="Close (Esc)" title="Close  Esc" variant="outline" size="sm"></x-import>
+  </header>
+
+  <section aria-label="Summary" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--surface-raised);">
+    <sc-for list="{{summary}}" as="s" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{s.label}}</span>
+        <span style="font-size: 14px; line-height: 20px; font-weight: {{s.weight}}; font-variant-numeric: tabular-nums; white-space: nowrap;">{{s.value}}</span>
+      </div>
+    </sc-for>
+  </section>
+
+  <div style="flex: 1; min-height: 0; overflow: auto;">
+    <div role="table" aria-label="Ledger lines" style="font-size: 13px; line-height: 18px;">
+      <div role="row" style="position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 60px minmax(0, 1fr) 104px 104px 124px; gap: 8px; align-items: center; height: 36px; padding: 0 24px; background: var(--surface-strong); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted);">
+        <span role="columnheader">Date</span><span role="columnheader">Entry · memo</span><span role="columnheader" style="text-align: right;">Debit</span><span role="columnheader" style="text-align: right;">Credit</span><span role="columnheader" style="text-align: right;">Balance</span>
+      </div>
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="9">
+        <a href="#" role="row" style="display: grid; grid-template-columns: 60px minmax(0, 1fr) 104px 104px 124px; gap: 8px; align-items: center; min-height: 48px; padding: 6px 24px; box-sizing: border-box; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; background: {{l.bg}};">
+          <span role="cell" style="font-variant-numeric: tabular-nums; color: var(--ink-muted);">{{l.date}}</span>
+          <span role="cell" style="display: flex; flex-direction: column; min-width: 0;">
+            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: {{l.weight}};">{{l.memo}}</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; line-height: 14px; color: var(--ink-subtle);">{{l.id}}</span>
+          </span>
+          <span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{l.dr}}</span>
+          <span role="cell" style="text-align: right; font-variant-numeric: tabular-nums;">{{l.cr}}</span>
+          <span role="cell" style="text-align: right; font-variant-numeric: tabular-nums; font-weight: {{l.weight}};">{{l.bal}}</span>
+        </a>
+      </sc-for>
+      <div style="padding: 12px 24px; font-size: 12px; line-height: 16px; color: var(--ink-muted);">Showing 7 of 104 lines · scroll for more · ↵ opens an entry</div>
+    </div>
+  </div>
+
+  <footer style="display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line);">
+    <span style="flex: 1; display: flex; align-items: baseline; gap: 8px;"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Closing</span><span style="font-size: 15px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums;">PKR 214,690,300.00</span></span>
+    <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="download" title="Export lines  E">Export lines</x-import>
+    <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="arrow-up-right">Open full ledger</x-import>
+  </footer>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":640,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const L = (date, id, memo, dr, cr, bal, o) => ({ date, id, memo, dr, cr, bal, weight: 400, bg: 'transparent', ...(o || {}) });
+    return {
+      theme: this.props.theme ?? 'dark',
+      summary: [
+        { label: 'Opening', value: 'PKR 206,522,300.00', weight: 500 },
+        { label: 'Debits', value: 'PKR 126,400,000.00', weight: 500 },
+        { label: 'Credits', value: 'PKR 118,232,000.00', weight: 500 },
+        { label: 'Closing', value: 'PKR 214,690,300.00', weight: 700 }
+      ],
+      lines: [
+        L('1 Oct', 'Brought forward', 'Opening balance', '', '', '206,522,300.00', { weight: 600, bg: 'var(--surface-raised)' }),
+        L('3 Oct', 'JE-2026-10-0012', 'INV-2026-0101 · Ravi Denim Exports', '14,200,000.00', '', '220,722,300.00'),
+        L('7 Oct', 'JE-2026-10-0058', 'Receipt · Lumen Labs', '', '6,890,000.00', '213,832,300.00'),
+        L('12 Oct', 'JE-2026-10-0144', 'INV-2026-0109 · Northwind Traders · USD 21,000 at 279.10', '5,861,100.00', '', '219,693,400.00'),
+        L('18 Oct', 'JE-2026-10-0233', 'Receipt · Ravi Denim Exports', '', '22,400,000.00', '197,293,400.00'),
+        L('23 Oct', 'JE-2026-10-0350', 'INV-2026-0117 · Lumen Labs · USD 7,240 at 278.90', '2,019,236.00', '', '199,312,636.00', { bg: 'var(--surface-raised)' }),
+        L('29 Oct', 'JE-2026-10-0409', 'Wire received · Ravi Denim Exports', '', '6,200,000.00', '193,112,636.00'),
+        L('29 Oct', 'JE-2026-10-0410', 'INV-2026-0118 · Northwind Traders · USD 18,600 at 278.40', '5,178,240.00', '', '198,290,876.00')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

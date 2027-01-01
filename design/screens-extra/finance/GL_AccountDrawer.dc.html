@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit account drawer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<aside role="dialog" aria-modal="true" aria-labelledby="acc-title" data-theme="{{theme}}" style="width: 560px; height: 1000px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-float); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+  <header style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px 16px; border-bottom: 1px solid var(--line);">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+      <h2 id="acc-title" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Edit account</h2>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-muted);">
+        <span style="font-family: var(--font-mono);">1120</span><span aria-hidden="true">·</span><span>Bank · Indus Commercial ****0142</span>
+        <x-import component-from-global-scope="Tectonic.StatusPill" tone="positive">Active</x-import>
+      </div>
+    </div>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="x" label="Close (Esc)" title="Close  Esc" variant="outline" size="sm"></x-import>
+  </header>
+
+  <div style="flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px;">
+    <section aria-label="October activity" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; background: var(--surface-raised); border: 1px solid var(--line);">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Closing balance · 31 Oct 2026</span>
+        <a href="GL_TrialBalance.dc.html" style="font-size: 12px; line-height: 16px; color: var(--lime-text);">Open ledger</a>
+      </div>
+      <span style="font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">PKR 39,880,214.50</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 12px; border-top: 1px solid var(--line);">
+        <div style="display: flex; flex-direction: column;"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Opening</span><span style="font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums;">PKR 24,365,724.00</span></div>
+        <div style="display: flex; flex-direction: column;"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Debits</span><span style="font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums;">PKR 188,420,600.50</span></div>
+        <div style="display: flex; flex-direction: column; text-align: right;"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Credits</span><span style="font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums;">PKR 172,906,110.00</span></div>
+      </div>
+    </section>
+
+    <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px;">
+      <x-import component-from-global-scope="Tectonic.TextField" label="Code" default-value="1120" hint="4 digits"></x-import>
+      <x-import component-from-global-scope="Tectonic.TextField" label="Account name" default-value="Bank · Indus Commercial ****0142"></x-import>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="acc-parent" style="font-size: 12px; line-height: 16px; font-weight: 500;">Parent account</label>
+        <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+          <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">1100</span>
+          <input id="acc-parent" role="combobox" aria-expanded="false" readonly value="Current assets" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px;">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n16}}"></x-import></span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="acc-type" style="font-size: 12px; line-height: 16px; font-weight: 500;">Account type</label>
+        <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+          <input id="acc-type" role="combobox" aria-expanded="false" readonly value="Asset · Bank &amp; cash" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px;">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n16}}"></x-import></span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="acc-cur" style="font-size: 12px; line-height: 16px; font-weight: 500;">Currency</label>
+        <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-strong);">
+          <input id="acc-cur" role="combobox" aria-expanded="false" aria-disabled="true" readonly value="PKR · Pakistani rupee" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink-muted); font: inherit; font-size: 14px;">
+          <span style="color: var(--ink-subtle); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="clock" size="{{n16}}" title="Locked"></x-import></span>
+        </div>
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Locked · the account has postings</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="acc-cc" style="font-size: 12px; line-height: 16px; font-weight: 500;">Default cost centre</label>
+        <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+          <input id="acc-cc" role="combobox" aria-expanded="false" readonly value="" placeholder="None" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px;">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n16}}"></x-import></span>
+        </div>
+      </div>
+    </div>
+
+    <x-import component-from-global-scope="Tectonic.TextField" label="IBAN" default-value="PK36 INDC 0000 0012 3456 0142" hint="Used to match the bank feed"></x-import>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 14px; border: 1px solid var(--line);">
+      <x-import component-from-global-scope="Tectonic.Switch" label="Reconcile against the bank feed" default-checked="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Tectonic.Switch" label="Allow manual journal posting" default-checked="{{yes}}"></x-import>
+      <x-import component-from-global-scope="Tectonic.Switch" label="Show in cash-flow statement" default-checked="{{yes}}"></x-import>
+    </div>
+
+    <section aria-labelledby="acc-hist" style="display: flex; flex-direction: column; gap: 8px;">
+      <h3 id="acc-hist" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600;">History</h3>
+      <x-import component-from-global-scope="Tectonic.ActivityFeed" items="{{feed}}"></x-import>
+    </section>
+  </div>
+
+  <footer style="display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line);">
+    <x-import component-from-global-scope="Tectonic.Button" variant="ghost" icon="trash" disabled="{{yes}}" title="Balance must be zero to deactivate">Deactivate</x-import>
+    <span style="flex: 1;"></span>
+    <x-import component-from-global-scope="Tectonic.Button" variant="ghost">Cancel</x-import>
+    <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="check" title="Save  ⌘S">Save changes</x-import>
+  </footer>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":560,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      theme: this.props.theme ?? 'dark',
+      yes: true, n16: 16,
+      feed: [
+        { who: 'Tectonic agent', action: 'auto-matched 214 bank lines', target: 'Oct statement', time: '29 Oct, 18:05', agent: true },
+        { who: 'Ayesha Raza', action: 'reconciled', target: 'Sep 2026', time: '3 Oct, 11:20', icon: 'check-circle' },
+        { who: 'Bilal Ahmed', action: 'renamed the account', target: '1120', time: '12 Sep, 09:42', icon: 'edit' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

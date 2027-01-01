@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Join the Tectonic waitlist</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--lime-text)}a:hover{color:var(--ink)}
+</style>
+</helmet>
+<div data-theme="dark" style="min-height: 1000px; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 24px; overflow: hidden;">
+  <header style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 40px); box-sizing: border-box; display: flex; align-items: center; gap: 16px;">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;">
+      <img src="/_blob/68c6a67a4895b6e0d0f002ef669353d6" alt="" style="width: 36px; height: 36px; border-radius: 9px; display: block;">
+      <span style="font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em;">Tectonic</span>
+    </a>
+    <span style="flex: 1;"></span>
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--ink-muted); text-decoration: none;"><x-import component-from-global-scope="Tectonic.Icon" name="arrow-left" size="{{n16}}"></x-import>Back to site</a>
+  </header>
+
+  <main style="width: 100%; max-width: 1280px; margin: 0 auto; padding: clamp(16px, 3vw, 32px) clamp(20px, 4vw, 40px) 56px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 40px; align-items: start;">
+    <section aria-labelledby="wl-title" style="display: flex; flex-direction: column; gap: 24px; padding: clamp(24px, 3.5vw, 40px); border-radius: 32px; background: var(--surface); border: 1px solid var(--line);">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime-text);">Step 1 of 2 · reserve your spot</span>
+        <h1 id="wl-title" style="margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; font-weight: 500; letter-spacing: -0.03em;">Join the founding cohort</h1>
+        <p style="margin: 0; color: var(--ink-muted);">Takes under a minute. We only use this to plan your access.</p>
+      </div>
+
+      <form aria-label="Waitlist form" style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px;">
+          <x-import component-from-global-scope="Tectonic.TextField" label="Your name" placeholder="Ayesha Raza" autocomplete="name"></x-import>
+          <x-import component-from-global-scope="Tectonic.TextField" label="Work email" type="email" placeholder="you@company.com" autocomplete="email"></x-import>
+          <x-import component-from-global-scope="Tectonic.TextField" label="Company" placeholder="Indus Textiles (Pvt) Ltd" autocomplete="organization"></x-import>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="wl-country" style="font-size: 13px; line-height: 16px; font-weight: 500;">Country</label>
+            <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+              <input id="wl-country" role="combobox" aria-expanded="false" value="Pakistan" placeholder="Search countries" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px;">
+              <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n16}}"></x-import></span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <label for="wl-type" style="font-size: 13px; line-height: 16px; font-weight: 500;">What does your business do?</label>
+          <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+            <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="search" size="{{n16}}"></x-import></span>
+            <input id="wl-type" role="combobox" aria-expanded="false" value="Textile manufacturing" placeholder="Search, e.g. pharmacy, garments, distributor" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px;">
+          </div>
+        </div>
+
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px;">
+          <legend style="padding: 0; margin-bottom: 8px; font-size: 13px; line-height: 16px; font-weight: 500;">Team size</legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{sizes}}" as="s" hint-placeholder-count="4">
+              <button type="button" aria-pressed="{{s.pressed}}" onClick="{{s.pick}}" style="all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-width: 84px; height: 44px; padding: 0 18px; border-radius: 9999px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer;">{{s.label}}</button>
+            </sc-for>
+          </div>
+        </fieldset>
+
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px;">
+          <legend style="padding: 0; margin-bottom: 8px; font-size: 13px; line-height: 16px; font-weight: 500;">What should we build first for you? <span style="font-weight: 400; color: var(--ink-muted);">Pick any</span></legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{mods}}" as="m" hint-placeholder-count="8">
+              <button type="button" aria-pressed="{{m.pressed}}" onClick="{{m.pick}}" style="all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 12px; border-radius: 9999px; border: 1px solid {{m.border}}; background: {{m.bg}}; color: {{m.fg}}; font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer;">
+                <x-import component-from-global-scope="Tectonic.Icon" name="{{m.icon}}" size="{{n16}}"></x-import>{{m.label}}
+              </button>
+            </sc-for>
+          </div>
+        </fieldset>
+
+        <x-import component-from-global-scope="Tectonic.TextField" label="WhatsApp number (optional)" prefix="+92" placeholder="300 1234567" hint="For launch updates only. We never call."></x-import>
+
+        <x-import component-from-global-scope="Tectonic.Checkbox" label="Email me the founding-cohort updates" default-checked="{{yes}}"></x-import>
+
+        <a href="Waitlist_Confirmed.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border-radius: 9999px; background: var(--lime); color: var(--on-lime); font-size: 17px; line-height: 20px; font-weight: 600; text-decoration: none;">Reserve my spot<x-import component-from-global-scope="Tectonic.Icon" name="arrow-up-right" size="{{n18}}"></x-import></a>
+        <p style="margin: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--ink-muted);"><x-import component-from-global-scope="Tectonic.Icon" name="clock" size="{{n16}}"></x-import>We never share your details. By joining you accept the <a href="#">privacy policy</a>.</p>
+      </form>
+    </section>
+
+    <aside aria-label="Founding member benefits" style="position: relative; display: flex; flex-direction: column; gap: 20px; min-width: 0;">
+      <div style="max-width: 440px; margin: 0 auto; width: 100%;">
+        <dc-import name="Art_Rocks" scene="side" hint-size="100%,580px"></dc-import>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 28px; background: var(--surface); border: 1px solid var(--line);">
+        <span style="font-size: 20px; line-height: 28px; font-weight: 600;">What founding members get</span>
+        <sc-for list="{{perks}}" as="p" hint-placeholder-count="4">
+          <div style="display: flex; gap: 12px;">
+            <span style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9999px; background: var(--lime); color: var(--on-lime);"><x-import component-from-global-scope="Tectonic.Icon" name="{{p.icon}}" size="{{n16}}"></x-import></span>
+            <span style="display: flex; flex-direction: column;"><span style="font-weight: 600;">{{p.title}}</span><span style="font-size: 14px; line-height: 20px; color: var(--ink-muted);">{{p.text}}</span></span>
+          </div>
+        </sc-for>
+        <div style="padding-top: 16px; border-top: 1px solid var(--line);">
+          <x-import component-from-global-scope="Tectonic.ProgressBar" value="{{n188}}" max="{{n500}}" label="Founding places taken" value-label="[188] of [500]" tone="lime"></x-import>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { size: '11–50', mods: { Sales: true, Inventory: true, Finance: true } };
+  }
+  renderVals() {
+    const on = (b) => ({ bg: b ? 'var(--lime)' : 'transparent', fg: b ? 'var(--on-lime)' : 'var(--ink)', border: b ? 'var(--lime)' : 'var(--line-strong)', pressed: b ? 'true' : 'false' });
+    const sizes = ['1–10', '11–50', '51–200', '200+'].map((label) => ({ label, ...on(this.state.size === label), pick: () => this.setState({ size: label }) }));
+    const mods = [
+      ['Sales', 'receipt'], ['Inventory', 'box'], ['Purchasing', 'truck'], ['Manufacturing', 'factory'],
+      ['Finance', 'calculator'], ['Payroll', 'briefcase'], ['Point of sale', 'cart'], ['Something else', 'spark']
+    ].map(([label, icon]) => {
+      const sel = !!this.state.mods[label];
+      return { label, icon, ...on(sel), pick: () => this.setState({ mods: { ...this.state.mods, [label]: !sel } }) };
+    });
+    return {
+      yes: true, n16: 16, n18: 18, n188: 188, n500: 500,
+      sizes, mods,
+      perks: [
+        { icon: 'tag', title: '30% off for life', text: 'On any paid plan, for as long as you stay.' },
+        { icon: 'clock', title: 'Access before everyone else', text: 'Small cohorts from [Jan 2027].' },
+        { icon: 'layers', title: 'Help moving your data in', text: 'From Excel and your current software. [Confirm what’s included.]' },
+        { icon: 'chat', title: 'A say in the roadmap', text: 'Founders vote on the next modules we build.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

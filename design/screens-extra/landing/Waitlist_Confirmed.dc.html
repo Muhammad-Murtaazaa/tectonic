@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>You're on the Tectonic waitlist</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--lime-text)}a:hover{color:var(--ink)}
+</style>
+</helmet>
+<div data-theme="dark" style="min-height: 1000px; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 24px; overflow: hidden;">
+  <header style="width: 100%; max-width: 1280px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 40px); box-sizing: border-box; display: flex; align-items: center; gap: 16px;">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none;">
+      <img src="/_blob/68c6a67a4895b6e0d0f002ef669353d6" alt="" style="width: 36px; height: 36px; border-radius: 9px; display: block;">
+      <span style="font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -0.02em;">Tectonic</span>
+    </a>
+  </header>
+
+  <main style="width: 100%; max-width: 1280px; margin: 0 auto; padding: clamp(8px, 2vw, 24px) clamp(20px, 4vw, 40px) 56px; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 40px; align-items: center;">
+    <section aria-labelledby="ok-title" style="display: flex; flex-direction: column; gap: 24px;">
+      <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 9999px; background: var(--lime); color: var(--on-lime); font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;"><x-import component-from-global-scope="Tectonic.Icon" name="check" size="{{n14}}"></x-import>Step 2 of 2 · you're in</span>
+      <h1 id="ok-title" style="margin: 0; font-size: clamp(40px, 5vw, 68px); line-height: 1; font-weight: 500; letter-spacing: -0.04em;">You're on the list, Ayesha.</h1>
+      <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px;">
+        <span style="font-size: 16px; color: var(--ink-muted);">Your place</span>
+        <span style="font-family: var(--font-mono); font-size: clamp(48px, 6vw, 80px); line-height: 1; font-weight: 500; color: var(--lime); letter-spacing: -0.04em;">#[1,241]</span>
+      </div>
+      <p style="margin: 0; max-width: 520px; color: var(--ink-muted);">We sent a confirmation to <b style="color: var(--ink); font-weight: 600;">ayesha@industextiles.pk</b>. Confirm it to keep your place.</p>
+
+      <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; background: var(--surface); border: 1px solid var(--line);">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <span style="font-size: 20px; line-height: 28px; font-weight: 600;">Move up the list</span>
+          <span style="font-size: 15px; line-height: 22px; color: var(--ink-muted);">Every business that joins with your link moves you up [100] places. Three joins puts you in the first cohort.</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <label for="ref-link" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Your referral link</label>
+          <input id="ref-link" readonly value="tectonic.app/join/ayesha-k7f2" style="flex: 1 1 240px; min-width: 0; height: 48px; padding: 0 18px; box-sizing: border-box; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--canvas); color: var(--ink); font-family: var(--font-mono); font-size: 14px;">
+          <button type="button" onClick="{{copy}}" style="all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 9999px; background: var(--lime); color: var(--on-lime); font-size: 15px; font-weight: 600; cursor: pointer;"><x-import component-from-global-scope="Tectonic.Icon" name="{{copyIcon}}" size="{{n16}}"></x-import>{{copyLabel}}</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a href="#" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;"><x-import component-from-global-scope="Tectonic.Icon" name="chat" size="{{n16}}"></x-import>WhatsApp</a>
+          <a href="#" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;"><x-import component-from-global-scope="Tectonic.Icon" name="briefcase" size="{{n16}}"></x-import>LinkedIn</a>
+          <a href="#" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;"><x-import component-from-global-scope="Tectonic.Icon" name="mail" size="{{n16}}"></x-import>Email</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line);">
+          <div style="display: flex; gap: 6px;" aria-hidden="true">
+            <span style="width: 28px; height: 8px; border-radius: 9999px; background: var(--surface-strong);"></span>
+            <span style="width: 28px; height: 8px; border-radius: 9999px; background: var(--surface-strong);"></span>
+            <span style="width: 28px; height: 8px; border-radius: 9999px; background: var(--surface-strong);"></span>
+          </div>
+          <span style="font-size: 14px; line-height: 20px; color: var(--ink-muted);">0 of 3 joins · first cohort</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="next-title" style="display: flex; flex-direction: column; gap: 20px; min-width: 0;">
+      <div style="max-width: 360px; width: 100%; margin: 0 auto;">
+        <dc-import name="Art_Rocks" scene="side" hint-size="100%,480px"></dc-import>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 28px; background: var(--surface); border: 1px solid var(--line);">
+        <h2 id="next-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">What happens next</h2>
+        <x-import component-from-global-scope="Tectonic.StageTracker" label="Your path to launch" steps="{{steps}}"></x-import>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; border-radius: 18px; background: var(--lime-tint);">
+          <span style="flex: 1 1 220px; font-size: 15px; line-height: 22px;"><b style="font-weight: 600;">Skip the queue with a 15-minute call.</b> Tell us how you work and we'll have your modules ready on day one.</span>
+          <a href="#" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 9999px; background: var(--inverse); color: var(--on-inverse); text-decoration: none; font-size: 14px; font-weight: 600;"><x-import component-from-global-scope="Tectonic.Icon" name="calendar" size="{{n16}}"></x-import>Pick a time</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { copied: false }; }
+  renderVals() {
+    return {
+      n14: 14, n16: 16,
+      copy: () => this.setState({ copied: true }),
+      copyLabel: this.state.copied ? 'Copied' : 'Copy link',
+      copyIcon: this.state.copied ? 'check' : 'paperclip',
+      steps: [
+        { label: 'Confirm your email', caption: 'Check your inbox', status: 'current' },
+        { label: 'Founding cohort', caption: 'From [Jan 2027]', status: 'todo' },
+        { label: 'Public launch', caption: '[Q1 2027]', status: 'todo' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

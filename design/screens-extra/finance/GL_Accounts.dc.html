@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chart of accounts</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; min-height: 1000px; display: flex; flex-wrap: wrap; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+  <dc-import name="GL_Sidebar" theme="{{theme}}" active="Chart of accounts" hint-size="248px,1000px"></dc-import>
+
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="GL_Topbar" theme="{{theme}}" crumb="Chart of accounts" hint-size="100%,64px"></dc-import>
+
+    <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px; min-width: 0;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em;">Chart of accounts</h1>
+          <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{subtitle}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="paperclip">Import</x-import>
+          <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="download" title="Export  E">Export</x-import>
+          <div style="position: relative;">
+            <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="plus" title="New account  N">New account</x-import>
+            <sc-if value="{{showTips}}" hint-placeholder-val="{{false}}">
+              <div role="tooltip" style="position: absolute; top: 48px; right: 0; z-index: 6; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 8px 6px 10px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; box-shadow: var(--shadow-float);">New account<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--on-inverse-muted);">N</kbd></div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{notEmpty}}" hint-placeholder-val="{{true}}">
+        <div role="toolbar" aria-label="Filters" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; width: 260px; max-width: 100%; height: 36px; padding: 0 8px 0 12px; box-sizing: border-box; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--surface);">
+            <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="search" size="{{n16}}"></x-import></span>
+            <input aria-label="Search accounts by code or name" readonly value="" placeholder="Code or account name" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;">
+            <kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--ink-muted);">/</kbd>
+          </div>
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+            <x-import component-from-global-scope="Tectonic.Chip" selected="{{c.sel}}" count="{{c.count}}" aria-pressed="{{c.selStr}}">{{c.label}}</x-import>
+          </sc-for>
+          <span style="flex: 1;"></span>
+          <x-import component-from-global-scope="Tectonic.Switch" label="Show inactive"></x-import>
+          <x-import component-from-global-scope="Tectonic.Button" variant="ghost" size="sm" icon="chevron-down" title="Expand all  ⇧E">Expand all</x-import>
+          <div role="group" aria-label="Row density" style="display: inline-flex; padding: 2px; border-radius: 9999px; border: 1px solid var(--line-strong);">
+            <button type="button" aria-pressed="false" title="Comfortable  ⌘." style="all: unset; box-sizing: border-box; height: 30px; padding: 0 12px; border-radius: 9999px; color: var(--ink-muted); font-size: 12px; line-height: 16px; font-weight: 500; cursor: pointer;">Comfortable</button>
+            <button type="button" aria-pressed="true" title="Compact  ⌘." style="all: unset; box-sizing: border-box; height: 30px; padding: 0 12px; border-radius: 9999px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; font-weight: 500; cursor: pointer;">Compact</button>
+          </div>
+        </div>
+
+        <section aria-label="Account tree" style="display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden;">
+          <div style="overflow: auto; max-height: 668px;">
+            <div role="treegrid" aria-label="Chart of accounts" style="min-width: 980px;">
+              <div role="row" style="position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: minmax(280px, 1fr) 168px 72px 196px 120px 104px; align-items: center; height: 40px; background: var(--surface-strong); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted);">
+                <span role="columnheader" aria-sort="ascending" style="padding: 0 16px; display: inline-flex; align-items: center; gap: 4px; color: var(--ink);">Code · account<x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n14}}" title="Sorted by code"></x-import></span>
+                <span role="columnheader" style="padding: 0 12px; display: inline-flex; align-items: center; gap: 4px;">Type<span style="color: var(--ink-subtle); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="sliders" size="{{n12}}" title="Filter column"></x-import></span></span>
+                <span role="columnheader" style="padding: 0 12px;">Ccy</span>
+                <span role="columnheader" style="padding: 0 12px; text-align: right;">Balance · 31 Oct</span>
+                <span role="columnheader" style="padding: 0 12px; display: inline-flex; align-items: center; gap: 4px;">Status<span style="color: var(--ink-subtle); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="sliders" size="{{n12}}" title="Filter column"></x-import></span></span>
+                <span role="columnheader" style="padding: 0 8px;"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Row actions</span></span>
+              </div>
+
+              <sc-if value="{{showRows}}" hint-placeholder-val="{{true}}">
+                <sc-for list="{{rows}}" as="r" hint-placeholder-count="16">
+                  <div role="row" aria-level="{{r.ariaLevel}}" aria-expanded="{{r.expStr}}" aria-selected="{{r.selStr}}" style="display: grid; grid-template-columns: minmax(280px, 1fr) 168px 72px 196px 120px 104px; align-items: center; height: 36px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 18px; background: {{r.bg}};">
+                    <span role="gridcell" style="display: flex; align-items: center; gap: 6px; min-width: 0; padding-left: {{r.indent}}; padding-right: 12px;">
+                      <sc-if value="{{r.hasKids}}" hint-placeholder-val="{{false}}">
+                        <button type="button" aria-label="{{r.toggleLabel}}" style="all: unset; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; color: var(--ink-muted); cursor: pointer;"><x-import component-from-global-scope="Tectonic.Icon" name="{{r.chev}}" size="{{n14}}"></x-import></button>
+                      </sc-if>
+                      <sc-if value="{{r.leaf}}" hint-placeholder-val="{{true}}"><span style="width: 20px; flex: none;"></span></sc-if>
+                      <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); width: 40px; flex: none;">{{r.code}}</span>
+                      <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: {{r.weight}};">{{r.name}}</span>
+                      <sc-if value="{{r.kids}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: var(--ink-subtle); white-space: nowrap;">{{r.kids}}</span></sc-if>
+                    </span>
+                    <span role="gridcell" style="padding: 0 12px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.type}}</span>
+                    <span role="gridcell" style="padding: 0 12px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);">{{r.ccy}}</span>
+                    <span role="gridcell" style="padding: 0 12px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: {{r.weight}}; color: {{r.balColor}};">
+                      {{r.bal}}
+                      <sc-if value="{{r.fx}}" hint-placeholder-val="{{false}}"><span style="display: block; font-size: 11px; line-height: 14px; font-weight: 400; color: var(--ink-subtle);">{{r.fx}}</span></sc-if>
+                    </span>
+                    <span role="gridcell" style="padding: 0 12px;">
+                      <sc-if value="{{r.status}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{r.tone}}" icon="{{r.sicon}}">{{r.status}}</x-import></sc-if>
+                    </span>
+                    <span role="gridcell" style="padding: 0 8px; text-align: right;">
+                      <sc-if value="{{r.hover}}" hint-placeholder-val="{{false}}">
+                        <span style="position: relative; display: inline-flex; gap: 2px;">
+                          <x-import component-from-global-scope="Tectonic.IconButton" icon="edit" label="Edit account (↵)" variant="ghost" size="sm"></x-import>
+                          <x-import component-from-global-scope="Tectonic.IconButton" icon="plus" label="Add sub-account (A)" variant="ghost" size="sm"></x-import>
+                          <x-import component-from-global-scope="Tectonic.IconButton" icon="more" label="More actions" variant="ghost" size="sm"></x-import>
+                          <span role="tooltip" style="position: absolute; bottom: 36px; right: 28px; z-index: 6; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 8px 6px 10px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; box-shadow: var(--shadow-float);">Add sub-account<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--on-inverse-muted);">A</kbd></span>
+                        </span>
+                      </sc-if>
+                    </span>
+                  </div>
+                </sc-for>
+              </sc-if>
+
+              <sc-if value="{{isLoading}}" hint-placeholder-val="{{false}}">
+                <div aria-busy="true">
+                  <sc-for list="{{skel}}" as="s" hint-placeholder-count="14">
+                    <div role="row" style="display: grid; grid-template-columns: minmax(280px, 1fr) 168px 72px 196px 120px 104px; align-items: center; height: 36px; border-bottom: 1px solid var(--line);">
+                      <span style="display: flex; align-items: center; gap: 8px; padding-left: {{s.indent}};"><span style="width: 36px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span><span style="width: {{s.w}}; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span></span>
+                      <span style="margin: 0 12px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                      <span style="margin: 0 12px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                      <span style="margin: 0 12px 0 60px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                      <span style="margin: 0 40px 0 12px; height: 18px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                      <span></span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+
+            <sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px;">
+                <x-import component-from-global-scope="Tectonic.Alert" tone="danger" title="Couldn't load the chart of accounts">The accounts service returned an error (500 · ref COA-2B71). Nothing was changed. Try again, or use the last export from 29 Oct.</x-import>
+                <div style="display: flex; gap: 8px;">
+                  <x-import component-from-global-scope="Tectonic.Button" variant="inverse" icon="loader">Retry</x-import>
+                  <x-import component-from-global-scope="Tectonic.Button" variant="ghost" icon="download">Download 29 Oct export</x-import>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+          <footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface-strong); font-size: 13px; line-height: 18px;">
+            <span style="color: var(--ink-muted);">{{footLabel}}</span>
+            <span style="flex: 1;"></span>
+            <span style="display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--ink-subtle);"><span>→ expand</span><span>← collapse</span><span>↵ edit</span><span>A add sub-account</span></span>
+          </footer>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+        <section style="display: flex; flex-direction: column; gap: 20px; padding: 32px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+          <div style="display: flex; flex-direction: column; gap: 6px; max-width: 640px;">
+            <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Start your chart of accounts</h2>
+            <p style="margin: 0; color: var(--ink-muted);">Pick a template close to your business. You can rename, add and deactivate accounts at any time before the first posting locks their currency.</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
+            <sc-for list="{{templates}}" as="t" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{t.selStr}}" style="all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 16px; border: {{t.border}}; background: var(--surface-raised); cursor: pointer;">
+                <span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9999px; background: {{t.disc}}; color: {{t.discFg}};"><x-import component-from-global-scope="Tectonic.Icon" name="{{t.icon}}" size="{{n20}}"></x-import></span>
+                <span style="font-size: 16px; line-height: 24px; font-weight: 600;">{{t.name}}</span>
+                <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{t.meta}}</span>
+                <span style="font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-subtle);">{{t.count}}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line);">
+            <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="check">Use Textile manufacturing template</x-import>
+            <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="paperclip">Import from Excel or CSV</x-import>
+            <x-import component-from-global-scope="Tectonic.Button" variant="ghost" icon="spark">Describe it to the agent</x-import>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+
+  <sc-if value="{{isDrawer}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 20; background: rgba(11, 11, 11, 0.48);"></div>
+    <div style="position: absolute; top: 0; right: 0; z-index: 21; width: 560px;">
+      <dc-import name="GL_AccountDrawer" theme="{{theme}}" hint-size="560px,1000px"></dc-import>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"state":{"editor":"enum","options":["default","drawer","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const isDefault = st === 'default', isDrawer = st === 'drawer', isEmpty = st === 'empty', isLoading = st === 'loading', isError = st === 'error';
+    const neg = 'var(--danger-text)', ink = 'var(--ink)';
+    // [level, code, name, type, ccy, balance, open(null = leaf), kids, status, tone, fx, negative]
+    const raw = [
+      [0, '1000', 'Assets', 'Asset', 'PKR', 'PKR 1,174,337,008.50', true, '64 accounts'],
+      [1, '1100', 'Current assets', 'Asset', 'PKR', 'PKR 612,496,758.50', true, '7'],
+      [2, '1110', 'Cash in hand', 'Bank & cash', 'PKR', 'PKR 1,245,600.00', null, '', 'Active', 'positive'],
+      [2, '1120', 'Bank · Indus Commercial ****0142', 'Bank & cash', 'PKR', 'PKR 39,880,214.50', null, '', 'Active', 'positive'],
+      [2, '1125', 'Bank · First Lahore ****7781', 'Bank & cash', 'USD', 'USD 26,410.00', null, '', 'Active', 'positive', '≈ PKR 7,352,544.00 at 278.40'],
+      [2, '1130', 'Petty cash · Karachi office', 'Bank & cash', 'PKR', '(PKR 12,400.00)', null, '', 'Review', 'warning', '', true],
+      [2, '1200', 'Accounts receivable', 'Receivable', 'PKR', 'PKR 214,690,300.00', null, '', 'Control', 'neutral'],
+      [2, '1300', 'Inventory · raw cotton', 'Inventory', 'PKR', 'PKR 268,114,000.00', null, '', 'Active', 'positive'],
+      [2, '1310', 'Inventory · yarn & WIP', 'Inventory', 'PKR', 'PKR 81,226,500.00', null, '', 'Active', 'positive'],
+      [1, '1500', 'Fixed assets (net)', 'Asset', 'PKR', 'PKR 561,840,250.00', false, '12'],
+      [0, '2000', 'Liabilities', 'Liability', 'PKR', 'PKR 480,437,400.00', true, '38 accounts'],
+      [1, '2100', 'Current liabilities', 'Liability', 'PKR', 'PKR 230,437,400.00', true, '4'],
+      [2, '2110', 'Accounts payable', 'Payable', 'PKR', 'PKR 186,402,700.00', null, '', 'Control', 'neutral'],
+      [2, '2150', 'Sales tax payable', 'Tax', 'PKR', 'PKR 21,880,400.00', null, '', 'Active', 'positive'],
+      [2, '2160', 'Withholding tax payable', 'Tax', 'PKR', 'PKR 3,412,000.00', null, '', 'Active', 'positive'],
+      [2, '2310', 'Payroll payable', 'Accrual', 'PKR', 'PKR 18,742,300.00', null, '', 'Active', 'positive'],
+      [1, '2500', 'Long-term loans', 'Liability', 'PKR', 'PKR 250,000,000.00', false, '3'],
+      [0, '3000', 'Equity', 'Equity', 'PKR', 'PKR 628,452,408.50', false, '9 accounts'],
+      [0, '4000', 'Income', 'Income', 'PKR', 'PKR 482,610,000.00', false, '31 accounts'],
+      [0, '5000', 'Cost of sales', 'Expense', 'PKR', 'PKR 318,420,500.00', false, '22 accounts'],
+      [0, '6000', 'Operating expenses', 'Expense', 'PKR', 'PKR 98,742,300.00', false, '50 accounts']
+    ];
+    const rows = raw.map((r) => {
+      const [level, code, name, type, ccy, bal, open, kids, status, tone, fx, isNeg] = r;
+      const hasKids = open !== null && open !== undefined;
+      const hover = isDefault && code === '1120';
+      const sel = isDrawer && code === '1120';
+      return {
+        code, name, type, ccy, bal, kids: kids || '', status: status || '', tone: tone || 'neutral', fx: fx || '',
+        sicon: status === 'Control' ? 'clock' : undefined,
+        hasKids, leaf: !hasKids,
+        chev: open ? 'chevron-down' : 'chevron-right',
+        toggleLabel: (open ? 'Collapse ' : 'Expand ') + name,
+        expStr: hasKids ? (open ? 'true' : 'false') : undefined,
+        ariaLevel: String(level + 1),
+        indent: (12 + level * 24) + 'px',
+        weight: level === 0 ? 600 : hasKids ? 500 : 400,
+        balColor: isNeg ? neg : ink,
+        hover, selStr: sel ? 'true' : 'false',
+        bg: sel ? 'var(--lime-tint)' : hover ? 'var(--surface-raised)' : level === 0 ? 'var(--surface-raised)' : 'transparent'
+      };
+    });
+    const lv = [0, 1, 2, 2, 2, 2, 2, 1, 0, 1, 2, 2, 1, 0];
+    return {
+      theme: this.props.theme ?? 'dark',
+      isDrawer, isEmpty, isLoading, isError,
+      notEmpty: !isEmpty,
+      showTips: isDefault,
+      showRows: isDefault || isDrawer,
+      subtitle: isEmpty ? 'No accounts yet · base currency PKR' : isLoading ? 'Loading accounts…' : '214 accounts · balances on their natural side; contra and abnormal balances in red',
+      chips: [
+        { label: 'All', count: '214', sel: true },
+        { label: 'Assets', count: '64' },
+        { label: 'Liabilities', count: '38' },
+        { label: 'Equity', count: '9' },
+        { label: 'Income', count: '31' },
+        { label: 'Expenses', count: '72' }
+      ].map((c) => ({ ...c, sel: !!c.sel, selStr: c.sel ? 'true' : 'false', count: isLoading || isError ? '–' : c.count })),
+      rows,
+      skel: lv.map((l, i) => ({ indent: (16 + l * 24) + 'px', w: [160, 120, 100, 200, 180, 150, 120][i % 7] + 'px' })),
+      footLabel: isLoading ? 'Loading…' : isError ? '—' : '21 of 214 rows shown · 3 groups collapsed',
+      templates: [
+        { name: 'Textile manufacturing (Pakistan)', meta: 'Spinning, weaving and export sales; FBR sales-tax and withholding accounts; cost centres per unit.', count: '186 accounts', icon: 'factory', sel: true },
+        { name: 'Retail & distribution', meta: 'Multi-branch stock, POS cash, card settlements and supplier rebates.', count: '142 accounts', icon: 'cart' },
+        { name: 'Services', meta: 'Time and materials, retainers, WIP and deferred revenue.', count: '98 accounts', icon: 'briefcase' }
+      ].map((t) => ({ ...t, selStr: t.sel ? 'true' : 'false', border: t.sel ? '2px solid var(--ink)' : '1px solid var(--line)', disc: t.sel ? 'var(--lime)' : 'var(--surface-strong)', discFg: t.sel ? 'var(--on-lime)' : 'var(--ink)' })),
+      n12: 12, n14: 14, n16: 16, n20: 20
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Close task drawer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<aside role="dialog" aria-modal="true" aria-labelledby="task-title" data-theme="{{theme}}" style="width: 560px; height: 1000px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-float); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+  <header style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px 16px; border-bottom: 1px solid var(--line);">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+      <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Reconciliations · task 5 of 14</span>
+      <h2 id="task-title" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Bank rec · Indus Commercial ****0142</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-muted);">
+        <x-import component-from-global-scope="Tectonic.StatusPill" tone="caution">In progress</x-import>
+        <span style="display: inline-flex; align-items: center; gap: 6px;"><x-import component-from-global-scope="Tectonic.Avatar" name="Ayesha Raza" size="{{n20}}" tone="lime"></x-import>Ayesha Raza</span>
+        <span aria-hidden="true">·</span><span>Due 2 Nov 2026</span>
+      </div>
+    </div>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="x" label="Close (Esc)" title="Close  Esc" variant="outline" size="sm"></x-import>
+  </header>
+
+  <div style="flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px;">
+    <section aria-label="Balances" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px; border-radius: 14px; background: var(--surface-raised); border: 1px solid var(--line);">
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Bank statement · 31 Oct</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums;">PKR 40,292,964.50</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Ledger · 1120</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums;">PKR 39,880,214.50</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px; text-align: right;"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Unreconciled</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--warning-text);">PKR 412,750.00</span></div>
+      <div style="grid-column: 1 / -1;">
+        <x-import component-from-global-scope="Tectonic.ProgressBar" value="{{n211}}" max="{{n214}}" label="Lines matched" value-label="211 of 214" tone="lime" size="sm"></x-import>
+      </div>
+    </section>
+
+    <section aria-labelledby="unm" style="display: flex; flex-direction: column; gap: 8px;">
+      <h3 id="unm" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600;">Unmatched in the ledger <span style="font-weight: 400; color: var(--ink-muted);">· 3</span></h3>
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; border: 1px solid var(--line);">
+          <x-import component-from-global-scope="Tectonic.Checkbox" label="Select {{l.ref}}" hide-label="{{yes}}" default-checked="{{yes}}"></x-import>
+          <span style="display: flex; flex-direction: column; min-width: 0;">
+            <span style="font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{l.memo}}</span>
+            <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);"><span style="font-family: var(--font-mono);">{{l.ref}}</span> · {{l.date}}</span>
+          </span>
+          <span style="font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; color: var(--danger-text); white-space: nowrap;">{{l.amt}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <x-import component-from-global-scope="Tectonic.Alert" tone="agent" title="All 3 look like outstanding cheques">Issued 30–31 Oct and not yet presented. Mark them outstanding and they carry into November's reconciliation automatically.</x-import>
+    <div style="display: flex; gap: 8px; margin-top: -8px;">
+      <x-import component-from-global-scope="Tectonic.Button" variant="primary" size="sm" icon="check">Mark 3 as outstanding</x-import>
+      <x-import component-from-global-scope="Tectonic.Button" variant="ghost" size="sm" icon="search">Find a match</x-import>
+    </div>
+
+    <section aria-labelledby="ev" style="display: flex; flex-direction: column; gap: 8px;">
+      <h3 id="ev" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600;">Evidence</h3>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);">
+        <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--surface-strong);"><x-import component-from-global-scope="Tectonic.Icon" name="file" size="{{n16}}"></x-import></span>
+        <span style="flex: 1; display: flex; flex-direction: column;"><span style="font-size: 13px; line-height: 18px; font-weight: 500;">Indus-Commercial-Oct-2026.pdf</span><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Bank statement · 412 KB · imported 31 Oct</span></span>
+        <x-import component-from-global-scope="Tectonic.IconButton" icon="download" label="Download statement" variant="ghost" size="sm"></x-import>
+      </div>
+    </section>
+
+    <section aria-labelledby="cm" style="display: flex; flex-direction: column; gap: 8px;">
+      <h3 id="cm" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600;">Comments</h3>
+      <div style="display: flex; gap: 10px;">
+        <x-import component-from-global-scope="Tectonic.Avatar" name="Ayesha Raza" size="{{n28}}" tone="lime"></x-import>
+        <div style="flex: 1; padding: 10px 12px; border-radius: 12px; background: var(--surface-raised); border: 1px solid var(--line);">
+          <div style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Ayesha Raza · 31 Oct, 17:40</div>
+          <div style="font-size: 13px; line-height: 18px;">Chenab cheque was handed over on the 31st; it should clear on Monday.</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 12px; box-sizing: border-box; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+        <input aria-label="Add a comment" readonly value="" placeholder="Add a comment, @ to mention" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;">
+        <x-import component-from-global-scope="Tectonic.IconButton" icon="send" label="Send comment (⌘↵)" variant="ghost" size="sm"></x-import>
+      </div>
+    </section>
+  </div>
+
+  <footer style="display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line);">
+    <x-import component-from-global-scope="Tectonic.Button" variant="ghost" icon="user" title="Reassign  R">Reassign</x-import>
+    <span style="flex: 1;"></span>
+    <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="chevron-right" title="Next task  J">Next task</x-import>
+    <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="check" title="Mark done  ⌘↵">Mark task done</x-import>
+  </footer>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":560,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      theme: this.props.theme ?? 'dark',
+      yes: true, n16: 16, n20: 20, n28: 28, n211: 211, n214: 214,
+      lines: [
+        { memo: 'Cheque to Chenab Logistics · freight', ref: 'CHQ 004512', date: '30 Oct', amt: '(PKR 250,000.00)' },
+        { memo: 'Cheque to Faisal Packaging · cartons', ref: 'CHQ 004513', date: '31 Oct', amt: '(PKR 98,500.00)' },
+        { memo: 'Petty cash top-up · Karachi office', ref: 'CHQ 004514', date: '31 Oct', amt: '(PKR 64,250.00)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

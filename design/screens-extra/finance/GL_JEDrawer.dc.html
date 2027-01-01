@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New journal entry drawer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<aside role="dialog" aria-modal="true" aria-labelledby="je-title" data-theme="{{theme}}" style="width: 640px; height: 1000px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-float); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+
+  <header style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px 16px; border-bottom: 1px solid var(--line);">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+      <h2 id="je-title" style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">New journal entry</h2>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-muted);">
+        <x-import component-from-global-scope="Tectonic.StatusPill" tone="neutral">Draft</x-import>
+        <span style="font-family: var(--font-mono);">JE-2026-10-0413</span>
+        <span aria-hidden="true">·</span>
+        <span>{{savedLabel}}</span>
+      </div>
+    </div>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="more" label="More actions" variant="ghost" size="sm"></x-import>
+    <div style="position: relative;">
+      <x-import component-from-global-scope="Tectonic.IconButton" icon="x" label="Close (Esc)" variant="outline" size="sm"></x-import>
+      <sc-if value="{{showTips}}" hint-placeholder-val="{{false}}">
+        <div role="tooltip" style="position: absolute; top: 40px; right: 0; z-index: 6; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 8px 6px 10px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; box-shadow: var(--shadow-float);">Close<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--on-inverse-muted);">Esc</kbd></div>
+      </sc-if>
+    </div>
+  </header>
+
+  <div style="flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px;">
+
+    <sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+      <x-import component-from-global-scope="Tectonic.Alert" tone="danger" title="Fix 2 things before posting">Debits exceed credits by PKR 50,000.00, and a reference is required for general journal entries.</x-import>
+    </sc-if>
+    <sc-if value="{{isLoading}}" hint-placeholder-val="{{false}}">
+      <div role="status" aria-live="polite" style="padding: 12px 16px; border-radius: 12px; background: var(--surface-raised); border: 1px solid var(--line);">
+        <x-import component-from-global-scope="Tectonic.ProgressBar" value="{{n70}}" label="Posting to the general ledger…" value-label="Updating 4 account balances" tone="lime"></x-import>
+      </div>
+    </sc-if>
+    <sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+      <x-import component-from-global-scope="Tectonic.Alert" tone="agent" title="Describe it and I'll draft the lines">For example: “Accrue October audit fee PKR 850k to Grant Associates”.</x-import>
+    </sc-if>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; opacity: {{formOpacity}};">
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="je-journal" style="font-size: 12px; line-height: 16px; font-weight: 500;">Journal</label>
+        <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+          <input id="je-journal" role="combobox" aria-expanded="false" readonly value="GJ · General journal" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px;">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n16}}"></x-import></span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="je-date" style="font-size: 12px; line-height: 16px; font-weight: 500;">Posting date</label>
+        <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+          <input id="je-date" readonly value="31 Oct 2026" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px;">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="calendar" size="{{n16}}"></x-import></span>
+        </div>
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Period Oct 2026 · open</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="je-ref" style="font-size: 12px; line-height: 16px; font-weight: 500;">Reference</label>
+        <sc-if value="{{refOk}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; align-items: center; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+            <input id="je-ref" readonly value="{{ref}}" placeholder="e.g. DEP-OCT-26" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: var(--font-mono); font-size: 13px;">
+          </div>
+        </sc-if>
+        <sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; align-items: center; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--danger-text); background: var(--surface-raised);">
+            <input id="je-ref" readonly value="" aria-invalid="true" aria-describedby="je-ref-err" placeholder="e.g. DEP-OCT-26" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-family: var(--font-mono); font-size: 13px;">
+          </div>
+          <span id="je-ref-err" style="display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--danger-text);"><x-import component-from-global-scope="Tectonic.Icon" name="alert" size="{{n14}}"></x-import>Required for general journal entries</span>
+        </sc-if>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <label for="je-cur" style="font-size: 12px; line-height: 16px; font-weight: 500;">Currency</label>
+        <div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised);">
+          <input id="je-cur" role="combobox" aria-expanded="false" readonly value="PKR · Pakistani rupee" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px;">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n16}}"></x-import></span>
+        </div>
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Base currency · rate 1.000000</span>
+      </div>
+      <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px;">
+        <label for="je-memo" style="font-size: 12px; line-height: 16px; font-weight: 500;">Memo</label>
+        <textarea id="je-memo" readonly rows="2" placeholder="What is this entry for?" style="box-sizing: border-box; resize: none; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font: inherit; font-size: 14px; line-height: 20px;">{{memo}}</textarea>
+      </div>
+    </div>
+
+    <section aria-labelledby="je-lines" style="display: flex; flex-direction: column; gap: 8px; opacity: {{formOpacity}};">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <h3 id="je-lines" style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600;">Lines <span style="font-weight: 400; color: var(--ink-muted);">· {{lineCount}}</span></h3>
+        <x-import component-from-global-scope="Tectonic.Button" variant="ghost" size="sm" icon="paperclip">Paste from Excel</x-import>
+      </div>
+      <div role="row" style="display: grid; grid-template-columns: 20px minmax(0, 1fr) 124px 124px 32px; gap: 8px; padding: 0 0 4px; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted);">
+        <span>#</span><span>Account · description · cost centre</span><span style="text-align: right;">Debit</span><span style="text-align: right;">Credit</span><span></span>
+      </div>
+
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="4">
+        <div style="position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) 124px 124px 32px; gap: 8px; align-items: start; padding: 4px 0 8px; border-bottom: 1px solid var(--line);">
+          <span style="padding-top: 10px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-subtle);">{{l.no}}</span>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <sc-if value="{{l.focus}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--ink); background: var(--surface-raised); box-shadow: var(--focus-ring);">
+                <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="search" size="{{n14}}"></x-import></span>
+                <input aria-label="Account, line {{l.no}}" role="combobox" aria-expanded="true" aria-controls="acct-list" aria-activedescendant="opt-1525" readonly value="{{l.typed}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;">
+              </div>
+            </sc-if>
+            <sc-if value="{{l.plain}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-raised); min-width: 0;">
+                <span style="font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{l.code}}</span>
+                <input aria-label="Account, line {{l.no}}" role="combobox" aria-expanded="false" readonly value="{{l.name}}" placeholder="Search account code or name" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; text-overflow: ellipsis;">
+                <span style="color: var(--ink-subtle); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n14}}"></x-import></span>
+              </div>
+            </sc-if>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 6px;">
+              <input aria-label="Description, line {{l.no}}" readonly value="{{l.desc}}" placeholder="Line description" style="box-sizing: border-box; height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 12px;">
+              <div style="display: flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px; box-sizing: border-box; border-radius: 8px; border: 1px solid var(--line); min-width: 0;">
+                <input aria-label="Cost centre, line {{l.no}}" role="combobox" aria-expanded="false" readonly value="{{l.cc}}" placeholder="Cost centre" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 12px;">
+                <span style="color: var(--ink-subtle); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n12}}"></x-import></span>
+              </div>
+            </div>
+          </div>
+          <input aria-label="Debit, line {{l.no}}" readonly value="{{l.dr}}" placeholder="0.00" style="box-sizing: border-box; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font: inherit; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <sc-if value="{{l.crOk}}" hint-placeholder-val="{{true}}">
+              <input aria-label="Credit, line {{l.no}}" readonly value="{{l.cr}}" placeholder="0.00" style="box-sizing: border-box; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); font: inherit; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums;">
+            </sc-if>
+            <sc-if value="{{l.crErr}}" hint-placeholder-val="{{false}}">
+              <input aria-label="Credit, line {{l.no}}" aria-invalid="true" readonly value="{{l.cr}}" style="box-sizing: border-box; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--danger-text); background: var(--surface-raised); color: var(--ink); font: inherit; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums;">
+              <span style="font-size: 11px; line-height: 14px; color: var(--danger-text); text-align: right;">Short by 50,000.00</span>
+            </sc-if>
+          </div>
+          <span style="padding-top: 2px;"><x-import component-from-global-scope="Tectonic.IconButton" icon="trash" label="Delete line {{l.no}} (⌥⌫)" variant="ghost" size="sm"></x-import></span>
+
+          <sc-if value="{{l.focus}}" hint-placeholder-val="{{false}}">
+            <div id="acct-list" role="listbox" aria-label="Accounts matching accum" style="position: absolute; z-index: 5; top: 44px; left: 28px; width: 452px; box-sizing: border-box; padding: 6px; border-radius: 14px; background: var(--surface-raised); border: 1px solid var(--line-strong); box-shadow: var(--shadow-float);">
+              <div style="padding: 6px 10px 4px; font-size: 11px; line-height: 16px; font-weight: 500; color: var(--ink-subtle);">Fixed assets · contra · 4 matches</div>
+              <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+                <sc-if value="{{o.on}}" hint-placeholder-val="{{false}}">
+                  <div id="opt-{{o.code}}" role="option" aria-selected="true" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--lime-tint);">
+                    <span style="font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{o.code}}</span>
+                    <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><b style="font-weight: 700;">{{o.match}}</b>{{o.rest}}</span>
+                    <span style="font-size: 12px; line-height: 16px; color: var(--danger-text); font-variant-numeric: tabular-nums;">{{o.bal}}</span>
+                    <span style="color: var(--ink); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="check" size="{{n14}}"></x-import></span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{o.off}}" hint-placeholder-val="{{true}}">
+                  <div role="option" aria-selected="false" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;">
+                    <span style="font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{o.code}}</span>
+                    <span style="flex: 1; min-width: 0; font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><b style="font-weight: 700;">{{o.match}}</b>{{o.rest}}</span>
+                    <span style="font-size: 12px; line-height: 16px; color: var(--danger-text); font-variant-numeric: tabular-nums;">{{o.bal}}</span>
+                    <span style="width: 14px;"></span>
+                  </div>
+                </sc-if>
+              </sc-for>
+              <div style="height: 1px; margin: 6px 4px; background: var(--line);"></div>
+              <div role="option" aria-selected="false" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 18px; color: var(--lime-text); font-weight: 500;">
+                <x-import component-from-global-scope="Tectonic.Icon" name="plus" size="{{n14}}"></x-import>Create account “accum…”
+              </div>
+              <div style="display: flex; gap: 12px; padding: 6px 10px 2px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--ink-subtle);"><span>↑↓ move</span><span>↵ select</span><span>Esc close</span></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <x-import component-from-global-scope="Tectonic.Button" variant="outline" size="sm" icon="plus">Add line</x-import>
+          <kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--ink-muted);">⌥N</kbd>
+        </div>
+        <sc-if value="{{hasFile}}" hint-placeholder-val="{{true}}">
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 6px 0 10px; border-radius: 9999px; border: 1px solid var(--line); font-size: 12px; line-height: 16px;">
+            <x-import component-from-global-scope="Tectonic.Icon" name="paperclip" size="{{n14}}"></x-import>FA-register-Oct-2026.xlsx<span style="color: var(--ink-muted);">84 KB</span>
+          </span>
+        </sc-if>
+        <sc-if value="{{noFile}}" hint-placeholder-val="{{false}}">
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 9999px; border: 1px dashed var(--line-strong); font-size: 12px; line-height: 16px; color: var(--ink-muted);">
+            <x-import component-from-global-scope="Tectonic.Icon" name="paperclip" size="{{n14}}"></x-import>Attach support · PDF, XLSX, JPG
+          </span>
+        </sc-if>
+      </div>
+    </section>
+
+    <section aria-label="Totals" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--surface-raised); border: 1px solid var(--line); opacity: {{formOpacity}};">
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Total debits</span>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums;">{{totDr}}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px;">
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Total credits</span>
+        <span style="font-size: 15px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums;">{{totCr}}</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end;">
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Difference</span>
+        <sc-if value="{{balanced}}" hint-placeholder-val="{{true}}">
+          <span style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 15px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums;">{{diff}}</span><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{diffTone}}" icon="{{diffIcon}}">{{diffLabel}}</x-import></span>
+        </sc-if>
+        <sc-if value="{{unbalanced}}" hint-placeholder-val="{{false}}">
+          <span style="display: flex; align-items: center; gap: 8px;"><span style="font-size: 15px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--danger-text);">{{diff}}</span><x-import component-from-global-scope="Tectonic.StatusPill" tone="danger" icon="alert">Out of balance</x-import></span>
+        </sc-if>
+      </div>
+    </section>
+
+    <sc-if value="{{showAgent}}" hint-placeholder-val="{{true}}">
+      <x-import component-from-global-scope="Tectonic.Alert" tone="agent" title="Looks consistent with September">Within 0.4% of JE-2026-09-0388, same accounts and cost centres.</x-import>
+    </sc-if>
+  </div>
+
+  <footer style="display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--surface);">
+    <div style="flex: 1;">
+      <x-import component-from-global-scope="Tectonic.Checkbox" label="Auto-reverse on 1 Nov 2026"></x-import>
+    </div>
+    <x-import component-from-global-scope="Tectonic.Button" variant="ghost">Cancel</x-import>
+    <x-import component-from-global-scope="Tectonic.Button" variant="outline" title="Save draft  ⌘S" disabled="{{busy}}">Save draft</x-import>
+    <div style="position: relative;">
+      <sc-if value="{{canPost}}" hint-placeholder-val="{{true}}">
+        <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="check" title="Post entry  ⌘↵">Post entry</x-import>
+      </sc-if>
+      <sc-if value="{{cannotPost}}" hint-placeholder-val="{{false}}">
+        <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="check" disabled="{{yes}}" title="Balance the entry to post">Post entry</x-import>
+      </sc-if>
+      <sc-if value="{{isLoading}}" hint-placeholder-val="{{false}}">
+        <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="loader" disabled="{{yes}}" aria-busy="true">Posting…</x-import>
+      </sc-if>
+      <sc-if value="{{showTips}}" hint-placeholder-val="{{false}}">
+        <div role="tooltip" style="position: absolute; bottom: 52px; right: 0; z-index: 6; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 8px 6px 10px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; box-shadow: var(--shadow-float);">Post to ledger<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--on-inverse-muted);">⌘↵</kbd></div>
+      </sc-if>
+    </div>
+  </footer>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"state":{"editor":"enum","options":["default","combobox","empty","loading","error"],"default":"default"},"tips":{"editor":"boolean","default":true},"$preview":{"width":640,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const tips = this.props.tips ?? true;
+    const isError = st === 'error', isEmpty = st === 'empty', isLoading = st === 'loading', isCombo = st === 'combobox';
+    const base = [
+      { no: 1, code: '6105', name: 'Depreciation – plant & machinery', desc: 'October depreciation', cc: 'Weaving unit', dr: '2,850,000.00', cr: '' },
+      { no: 2, code: '6106', name: 'Depreciation – buildings', desc: 'October depreciation', cc: 'Head office', dr: '600,000.00', cr: '' },
+      { no: 3, code: '1525', name: 'Accumulated depreciation – plant & machinery', desc: '', cc: 'Weaving unit', dr: '', cr: '2,850,000.00' },
+      { no: 4, code: '1515', name: 'Accumulated depreciation – buildings', desc: '', cc: 'Head office', dr: '', cr: '600,000.00' }
+    ];
+    let lines = base;
+    if (isEmpty) {
+      lines = [
+        { no: 1, code: '', name: '', desc: '', cc: '', dr: '', cr: '' },
+        { no: 2, code: '', name: '', desc: '', cc: '', dr: '', cr: '' }
+      ];
+    }
+    if (isError) lines = base.map((l) => (l.no === 4 ? { ...l, cr: '550,000.00', crErr: true } : l));
+    if (isCombo) lines = base.map((l) => (l.no === 3 ? { ...l, focus: true, typed: 'accum', cr: '' } : l.no === 4 ? { ...l, cr: '' } : l));
+    lines = lines.map((l) => ({ ...l, focus: !!l.focus, plain: !l.focus, crErr: !!l.crErr, crOk: !l.crErr }));
+
+    let totDr = 'PKR 3,450,000.00', totCr = 'PKR 3,450,000.00', diff = 'PKR 0.00', balanced = true;
+    let diffTone = 'positive', diffIcon = 'check-circle', diffLabel = 'Balanced';
+    if (isError) { totCr = 'PKR 3,400,000.00'; diff = '(PKR 50,000.00)'; balanced = false; }
+    if (isCombo) { totCr = 'PKR 0.00'; diff = '(PKR 3,450,000.00)'; balanced = false; }
+    if (isEmpty) { totDr = 'PKR 0.00'; totCr = 'PKR 0.00'; diffTone = 'neutral'; diffIcon = 'info'; diffLabel = 'Add lines'; }
+
+    return {
+      theme: this.props.theme ?? 'dark',
+      isError, isEmpty, isLoading,
+      showTips: tips && st === 'default',
+      savedLabel: isEmpty ? 'Not saved yet' : 'Autosaved 14:32',
+      formOpacity: isLoading ? '0.55' : '1',
+      busy: isLoading,
+      yes: true,
+      refOk: !isError,
+      ref: isEmpty ? '' : 'DEP-OCT-26',
+      memo: isEmpty ? '' : 'October depreciation – plant, machinery and buildings, per fixed-asset register.',
+      lineCount: isEmpty ? '2 lines' : '4 lines',
+      lines,
+      options: [
+        { code: '1515', match: 'Accum', rest: 'ulated depreciation – buildings', bal: '(96,400,000.00)' },
+        { code: '1525', match: 'Accum', rest: 'ulated depreciation – plant & machinery', bal: '(312,600,000.00)', on: true },
+        { code: '1535', match: 'Accum', rest: 'ulated depreciation – vehicles', bal: '(18,250,000.00)' },
+        { code: '1545', match: 'Accum', rest: 'ulated depreciation – furniture & IT', bal: '(7,915,300.00)' }
+      ].map((o) => ({ ...o, on: !!o.on, off: !o.on })),
+      hasFile: !isEmpty, noFile: isEmpty,
+      totDr, totCr, diff, balanced, unbalanced: !balanced, diffTone, diffIcon, diffLabel,
+      showAgent: st === 'default',
+      canPost: st === 'default',
+      cannotPost: isError || isEmpty || isCombo,
+      n12: 12, n14: 14, n16: 16, n70: 70
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rock art</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; line-height: 0;">
+
+<sc-if value="{{isHero}}" hint-placeholder-val="{{true}}">
+<svg viewBox="0 0 640 560" width="100%" aria-hidden="true" style="display: block; overflow: visible;">
+  <defs>
+    <filter id="rk-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter>
+    <filter id="rk-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+  </defs>
+  <ellipse cx="320" cy="300" rx="300" ry="96" fill="none" stroke="#9df747" stroke-opacity="0.14" stroke-width="1"></ellipse>
+  <ellipse cx="320" cy="300" rx="240" ry="72" fill="none" stroke="#9df747" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="2 8"></ellipse>
+  <circle cx="620" cy="300" r="3" fill="#9df747"></circle>
+  <circle cx="84" cy="326" r="2" fill="#9df747" fill-opacity="0.7"></circle>
+
+  <polygon points="0,478 110,468 210,482 300,472 400,484 520,470 640,480 640,560 0,560" fill="#1f1f1e"></polygon>
+  <polygon points="0,508 130,500 280,514 420,502 560,512 640,506 640,560 0,560" fill="#171716"></polygon>
+  <polygon points="0,536 160,530 330,540 500,532 640,538 640,560 0,560" fill="#111110"></polygon>
+  <polyline points="0,508 130,500 280,514 420,502 560,512 640,506" fill="none" stroke="#2f2f2d" stroke-width="1"></polyline>
+
+  <ellipse cx="300" cy="476" rx="150" ry="10" fill="#9df747" fill-opacity="0.18" filter="url(#rk-glow)"></ellipse>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="250,140 330,118 300,232" fill="#5e5e59"></polygon>
+    <polygon points="330,118 398,178 300,232" fill="#4c4c48"></polygon>
+    <polygon points="398,178 422,300 300,232" fill="#3c3c39"></polygon>
+    <polygon points="422,300 312,352 300,232" fill="#2f2f2d"></polygon>
+    <polygon points="422,300 402,432 312,352" fill="#262625"></polygon>
+    <polygon points="402,432 300,472 312,352" fill="#1d1d1c"></polygon>
+    <polygon points="300,472 205,442 312,352" fill="#292927"></polygon>
+    <polygon points="205,442 178,318 312,352" fill="#343432"></polygon>
+    <polygon points="178,318 300,232 312,352" fill="#3e3e3b"></polygon>
+    <polygon points="178,318 200,212 300,232" fill="#484845"></polygon>
+    <polygon points="200,212 250,140 300,232" fill="#565652"></polygon>
+  </g>
+  <polyline points="330,118 322,168 334,205 300,232 316,288 304,318 312,352 296,404 306,440 300,472 292,500 304,530 296,560" fill="none" stroke="#9df747" stroke-width="12" stroke-opacity="0.45" stroke-linejoin="round" filter="url(#rk-glow)"></polyline>
+  <polyline points="330,118 322,168 334,205 300,232 316,288 304,318 312,352 296,404 306,440 300,472 292,500 304,530 296,560" fill="none" stroke="#9df747" stroke-width="3.5" stroke-linejoin="round"></polyline>
+  <polyline points="330,118 322,168 334,205 300,232 316,288 304,318 312,352 296,404 306,440 300,472 292,500 304,530 296,560" fill="none" stroke="#efffdc" stroke-width="1.2" stroke-linejoin="round"></polyline>
+  <polyline points="300,232 262,262 236,300" fill="none" stroke="#9df747" stroke-width="1.5" stroke-opacity="0.8"></polyline>
+  <polyline points="312,352 360,372 384,404" fill="none" stroke="#9df747" stroke-width="1.5" stroke-opacity="0.8"></polyline>
+
+  <ellipse cx="514" cy="182" rx="36" ry="5" fill="#9df747" fill-opacity="0.55" filter="url(#rk-soft)"></ellipse>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="478,112 500,88 514,118" fill="#5a5a55"></polygon>
+    <polygon points="500,88 536,94 514,118" fill="#4d4d49"></polygon>
+    <polygon points="536,94 552,120 514,118" fill="#3e3e3b"></polygon>
+    <polygon points="552,120 530,146 514,118" fill="#2b2b29"></polygon>
+    <polygon points="530,146 490,142 514,118" fill="#242423"></polygon>
+    <polygon points="490,142 478,112 514,118" fill="#363634"></polygon>
+  </g>
+  <polyline points="500,88 512,118 530,146" fill="none" stroke="#9df747" stroke-width="2"></polyline>
+
+  <ellipse cx="122" cy="252" rx="26" ry="4" fill="#9df747" fill-opacity="0.5" filter="url(#rk-soft)"></ellipse>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="96,196 110,176 122,198" fill="#5a5a55"></polygon>
+    <polygon points="110,176 138,178 122,198" fill="#4d4d49"></polygon>
+    <polygon points="138,178 150,200 122,198" fill="#3e3e3b"></polygon>
+    <polygon points="150,200 134,220 122,198" fill="#2b2b29"></polygon>
+    <polygon points="134,220 104,216 122,198" fill="#242423"></polygon>
+    <polygon points="104,216 96,196 122,198" fill="#363634"></polygon>
+  </g>
+
+  <ellipse cx="563" cy="338" rx="16" ry="3" fill="#9df747" fill-opacity="0.45" filter="url(#rk-soft)"></ellipse>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="546,298 556,284 563,300" fill="#55554f"></polygon>
+    <polygon points="556,284 574,288 563,300" fill="#454542"></polygon>
+    <polygon points="574,288 580,304 563,300" fill="#363634"></polygon>
+    <polygon points="580,304 566,316 563,300" fill="#272726"></polygon>
+    <polygon points="566,316 550,312 563,300" fill="#2e2e2c"></polygon>
+    <polygon points="550,312 546,298 563,300" fill="#3c3c39"></polygon>
+  </g>
+
+  <g fill="none" stroke="#7fc92e" stroke-width="2" stroke-linecap="round">
+    <path d="M178 478 Q172 450 184 428"></path>
+    <path d="M186 478 Q190 452 204 438"></path>
+    <path d="M194 480 Q202 464 216 458"></path>
+    <path d="M170 480 Q160 462 150 456"></path>
+    <path d="M430 484 Q428 456 440 436"></path>
+    <path d="M438 484 Q446 462 460 452"></path>
+    <path d="M424 486 Q414 470 404 466"></path>
+  </g>
+  <polygon points="96,486 108,478 120,486 112,494" fill="#2f2f2d"></polygon>
+  <polygon points="500,488 516,480 530,490 512,496" fill="#2a2a28"></polygon>
+  <polygon points="560,492 570,486 578,494 566,498" fill="#333331"></polygon>
+</svg>
+</sc-if>
+
+<sc-if value="{{isCta}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 1200 260" width="100%" aria-hidden="true" style="display: block; overflow: visible;">
+  <defs>
+    <filter id="rk-glow2" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+    <filter id="rk-soft2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+  </defs>
+  <polygon points="0,200 150,180 260,196 420,172 560,190 700,166 860,188 1000,172 1200,190 1200,260 0,260" fill="#1c1c1b"></polygon>
+  <polygon points="0,236 200,228 420,240 640,226 860,238 1060,228 1200,234 1200,260 0,260" fill="#131312"></polygon>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="140,200 170,140 225,170" fill="#4a4a46"></polygon>
+    <polygon points="170,140 230,118 225,170" fill="#5a5a55"></polygon>
+    <polygon points="230,118 290,150 225,170" fill="#3b3b38"></polygon>
+    <polygon points="290,150 310,200 225,170" fill="#2a2a28"></polygon>
+    <polygon points="310,200 140,200 225,170" fill="#232322"></polygon>
+    <polygon points="920,198 950,128 1010,160" fill="#4a4a46"></polygon>
+    <polygon points="950,128 1010,104 1010,160" fill="#5a5a55"></polygon>
+    <polygon points="1010,104 1080,132 1010,160" fill="#3b3b38"></polygon>
+    <polygon points="1080,132 1100,196 1010,160" fill="#2a2a28"></polygon>
+    <polygon points="1100,196 920,198 1010,160" fill="#232322"></polygon>
+    <polygon points="330,196 352,170 380,192" fill="#3e3e3b"></polygon>
+    <polygon points="352,170 396,178 380,192" fill="#4c4c48"></polygon>
+    <polygon points="396,178 410,194 380,192" fill="#2c2c2a"></polygon>
+  </g>
+  <polyline points="0,222 140,214 260,226 400,206 520,220 640,200 780,214 920,202 1060,216 1200,208" fill="none" stroke="#9df747" stroke-width="10" stroke-opacity="0.45" filter="url(#rk-glow2)"></polyline>
+  <polyline points="0,222 140,214 260,226 400,206 520,220 640,200 780,214 920,202 1060,216 1200,208" fill="none" stroke="#9df747" stroke-width="3" stroke-linejoin="round"></polyline>
+  <polyline points="0,222 140,214 260,226 400,206 520,220 640,200 780,214 920,202 1060,216 1200,208" fill="none" stroke="#efffdc" stroke-width="1" stroke-linejoin="round"></polyline>
+  <ellipse cx="604" cy="120" rx="30" ry="4" fill="#9df747" fill-opacity="0.5" filter="url(#rk-soft2)"></ellipse>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="582,70 596,52 604,70" fill="#5a5a55"></polygon>
+    <polygon points="596,52 618,56 604,70" fill="#4d4d49"></polygon>
+    <polygon points="618,56 626,74 604,70" fill="#3e3e3b"></polygon>
+    <polygon points="626,74 610,88 604,70" fill="#2b2b29"></polygon>
+    <polygon points="610,88 588,86 604,70" fill="#242423"></polygon>
+    <polygon points="588,86 582,70 604,70" fill="#363634"></polygon>
+  </g>
+  <ellipse cx="772" cy="150" rx="20" ry="3" fill="#9df747" fill-opacity="0.45" filter="url(#rk-soft2)"></ellipse>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="758,112 766,100 772,112" fill="#55554f"></polygon>
+    <polygon points="766,100 782,104 772,112" fill="#454542"></polygon>
+    <polygon points="782,104 786,116 772,112" fill="#363634"></polygon>
+    <polygon points="786,116 774,124 772,112" fill="#272726"></polygon>
+    <polygon points="774,124 760,122 772,112" fill="#2e2e2c"></polygon>
+    <polygon points="760,122 758,112 772,112" fill="#3c3c39"></polygon>
+  </g>
+  <ellipse cx="432" cy="132" rx="16" ry="3" fill="#9df747" fill-opacity="0.4" filter="url(#rk-soft2)"></ellipse>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="420,98 428,88 432,98" fill="#55554f"></polygon>
+    <polygon points="428,88 442,92 432,98" fill="#454542"></polygon>
+    <polygon points="442,92 444,104 432,98" fill="#363634"></polygon>
+    <polygon points="444,104 430,108 432,98" fill="#272726"></polygon>
+    <polygon points="430,108 420,98 432,98" fill="#2e2e2c"></polygon>
+  </g>
+  <g fill="none" stroke="#7fc92e" stroke-width="2" stroke-linecap="round">
+    <path d="M118 202 Q112 178 124 160"></path>
+    <path d="M126 202 Q132 182 146 172"></path>
+    <path d="M864 190 Q860 166 872 150"></path>
+    <path d="M872 190 Q880 172 894 166"></path>
+  </g>
+</svg>
+</sc-if>
+
+<sc-if value="{{isSide}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 480 640" width="100%" aria-hidden="true" style="display: block; overflow: visible;">
+  <defs>
+    <filter id="rk-glow3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"></feGaussianBlur></filter>
+    <filter id="rk-soft3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+  </defs>
+  <ellipse cx="240" cy="300" rx="210" ry="48" fill="none" stroke="#9df747" stroke-opacity="0.16"></ellipse>
+  <ellipse cx="240" cy="300" rx="170" ry="36" fill="none" stroke="#9df747" stroke-opacity="0.24" stroke-dasharray="2 8"></ellipse>
+  <polygon points="0,560 120,552 240,566 360,550 480,560 480,640 0,640" fill="#1c1c1b"></polygon>
+  <polygon points="0,596 160,590 320,600 480,592 480,640 0,640" fill="#131312"></polygon>
+  <polyline points="0,574 120,568 240,582 360,566 480,576" fill="none" stroke="#9df747" stroke-width="8" stroke-opacity="0.4" filter="url(#rk-glow3)"></polyline>
+  <polyline points="0,574 120,568 240,582 360,566 480,576" fill="none" stroke="#9df747" stroke-width="2.5"></polyline>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="130,530 160,470 240,510" fill="#454542"></polygon>
+    <polygon points="160,470 240,450 240,510" fill="#5a5a55"></polygon>
+    <polygon points="240,450 320,466 240,510" fill="#4c4c48"></polygon>
+    <polygon points="320,466 350,520 240,510" fill="#3a3a37"></polygon>
+    <polygon points="350,520 300,560 240,510" fill="#262625"></polygon>
+    <polygon points="300,560 180,560 240,510" fill="#1f1f1e"></polygon>
+    <polygon points="180,560 130,530 240,510" fill="#2e2e2c"></polygon>
+
+    <polygon points="170,428 190,388 248,415" fill="#454542"></polygon>
+    <polygon points="190,388 250,376 248,415" fill="#5a5a55"></polygon>
+    <polygon points="250,376 305,392 248,415" fill="#4c4c48"></polygon>
+    <polygon points="305,392 318,430 248,415" fill="#363634"></polygon>
+    <polygon points="318,430 270,452 248,415" fill="#262625"></polygon>
+    <polygon points="270,452 200,450 248,415" fill="#1f1f1e"></polygon>
+    <polygon points="200,450 170,428 248,415" fill="#2e2e2c"></polygon>
+
+    <polygon points="188,336 200,306 240,328" fill="#454542"></polygon>
+    <polygon points="200,306 240,296 240,328" fill="#5a5a55"></polygon>
+    <polygon points="240,296 282,308 240,328" fill="#4c4c48"></polygon>
+    <polygon points="282,308 290,338 240,328" fill="#363634"></polygon>
+    <polygon points="290,338 254,356 240,328" fill="#262625"></polygon>
+    <polygon points="254,356 210,354 240,328" fill="#1f1f1e"></polygon>
+    <polygon points="210,354 188,336 240,328" fill="#2e2e2c"></polygon>
+  </g>
+  <polyline points="170,428 214,418 250,426 318,430" fill="none" stroke="#9df747" stroke-width="2"></polyline>
+  <ellipse cx="244" cy="284" rx="44" ry="6" fill="#9df747" fill-opacity="0.6" filter="url(#rk-soft3)"></ellipse>
+  <ellipse cx="244" cy="284" rx="56" ry="9" fill="none" stroke="#9df747" stroke-opacity="0.5"></ellipse>
+  <g stroke="#0b0b0b" stroke-opacity="0.45" stroke-width="1" stroke-linejoin="round">
+    <polygon points="206,240 218,214 246,236" fill="#4c4c48"></polygon>
+    <polygon points="218,214 250,204 246,236" fill="#5e5e59"></polygon>
+    <polygon points="250,204 280,216 246,236" fill="#4f4f4b"></polygon>
+    <polygon points="280,216 286,244 246,236" fill="#383836"></polygon>
+    <polygon points="286,244 258,262 246,236" fill="#272726"></polygon>
+    <polygon points="258,262 222,260 246,236" fill="#202020"></polygon>
+    <polygon points="222,260 206,240 246,236" fill="#30302e"></polygon>
+  </g>
+  <polyline points="250,204 246,236 258,262" fill="none" stroke="#9df747" stroke-width="2"></polyline>
+  <circle cx="430" cy="300" r="3" fill="#9df747"></circle>
+  <circle cx="44" cy="318" r="2" fill="#9df747" fill-opacity="0.7"></circle>
+  <g fill="none" stroke="#7fc92e" stroke-width="2" stroke-linecap="round">
+    <path d="M118 556 Q112 528 124 508"></path>
+    <path d="M126 556 Q132 534 146 524"></path>
+    <path d="M356 554 Q352 528 364 512"></path>
+    <path d="M364 554 Q372 536 386 530"></path>
+  </g>
+</svg>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["hero","cta","side"],"default":"hero"},"$preview":{"width":640,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.scene ?? 'hero';
+    return { isHero: s === 'hero', isCta: s === 'cta', isSide: s === 'side' };
+  }
+}
+</script>
+</body>
+</html>

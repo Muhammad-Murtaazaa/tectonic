@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600">
+<rect width="1600" height="1600" fill="#F2F2EF"/>
+<g transform="translate(-6,20)">
+<g fill="#0B0B0B" stroke="#0B0B0B" stroke-linejoin="round" stroke-width="24">
+  <polygon points="920.0,500.0 790.0,725.2 530.0,725.2 400.0,500.0 530.0,274.8 790.0,274.8"/>
+  <polygon points="560,700 760,700 760,1170 560,1252"/>
+</g>
+<polygon points="580.0,330.6 740.0,383.4 740.0,559.4 580.0,506.6" fill="#F2F2EF" stroke="#F2F2EF" stroke-linejoin="round" stroke-width="44"/>
+<polygon points="740.0,403.4 1180.0,548.6 1180.0,684.6 740.0,539.4" fill="#F2F2EF" stroke="#F2F2EF" stroke-linejoin="round" stroke-width="56"/>
+<polygon points="592.0,354.6 1180.0,548.6 1180.0,684.6 592.0,490.6" fill="#A8F04C" stroke="#A8F04C" stroke-linejoin="round" stroke-width="24"/>
+<polygon points="592.0,354.6 628.0,366.4 628.0,502.4 592.0,490.6" fill="#7FC92E" stroke="#7FC92E" stroke-linejoin="round" stroke-width="24"/>
+<circle cx="1134" cy="545.4" r="78" fill="#F2F2EF"/>
+<circle cx="1134" cy="545.4" r="64" fill="#7FC92E"/>
+<circle cx="1134" cy="541.4" r="58" fill="#A8F04C"/>
+<rect x="1098.8" y="532.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1105.2" y="526.4" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1111.6" y="526.4" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1118.0" y="532.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1143.6" y="532.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1150.0" y="526.4" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1156.4" y="526.4" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1162.8" y="532.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1105.2" y="552.0" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1111.6" y="558.4" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1118.0" y="564.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1124.4" y="564.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1130.8" y="564.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1137.2" y="564.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1143.6" y="564.8" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1150.0" y="558.4" width="6.4" height="6.4" fill="#0B0B0B"/><rect x="1156.4" y="552.0" width="6.4" height="6.4" fill="#0B0B0B"/>
+</g>
+</svg>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header data-theme="{{theme}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 64px; box-sizing: border-box; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--line); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+  <nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; min-width: 0;">
+    <a href="GL_Dashboard.dc.html" style="color: var(--ink-muted); text-decoration: none;">Finance</a>
+    <span aria-hidden="true" style="color: var(--ink-subtle);">/</span>
+    <span aria-current="page" style="font-weight: 600; white-space: nowrap;">{{crumb}}</span>
+  </nav>
+
+  <button type="button" aria-label="Search or run a command (⌘K)" style="all: unset; box-sizing: border-box; flex: 1 1 320px; max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 14px; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--canvas); color: var(--ink-subtle); cursor: text; font-size: 14px; line-height: 20px;">
+    <x-import component-from-global-scope="Tectonic.Icon" name="search" size="{{n18}}"></x-import>
+    <span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Search accounts, entries, vendors, reports…</span>
+    <kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink-muted);">⌘K</kbd>
+  </button>
+
+  <div style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+    <button type="button" aria-haspopup="listbox" aria-label="Switch company" style="all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 10px 0 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-raised); cursor: pointer;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--surface-strong); color: var(--ink);">
+        <x-import component-from-global-scope="Tectonic.Icon" name="building" size="{{n18}}"></x-import>
+      </span>
+      <span style="display: flex; flex-direction: column;">
+        <span style="font-size: 13px; line-height: 16px; font-weight: 600; white-space: nowrap;">Indus Textiles (Pvt) Ltd</span>
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: nowrap;">PKR · FY 2026-27 · Oct open</span>
+      </span>
+      <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n16}}"></x-import></span>
+    </button>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="bell" label="Notifications, 3 unread" title="Notifications" variant="outline" badge="3"></x-import>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="spark" label="Ask the agent (⌘J)" title="Ask the agent  ⌘J" variant="lime"></x-import>
+    <button type="button" aria-haspopup="menu" aria-label="Account menu for Ayesha Raza" style="all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px 0 4px; border-radius: 9999px; cursor: pointer;">
+      <x-import component-from-global-scope="Tectonic.Avatar" name="Ayesha Raza" size="{{n36}}" tone="lime"></x-import>
+      <span style="display: flex; flex-direction: column;">
+        <span style="font-size: 13px; line-height: 16px; font-weight: 600; white-space: nowrap;">Ayesha Raza</span>
+        <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: nowrap;">Finance manager</span>
+      </span>
+      <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="chevron-down" size="{{n16}}"></x-import></span>
+    </button>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"crumb":{"editor":"text","default":"Journal entries"},"$preview":{"width":1192,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'dark', crumb: this.props.crumb ?? 'Journal entries', n16: 16, n18: 18, n36: 36 };
+  }
+}
+</script>
+</body>
+</html>

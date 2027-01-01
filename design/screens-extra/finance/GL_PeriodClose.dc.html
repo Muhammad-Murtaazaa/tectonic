@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Period close</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; min-height: 1000px; display: flex; flex-wrap: wrap; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+  <dc-import name="GL_Sidebar" theme="{{theme}}" active="Period close" hint-size="248px,1000px"></dc-import>
+
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <dc-import name="GL_Topbar" theme="{{theme}}" crumb="Period close" hint-size="100%,64px"></dc-import>
+
+    <main style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px; min-width: 0;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em;">Close October 2026</h1>
+          <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{subtitle}}</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="settings">Close settings</x-import>
+          <div style="position: relative;">
+            <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="check-circle" disabled="{{yes}}" aria-describedby="close-tip">Close period</x-import>
+            <sc-if value="{{showTips}}" hint-placeholder-val="{{false}}">
+              <div id="close-tip" role="tooltip" style="position: absolute; top: 48px; right: 0; z-index: 6; display: flex; flex-direction: column; gap: 4px; width: 260px; padding: 10px 12px; border-radius: 10px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; box-shadow: var(--shadow-float);">
+                <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600;">8 tasks left before closing<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--on-inverse-muted); font-weight: 400;">⌘⇧L</kbd></span>
+                <span style="opacity: 0.8;">Including 1 blocked: AP control vs sub-ledger. Closing needs CFO approval.</span>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{isError}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+          <x-import component-from-global-scope="Tectonic.Alert" tone="danger" title="Couldn't load the close checklist">The close service didn't respond (error 502 · ref CLS-0A93). Task statuses haven't changed; nothing was lost.</x-import>
+          <div style="display: flex; gap: 8px;">
+            <x-import component-from-global-scope="Tectonic.Button" variant="inverse" icon="loader">Retry</x-import>
+            <x-import component-from-global-scope="Tectonic.Button" variant="ghost">Open September's close pack</x-import>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{hasData}}" hint-placeholder-val="{{true}}">
+        <div style="padding: 16px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+          <x-import component-from-global-scope="Tectonic.StageTracker" label="Close stages" steps="{{stages}}"></x-import>
+        </div>
+
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start;">
+          <section aria-label="Close checklist" style="display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; min-width: 0;">
+            <div role="row" style="display: grid; grid-template-columns: 36px minmax(200px, 1fr) 148px 72px 150px 128px; align-items: center; height: 40px; background: var(--surface-strong); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted);">
+              <span></span><span role="columnheader" style="padding: 0 8px;">Task</span><span role="columnheader" style="padding: 0 8px;">Owner</span><span role="columnheader" style="padding: 0 8px;">Due</span><span role="columnheader" style="padding: 0 8px; text-align: right;">Amount</span><span role="columnheader" style="padding: 0 12px 0 8px;">Status</span>
+            </div>
+            <div style="overflow: auto; max-height: 588px;">
+              <sc-for list="{{tasks}}" as="t" hint-placeholder-count="18">
+                <sc-if value="{{t.isGroup}}" hint-placeholder-val="{{false}}">
+                  <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px; background: var(--surface-raised); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 600;">
+                    {{t.name}}<span style="font-weight: 400; color: var(--ink-muted);">{{t.count}}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{t.isTask}}" hint-placeholder-val="{{true}}">
+                  <a href="#" aria-current="{{t.cur}}" style="display: grid; grid-template-columns: 36px minmax(200px, 1fr) 148px 72px 150px 128px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 13px; line-height: 18px; background: {{t.bg}};">
+                    <span style="display: inline-flex; justify-content: center; color: {{t.iconColor}};"><x-import component-from-global-scope="Tectonic.Icon" name="{{t.icon}}" size="{{n18}}"></x-import></span>
+                    <span style="padding: 4px 8px; min-width: 0; display: flex; flex-direction: column;">
+                      <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500;">{{t.name}}</span>
+                      <sc-if value="{{t.meta}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.meta}}</span></sc-if>
+                    </span>
+                    <span style="padding: 0 8px; display: inline-flex; align-items: center; gap: 8px; min-width: 0;"><x-import component-from-global-scope="Tectonic.Avatar" name="{{t.owner}}" size="{{n24}}" tone="{{t.av}}"></x-import><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-muted);">{{t.ownerShort}}</span></span>
+                    <span style="padding: 0 8px; color: var(--ink-muted); font-variant-numeric: tabular-nums;">{{t.due}}</span>
+                    <span style="padding: 0 8px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: {{t.amtColor}};">{{t.amt}}</span>
+                    <span style="padding: 0 12px 0 8px;"><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{t.tone}}">{{t.status}}</x-import></span>
+                  </a>
+                </sc-if>
+              </sc-for>
+            </div>
+          </section>
+
+          <aside aria-label="Close summary" style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+              <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                <span style="font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">6<span style="color: var(--ink-subtle);"> / 14</span></span>
+                <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">tasks done</span>
+              </div>
+              <x-import component-from-global-scope="Tectonic.BreakdownBar" items="{{mix}}" format="{{fmtInt}}"></x-import>
+              <div style="display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 18px;">
+                <x-import component-from-global-scope="Tectonic.Icon" name="calendar" size="{{n16}}"></x-import>
+                <span>Target 5 Nov · <b style="font-weight: 600;">4 working days left</b></span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+              <h2 style="margin: 0 0 4px; font-size: 18px; line-height: 28px; font-weight: 600;">Activity</h2>
+              <x-import component-from-global-scope="Tectonic.ActivityFeed" items="{{feed}}"></x-import>
+            </div>
+          </aside>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isLoading}}" hint-placeholder-val="{{false}}">
+        <div aria-busy="true" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="height: 72px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; gap: 24px; padding: 0 20px;">
+            <sc-for list="{{five}}" as="x" hint-placeholder-count="5"><span style="flex: 1; height: 12px; border-radius: 9999px; background: var(--surface-strong);"></span></sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px;">
+            <div style="border-radius: 16px; background: var(--surface); border: 1px solid var(--line); overflow: hidden;">
+              <div style="height: 40px; background: var(--surface-strong);"></div>
+              <sc-for list="{{skel}}" as="s" hint-placeholder-count="12">
+                <div style="display: grid; grid-template-columns: 36px minmax(200px, 1fr) 148px 72px 150px 128px; align-items: center; height: 44px; border-bottom: 1px solid var(--line);">
+                  <span style="margin-left: 10px; width: 16px; height: 16px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                  <span style="margin: 0 8px; width: {{s.w}}; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                  <span style="margin: 0 8px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                  <span style="margin: 0 8px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                  <span style="margin: 0 8px 0 48px; height: 10px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                  <span style="margin: 0 32px 0 8px; height: 20px; border-radius: 9999px; background: var(--surface-strong);"></span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="height: 360px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);"></div>
+          </div>
+          <span role="status" style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">Loading the October checklist…</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+        <section style="display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line);">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 9999px; background: var(--surface-strong); color: var(--ink-muted);"><x-import component-from-global-scope="Tectonic.Icon" name="clipboard-check" size="{{n24}}"></x-import></span>
+            <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">No close checklist for October yet</h2>
+            <p style="margin: 0; max-width: 560px; color: var(--ink-muted);">A checklist turns month-end into tasks with owners and due dates. Locking the period stays manual until every required task is done.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px;">
+              <x-import component-from-global-scope="Tectonic.Button" variant="primary" icon="clipboard-check">Use standard checklist · 14 tasks</x-import>
+              <x-import component-from-global-scope="Tectonic.Button" variant="outline" icon="layers">Copy September's checklist</x-import>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 16px; background: var(--lime); color: var(--on-lime);">
+            <x-import component-from-global-scope="Tectonic.AgentMark" size="{{n40}}"></x-import>
+            <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">Let the agent run the routine tasks</h2>
+            <p style="margin: 0;">It can auto-match bank lines, draft depreciation and FX revaluation, and check control accounts, then hand each one to a person to approve.</p>
+            <x-import component-from-global-scope="Tectonic.Button" variant="inverse" icon="spark">Build checklist with the agent</x-import>
+          </div>
+        </section>
+      </sc-if>
+    </main>
+  </div>
+
+  <sc-if value="{{isDrawer}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 20; background: rgba(11, 11, 11, 0.48);"></div>
+    <div style="position: absolute; top: 0; right: 0; z-index: 21; width: 560px;">
+      <dc-import name="GL_TaskDrawer" theme="{{theme}}" hint-size="560px,1000px"></dc-import>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"state":{"editor":"enum","options":["default","drawer","empty","loading","error"],"default":"default"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'default';
+    const isDefault = st === 'default', isDrawer = st === 'drawer', isEmpty = st === 'empty', isLoading = st === 'loading', isError = st === 'error';
+    const neg = 'var(--danger-text)', ink = 'var(--ink)';
+    const G = (name, count) => ({ isGroup: true, isTask: false, name, count });
+    const iconFor = { Done: ['check-circle', 'var(--positive-text)'], Blocked: ['alert', 'var(--danger-text)'], 'In progress': ['clock', 'var(--caution-text)'], 'Pending approval': ['clock', 'var(--caution-text)'], 'Ready for review': ['spark', 'var(--lime-text)'], 'To do': ['clock', 'var(--ink-subtle)'] };
+    const T = (name, meta, owner, due, amt, status, tone, o) => ({
+      isGroup: false, isTask: true, name, meta, owner, ownerShort: owner.split(' ')[0] === 'Tectonic' ? 'Agent' : owner.split(' ')[0],
+      av: owner === 'Tectonic agent' ? 'lime' : 'paper', due, amt, status, tone,
+      icon: iconFor[status][0], iconColor: iconFor[status][1], amtColor: ink, bg: 'transparent', cur: undefined, ...(o || {})
+    });
+    let tasks = [
+      G('Sub-ledgers', '· 4 of 4'),
+      T('Post all sales invoices', '118 invoices · Oct', 'Sana Mir', '31 Oct', '', 'Done', 'positive'),
+      T('Post all supplier bills', '86 bills · Oct', 'Bilal Ahmed', '31 Oct', '', 'Done', 'positive'),
+      T('Payroll October posted', 'JE-2026-10-0411', 'Sana Mir', '30 Oct', 'PKR 18,742,300.00', 'Done', 'positive'),
+      T('Inventory valuation (FIFO)', 'Raw cotton and yarn', 'Usman Tariq', '31 Oct', '', 'Done', 'positive'),
+      G('Reconciliations', '· 2 of 4'),
+      T('Bank rec · Indus Commercial ****0142', '3 lines unmatched · 211 of 214', 'Ayesha Raza', '2 Nov', 'PKR 412,750.00', 'In progress', 'caution', { key: 'bank' }),
+      T('Bank rec · First Lahore ****7781 (USD)', 'Auto-matched 96% · 0 open', 'Tectonic agent', '31 Oct', '', 'Done', 'positive'),
+      T('AR control vs customer sub-ledger', 'No difference', 'Sana Mir', '1 Nov', '', 'Done', 'positive'),
+      T('AP control vs supplier sub-ledger', 'Likely an unposted credit note, CN-2210', 'Bilal Ahmed', '2 Nov', '(PKR 18,200.00)', 'Blocked', 'danger', { amtColor: neg }),
+      G('Accruals & adjustments', '· 0 of 3'),
+      T('Depreciation run', 'Draft JE-2026-10-0412', 'Tectonic agent', '1 Nov', 'PKR 3,450,000.00', 'Ready for review', 'lime'),
+      T('FX revaluation · USD balances', 'At 278.40 · JE-2026-10-0407', 'Tectonic agent', '1 Nov', 'PKR 1,126,400.00', 'Pending approval', 'caution'),
+      T('Accrue utilities and audit fee', 'Estimate from 3-month average', 'Ayesha Raza', '3 Nov', '', 'To do', 'neutral'),
+      G('Review & sign-off', '· 0 of 3'),
+      T('Flux review · moves over 10%', '7 accounts flagged', 'Ayesha Raza', '4 Nov', '', 'To do', 'neutral'),
+      T('Approve close pack', 'TB, P&L, balance sheet, recs', 'Kamran Sheikh', '5 Nov', '', 'To do', 'neutral'),
+      T('Lock October 2026', 'Stops posting to the period', 'Kamran Sheikh', '5 Nov', '', 'To do', 'neutral')
+    ];
+    tasks = tasks.map((t) => {
+      if (!t.isTask || t.key !== 'bank') return t;
+      return { ...t, bg: isDrawer ? 'var(--lime-tint)' : isDefault ? 'var(--surface-raised)' : 'transparent', cur: isDrawer ? 'true' : undefined };
+    });
+    return {
+      theme: this.props.theme ?? 'dark',
+      isDrawer, isEmpty, isLoading, isError,
+      showTips: isDefault,
+      hasData: isDefault || isDrawer,
+      yes: true,
+      subtitle: isEmpty ? 'Period 4 · FY 2026-27 · no checklist yet' : 'Period 4 · FY 2026-27 · owner Ayesha Raza · target 5 Nov 2026',
+      stages: [
+        { label: 'Sub-ledgers', caption: '4 of 4', status: 'done' },
+        { label: 'Reconciliations', caption: '2 of 4 · 1 blocked', status: 'current' },
+        { label: 'Accruals & adjustments', caption: '0 of 3', status: 'todo' },
+        { label: 'Review & sign-off', caption: '0 of 2', status: 'todo' },
+        { label: 'Lock period', caption: 'CFO', status: 'todo' }
+      ],
+      tasks,
+      mix: [
+        { label: 'Done', value: 6, color: 'var(--chart-1)' },
+        { label: 'In progress', value: 1, color: 'var(--chart-4)' },
+        { label: 'Awaiting review', value: 2, color: 'var(--chart-2)' },
+        { label: 'Blocked', value: 1, color: 'var(--chart-6)' },
+        { label: 'To do', value: 4, color: 'var(--chart-muted)' }
+      ],
+      fmtInt: (v) => String(v),
+      feed: [
+        { who: 'Tectonic agent', action: 'drafted', target: 'October depreciation', time: '30 Oct, 18:00', agent: true },
+        { who: 'Tectonic agent', action: 'auto-matched 1,284 lines on', target: 'First Lahore USD', time: '31 Oct, 07:15', agent: true },
+        { who: 'Bilal Ahmed', action: 'flagged a difference on', target: 'AP control', time: '31 Oct, 16:02', icon: 'alert' },
+        { who: 'Sana Mir', action: 'completed', target: 'AR control check', time: '1 Nov, 10:30', icon: 'check-circle' }
+      ],
+      five: [1, 2, 3, 4, 5],
+      skel: [220, 260, 180, 240, 200, 280, 210, 190, 250, 230, 170, 260].map((w) => ({ w: w + 'px' })),
+      n16: 16, n18: 18, n24: 24, n40: 40
+    };
+  }
+}
+</script>
+</body>
+</html>
