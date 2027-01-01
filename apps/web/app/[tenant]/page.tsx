@@ -112,7 +112,9 @@ export default async function WorkspaceHome({ params }: { params: Promise<{ tena
         display: 'flex', gap: 16, padding: 20, borderRadius: 24, marginBottom: 32,
         background: 'var(--surface)', border: '1px solid var(--line)', flexWrap: 'wrap',
       }}>
-        <Blobby size={56} mood="happy" label="Tectonic Agent" style={{ flex: '0 0 auto' }} />
+        {/* Blobby reads the room: thinking when something needs attention, happy when all is clear */}
+        <Blobby size={56} mood={showOverdue.length || showLow.length || showCards + showChanges ? 'thinking' : 'happy'}
+          label="Tectonic Agent" style={{ flex: '0 0 auto' }} />
         <div style={{ flex: 1, minWidth: 'min(260px, 100%)' }}>
           <h2 style={{ fontWeight: 600, fontSize: 14, margin: '0 0 6px' }}>Tectonic Agent · briefing</h2>
           {briefing.map((b, i) => (

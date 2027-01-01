@@ -48,7 +48,8 @@ export async function LaterPreview({
   if (!session) return <NoPermission module="People" tenant={tenant} reason="Sign in to view this module." />;
   const installed = resolveInstalled(session.tenant, session.store.all('moduleInstalls', session.tenant.id));
   if (!installed.includes('people') || !canViewModule(session.ctx.permissions, session.ctx.roleKey, 'people'))
-    return <NoPermission module="People" tenant={tenant} />;
+    return <NoPermission module="People" tenant={tenant} notInstalled={!installed.includes('people')}
+      canManage={['owner', 'admin'].includes(session.ctx.roleKey)} />;
   const entry = screens[screenKey];
   const base = `/${encodeURIComponent(tenant)}/people`;
   return (
