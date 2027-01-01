@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project overview</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Projects', item: 'Portfolio', crumb: 'Solar plant · 2.4 MW', user: 'Usman Tariq',
+  head: { back: 'Projects', title: 'Solar plant · 2.4 MW rooftop', sub: 'PRJ-2026-007 · spinning unit 2 · contractor Zonergy · Feb 2027 handover', tabs: ['Overview', 'Tasks', 'Timeline', 'Budget', 'Files'], actions: [{ l: 'Share update', i: 'send' }, { l: 'Add task', v: 'primary', i: 'plus', key: 'T' }] },
+  rows: [
+    [{ type: 'stages', steps: [{ label: 'Approval', caption: 'Jun', status: 'done' }, { label: 'Design + NEPRA', caption: 'Aug', status: 'done' }, { label: 'Structure', caption: 'Oct', status: 'done' }, { label: 'Panels + inverters', caption: '62%', status: 'current' }, { label: 'Net metering', caption: 'Jan', status: 'todo' }, { label: 'Handover', caption: 'Feb', status: 'todo' }] }],
+    [{ type: 'kpis', items: [
+      { label: 'Panels installed', value: '3,410 / 4,360', icon: 'grid', caption: '585 W bifacial' },
+      { label: 'Budget used · PKR', value: '174M', icon: 'wallet', caption: 'of 300M · 58%' },
+      { label: 'Payback', value: '3.1 yrs', icon: 'trend-up', caption: 'at PKR 52 / kWh' },
+      { label: 'Open issues', value: '3', icon: 'alert', tone: 'warning', caption: '1 blocking' }
+    ] }],
+    { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+      { type: 'bar', chartTitle: 'Spend vs plan', chartSub: 'PKR millions · cumulative', labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'], series: [{ name: 'Actual', values: [12, 18, 31, 96, 152, 174, 0, 0, 0] }, { name: 'Plan', values: [10, 20, 34, 90, 140, 190, 240, 280, 300] }], fmt: { pre: '', suf: 'M' }, h: 220 },
+      [
+        { type: 'list', title: 'Issues', items: [
+          { i: 'alert', t: 'Inverter batch 3 held at Karachi port', s: 'Customs query · 8 Huawei 150 kW units', p: 'Blocking', tone: 'danger' },
+          { i: 'clock', t: 'LESCO meter application', s: 'Submitted 20 Oct · no reply', p: 'Waiting', tone: 'caution' }
+        ] },
+        { type: 'feed', title: 'Latest', items: [
+          { who: 'Zonergy site team', action: 'finished', target: 'roof block C', time: 'Today, 11:20', icon: 'check-circle' },
+          { who: 'Tectonic agent', action: 'drafted a weekly update for', target: 'Kamran Sheikh', time: 'Today, 08:00', agent: true }
+        ] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

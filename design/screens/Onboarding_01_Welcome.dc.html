@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  shell: 'bare', bare: B('Welcome', 4), maxW: '960px',
+  rows: [
+    [{ type: 'hero', big: true, mark: true, eyebrow: 'Welcome to Tectonic', heroTitle: 'Make your business digital in an afternoon', text: 'Tell us what you do. Tectonic sets up accounting, stock, sales, people and anything else you need, in your language and your currency. You can change everything later.', actions: [{ l: 'I have data in Excel or another system', i: 'paperclip' }, { l: 'Start setup', v: 'primary', i: 'arrow-up-right', iconEnd: true, key: '↵' }] }],
+    [{ type: 'cards', bare: true, min: '240px', items: [
+      { i: 'clock', t: 'About 20 minutes', s: 'Answer a few questions; the agent does the setup' },
+      { i: 'globe', t: 'English and اردو', s: 'Arabic for Gulf businesses' },
+      { i: 'check-circle', t: 'FBR and ZATCA ready', s: 'Tax invoices from day one' }
+    ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

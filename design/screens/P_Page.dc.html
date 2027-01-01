@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page layout</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 100%; min-height: {{minH}}; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+
+  <sc-if value="{{isApp}}" hint-placeholder-val="{{true}}">
+    <dc-import name="App_Sidebar" module="{{c.module}}" item="{{c.item}}" hint-size="248px,1000px"></dc-import>
+  </sc-if>
+
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column;">
+    <sc-if value="{{isApp}}" hint-placeholder-val="{{true}}">
+      <dc-import name="App_Topbar" module="{{c.module}}" crumb="{{crumb}}" user="{{user}}" hint-size="100%,64px"></dc-import>
+    </sc-if>
+
+    <sc-if value="{{isBare}}" hint-placeholder-val="{{false}}">
+      <header style="display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 0 32px; box-sizing: border-box; border-bottom: 1px solid var(--line);">
+        <img src="/_blob/e602a0aa23f900de16f1b95d650ae841" alt="" style="width: 34px; height: 34px; border-radius: 9px; display: block;">
+        <span style="font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em;">Tectonic</span>
+        <sc-if value="{{bare.step}}" hint-placeholder-val="{{false}}">
+          <span style="margin-left: 24px; display: flex; align-items: center; gap: 12px; font-size: 13px; line-height: 18px; color: var(--ink-muted);">
+            <span>{{bare.step}}</span>
+            <span style="display: inline-block; width: 160px;"><x-import component-from-global-scope="Tectonic.ProgressBar" value="{{bare.pct}}" size="sm" tone="lime" label="Setup progress"></x-import></span>
+          </span>
+        </sc-if>
+        <span style="flex: 1;"></span>
+        <sc-if value="{{bare.right}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.Button" variant="ghost">{{bare.right}}</x-import></sc-if>
+      </header>
+    </sc-if>
+
+    <sc-if value="{{isPos}}" hint-placeholder-val="{{false}}">
+      <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 68px; padding: 10px 20px; box-sizing: border-box; background: var(--surface); border-bottom: 1px solid var(--line);">
+        <img src="/_blob/e602a0aa23f900de16f1b95d650ae841" alt="" style="width: 34px; height: 34px; border-radius: 9px; display: block;">
+        <span style="display: flex; flex-direction: column;"><span style="font-size: 15px; line-height: 20px; font-weight: 600;">{{pos.register}}</span><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{pos.store}}</span></span>
+        <span style="flex: 1;"></span>
+        <sc-for list="{{pos.chips}}" as="p" hint-placeholder-count="2"><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{p.tone}}" icon="{{p.i}}">{{p.t}}</x-import></sc-for>
+        <x-import component-from-global-scope="Tectonic.Avatar" name="{{pos.cashier}}" size="{{n36}}" tone="lime"></x-import>
+        <x-import component-from-global-scope="Tectonic.IconButton" icon="more" label="Register menu" variant="outline"></x-import>
+      </header>
+    </sc-if>
+
+    <main style="flex: 1; width: 100%; max-width: {{maxW}}; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; padding: {{mainPad}}; min-width: 0;">
+      <sc-if value="{{hasHead}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+            <sc-if value="{{h.back}}" hint-placeholder-val="{{false}}"><a href="#" style="display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: var(--ink-muted); text-decoration: none;"><x-import component-from-global-scope="Tectonic.Icon" name="arrow-left" size="{{n14}}"></x-import>{{h.back}}</a></sc-if>
+            <h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em;">{{h.title}}</h1>
+            <sc-if value="{{h.sub}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{h.sub}}</span></sc-if>
+          </div>
+          <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+            <sc-if value="{{headTabs}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.Tabs" items="{{headTabs}}" value="t0" label="View"></x-import></sc-if>
+            <sc-for list="{{headActions}}" as="a" hint-placeholder-count="2">
+              <x-import component-from-global-scope="Tectonic.Button" variant="{{a.variant}}" icon="{{a.icon}}" icon-end="{{a.iconEnd}}" title="{{a.title}}">{{a.label}}</x-import>
+            </sc-for>
+            <sc-if value="{{tip}}" hint-placeholder-val="{{false}}">
+              <div role="tooltip" style="position: absolute; top: 48px; right: 0; z-index: 6; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 8px 6px 10px; border-radius: 8px; background: var(--inverse); color: var(--on-inverse); font-size: 12px; line-height: 16px; box-shadow: var(--shadow-float);">{{tip.text}}<kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--on-inverse-muted);">{{tip.key}}</kbd></div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+        <div style="display: grid; grid-template-columns: {{r.cols}}; gap: {{r.gap}}; align-items: start; min-width: 0;">
+          <sc-for list="{{r.blocks}}" as="blk" hint-placeholder-count="2">
+            <div style="grid-column: span {{blk.span}}; min-width: 0; display: flex; flex-direction: column; gap: {{r.gap}};">
+              <sc-for list="{{blk.stack}}" as="sb" hint-placeholder-count="1">
+                <dc-import name="P_Block" b="{{sb}}" hint-size="100%,160px"></dc-import>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </main>
+  </div>
+
+  <sc-if value="{{d}}" hint-placeholder-val="{{false}}">
+    <div aria-hidden="true" style="position: absolute; inset: 0; z-index: 20; background: rgba(11, 11, 11, 0.48);"></div>
+    <aside role="dialog" aria-modal="true" aria-label="{{d.title}}" style="position: absolute; top: 0; right: 0; bottom: 0; z-index: 21; width: {{dW}}; box-sizing: border-box; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--line); box-shadow: var(--shadow-float);">
+      <header style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 24px 16px; border-bottom: 1px solid var(--line);">
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <h2 style="margin: 0; font-size: 18px; line-height: 28px; font-weight: 600;">{{d.title}}</h2>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--ink-muted);">
+            <sc-if value="{{d.pill}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{dPillTone}}">{{dPill}}</x-import></sc-if>
+            <span>{{d.sub}}</span>
+          </div>
+        </div>
+        <x-import component-from-global-scope="Tectonic.IconButton" icon="x" label="Close (Esc)" title="Close  Esc" variant="outline" size="sm"></x-import>
+      </header>
+      <div style="flex: 1; min-height: 0; overflow: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px;">
+        <sc-for list="{{dBlocks}}" as="sb" hint-placeholder-count="3">
+          <dc-import name="P_Block" b="{{sb}}" hint-size="100%,120px"></dc-import>
+        </sc-for>
+      </div>
+      <footer style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid var(--line);">
+        <span style="flex: 1; font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{d.note}}</span>
+        <sc-for list="{{dActions}}" as="a" hint-placeholder-count="2">
+          <x-import component-from-global-scope="Tectonic.Button" variant="{{a.variant}}" icon="{{a.icon}}" title="{{a.title}}">{{a.label}}</x-import>
+        </sc-for>
+      </footer>
+    </aside>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cfg":{"editor":null,"tsType":"object"},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const c = this.props.cfg || { module: 'Sales & CRM', item: 'Dashboard', head: { title: 'Page', sub: 'A page built from blocks; its content comes from each screen.' }, rows: [] };
+    const shell = c.shell || 'app';
+    const btn = (a) => ({ label: a.label || a.l, variant: a.variant || a.v || 'outline', icon: a.icon || a.i, iconEnd: a.iconEnd, title: a.title || (a.key ? (a.label || a.l) + '  ' + a.key : undefined) });
+    const h = c.head || null;
+    const rows = (c.rows || []).map((r) => {
+      const o = Array.isArray(r) ? { blocks: r } : r;
+      return {
+        cols: o.cols || (o.blocks.length > 1 ? 'repeat(' + o.blocks.length + ', minmax(0, 1fr))' : 'minmax(0, 1fr)'),
+        gap: o.gap || '16px',
+        blocks: o.blocks.map((b) => (Array.isArray(b) ? { span: 1, stack: b } : { span: b.span || 1, stack: [b] }))
+      };
+    });
+    const d = c.drawer || null;
+    return {
+      c, theme: this.props.theme ?? 'dark',
+      isApp: shell === 'app', isBare: shell === 'bare', isPos: shell === 'pos',
+      bare: c.bare || {}, pos: c.pos || { chips: [] },
+      crumb: c.crumb || c.item || '', user: c.user || 'Ayesha Raza',
+      minH: (c.minH || 1000) + 'px',
+      maxW: c.maxW || 'none', mainPad: c.pad || (shell === 'pos' ? '16px 20px' : '24px'),
+      hasHead: !!h, h: h || {},
+      headTabs: h && h.tabs ? h.tabs.map((t, i) => ({ id: 't' + i, label: t })) : null,
+      headActions: h && h.actions ? h.actions.map(btn) : [],
+      tip: h && h.tip ? h.tip : null,
+      rows,
+      d, dW: d ? (d.w || 560) + 'px' : '0', dBlocks: d ? d.blocks || [] : [], dActions: d ? (d.actions || []).map(btn) : [],
+      dPill: d && d.pill ? d.pill[0] : '', dPillTone: d && d.pill ? d.pill[1] : 'neutral',
+      n14: 14, n36: 36
+    };
+  }
+}
+</script>
+</body>
+</html>

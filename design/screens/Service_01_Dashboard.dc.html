@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Service desk dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Service desk', item: 'Dashboard', user: 'Faisal Anwar',
+  head: { title: 'Service desk', sub: 'Customer claims, outlet support and IT · last 30 days', tabs: ['Week', 'Month', 'Quarter'], actions: [{ l: 'New ticket', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'agent', who: "Tectonic agent · 06:00 briefing", agentTitle: "TK-8841 breaches its SLA in 3 hours", text: "Ravi Denim’s shade claim: I traced it to 3 rolls packed by mistake and drafted a reply offering replacements and a credit note.", actions: [{ l: "Open ticket", v: 'primary', i: 'arrow-up-right' }] }],
+    [{ type: 'kpis', items: [
+      { label: 'Open tickets', value: '47', icon: 'headset', caption: '12 claims, 35 support' },
+      { label: 'First reply', value: '38 min', icon: 'clock', delta: '-12 min', tone: 'positive', dir: 'down', caption: 'median' },
+      { label: 'Within SLA', value: '91%', icon: 'check-circle', caption: 'target 90%' },
+      { label: 'Satisfaction', value: '4.6 / 5', icon: 'spark', caption: '212 ratings' }
+    ] }],
+    { cols: 'minmax(0, 3fr) minmax(0, 2fr)', blocks: [
+      { type: 'line', chartTitle: 'Tickets opened and solved', chartSub: 'Per day · last 4 weeks', labels: ['6 Oct', '9', '12', '15', '18', '21', '24', '27', '30', '2 Nov'], series: [{ name: 'Opened', values: [18, 22, 19, 25, 21, 17, 24, 28, 22, 20] }, { name: 'Solved', values: [16, 21, 22, 20, 23, 19, 21, 25, 26, 22] }], fmt: { pre: '', suf: '' }, h: 220 },
+      { type: 'breakdown', chartTitle: 'Where tickets come from', total: '612 tickets', items: [{ label: 'WhatsApp', value: 244 }, { label: 'Email', value: 168 }, { label: 'Customer portal', value: 92 }, { label: 'Phone', value: 71 }, { label: 'Outlets', value: 37 }], fmt: { pre: '', suf: '' } }
+    ] },
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'list', title: 'Close to breaching SLA', items: [
+        { i: 'alert', t: 'TK-8841 · Shade variation in 3 rolls', s: 'Ravi Denim Exports · claim · 3 h left', p: '3 h', tone: 'danger' },
+        { i: 'clock', t: 'TK-8852 · Card terminal offline', s: 'Liberty outlet · support · 5 h left', p: '5 h', tone: 'warning' },
+        { i: 'clock', t: 'TK-8856 · Short delivery 40 cartons', s: 'Halcyon Home · claim · 9 h left', p: '9 h', tone: 'caution' }
+      ] },
+      { type: 'table', title: 'Team', cols: [{ l: 'Agent', w: 'minmax(150px, 1.6fr)' }, { l: 'Open', a: 'right', w: '70px' }, { l: 'Solved · 30d', a: 'right', w: '110px' }, { l: 'Rating', a: 'right', w: '80px' }], rows: [
+        [{ who: 'Faisal Anwar' }, '11', '148', '4.7'], [{ who: 'Mehwish Iqbal' }, '9', '131', '4.8'], [{ who: 'Tectonic agent', agent: true }, '4', '196', '4.5'], [{ who: 'Ali Raza' }, '14', '102', '4.3']
+      ] }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

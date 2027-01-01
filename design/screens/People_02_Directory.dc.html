@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Directory</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const P = { heat: 'P', tone: 'positive' }, L = { heat: 'L', tone: 'caution' }, A = { heat: 'A', tone: 'danger' }, O = { heat: '·', tone: 'none' }, T = { heat: 'Late', tone: 'warning' }, HD = { heat: '½', tone: 'tint' };
+    return { cfg: {
+  module: 'People', item: 'Directory', user: 'Nadia Khan',
+  head: { title: 'Directory', sub: '1,248 people', tabs: ['List', 'Org chart'], actions: [{ l: 'Import', i: 'paperclip' }, { l: 'Add employee', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'table', bare: true, chips: [['Active', '1,248', true], ['Probation', '61'], ['On leave', '23'], ['Leaving', '6']], tools: { search: 'Name, badge, CNIC, role…', filters: ['Unit: All', 'Shift: All'] },
+      cols: [{ l: 'Employee', w: 'minmax(220px, 2fr)', sort: true }, { l: 'Badge', w: '90px' }, { l: 'Role', w: 'minmax(150px, 1.3fr)' }, { l: 'Unit', w: '120px' }, { l: 'Shift', w: '70px' }, { l: 'Joined', w: '100px' }, { l: 'Manager', w: '150px' }, { l: 'Status', w: '110px' }],
+      rows: [
+        [{ who: 'Ayesha Raza', s: 'ayesha@industextiles.pk' }, { m: 'HO-0042' }, 'Finance manager', 'Head office', 'Day', 'Mar 2019', 'Kamran Sheikh', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Usman Tariq', s: '+92 300 655 1203' }, { m: 'SP-0318' }, 'Production manager', 'Spinning', 'A', 'Jul 2016', 'Kamran Sheikh', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Rashid Ali', s: '+92 321 770 4419' }, { m: 'WV-0211' }, 'Weaving supervisor', 'Weaving', 'B', 'Jan 2018', 'Usman Tariq', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Sana Mir', s: 'sana@industextiles.pk' }, { m: 'QA-0077' }, 'Quality lead', 'Finishing', 'Day', 'Aug 2020', 'Usman Tariq', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Zainab Akhtar', s: '+92 333 109 2280' }, { m: 'QA-0124' }, 'Quality inspector', 'Finishing', 'A', '2 Nov 2026', 'Sana Mir', { p: 'Probation', tone: 'caution' }],
+        [{ who: 'Imran Butt', s: '+92 301 448 9921' }, { m: 'MN-0093' }, 'Loom fitter', 'Maintenance', 'B', 'Nov 2021', 'Rashid Ali', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Hina Javed', s: '+92 312 600 7714' }, { m: 'OT-0019' }, 'Cashier', 'Outlet · Susan Rd', 'Day', 'Feb 2024', 'Faisal Anwar', { p: 'On leave', tone: 'neutral' }],
+        [{ who: 'Bilal Ahmed', s: 'bilal@industextiles.pk' }, { m: 'HO-0058' }, 'Purchase manager', 'Head office', 'Day', 'Oct 2020', 'Kamran Sheikh', { p: 'Active', tone: 'positive' }]
+      ], foot: 'Showing 1–25 of 1,248' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deal record</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Pipeline', crumb: 'D-1042',
+      head: { back: 'Pipeline', title: 'Denim yarn · FY27 contract', sub: 'Ravi Denim Exports · owner Sana Mir · created 2 Sep 2026', actions: [{ l: 'Log activity', i: 'edit' }, { l: 'Create quote', i: 'file' }, { l: 'Mark as won', v: 'primary', i: 'check', key: '⌘↵' }] },
+      rows: [
+        [{ type: 'record', id: 'D-1042', icon: 'briefcase', status: 'Negotiation', tone: 'caution', recTitle: 'PKR 48,000,000 · 12-month supply', meta: [{ label: 'Customer', value: 'Ravi Denim Exports' }, { label: 'Expected close', value: '6 Nov 2026' }, { label: 'Probability', value: '70%' }, { label: 'Weighted', value: 'PKR 33.6M' }, { label: 'Source', value: 'Referral' }] }],
+        [{ type: 'stages', steps: [{ label: 'Qualified', caption: '2 Sep', status: 'done' }, { label: 'Proposal', caption: '19 Sep', status: 'done' }, { label: 'Negotiation', caption: 'since 14 Oct', status: 'current' }, { label: 'Verbal yes', status: 'todo' }, { label: 'Won', status: 'todo' }] }],
+        { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+          [
+            { type: 'alert', tone: 'agent', alertTitle: 'Suggested next step', text: 'Ravi Denim signed the last two contracts after a 2% volume discount on orders above 400 t. Offer it on the 480 t tier and close by 6 Nov.' },
+            { type: 'lines', title: 'Proposed items', sub: 'From quote SQ-2026-0311 · revision 3', cols: [{ l: 'Item', w: 'minmax(180px, 2fr)' }, { l: 'Qty', a: 'right', w: '70px' }, { l: 'Unit price', a: 'right', w: '120px' }, { l: 'Disc.', a: 'right', w: '64px' }, { l: 'Amount', a: 'right', w: '150px' }], rows: [
+              [{ t: 'Denim yarn Ne 10/1 OE', s: 'Indigo-ready, cone 2.2 kg' }, '300 t', 'PKR 98,000', '2%', 'PKR 28,812,000'],
+              [{ t: 'Denim yarn Ne 12/1 slub', s: 'Slub length 30–60 mm' }, '120 t', 'PKR 104,000', '2%', 'PKR 12,230,400'],
+              [{ t: 'Stretch core-spun 16/1', s: 'Lycra 70D core' }, '60 t', 'PKR 118,000', '0%', 'PKR 7,080,000']
+            ], totals: [['Subtotal', 'PKR 48,122,400'], ['Volume discount', '(PKR 122,400)']], total: ['Total', 'PKR 48,000,000'] },
+            { type: 'feed', title: 'Activity', items: [
+              { who: 'Sana Mir', action: 'logged a call with', target: 'Imran Qureshi (procurement)', time: '31 Oct, 16:10', icon: 'phone' },
+              { who: 'Tectonic agent', action: 'summarised the email thread on', target: 'payment terms', time: '30 Oct, 09:02', agent: true },
+              { who: 'Sana Mir', action: 'sent revision 3 of', target: 'SQ-2026-0311', time: '28 Oct, 12:44', icon: 'send' },
+              { who: 'Imran Qureshi', action: 'replied: asks for 60-day terms on', target: 'the slub lot', time: '27 Oct, 18:20', icon: 'mail' }
+            ] }
+          ],
+          [
+            { type: 'kv', title: 'Customer', link: 'Open', items: [['Contact', 'Imran Qureshi'], ['Phone', '+92 42 3577 1200'], ['Terms', '45 days'], ['Credit limit', 'PKR 60,000,000'], ['Open orders', 'PKR 55,200,000'], ['Balance overdue', 'PKR 0.00']] },
+            { type: 'list', title: 'Tasks', items: [
+              { i: 'calendar', t: 'Price review with Imran', s: 'Tomorrow 11:00 · Teams', p: 'Due', tone: 'caution' },
+              { i: 'file', t: 'Send slub lot test report', s: 'Quality lab · Usman Tariq', p: 'To do', tone: 'neutral' },
+              { i: 'check-circle', t: 'Approve 2% discount', s: 'Needs Ayesha Raza', p: 'Waiting', tone: 'warning' }
+            ] },
+            { type: 'progress', title: 'Credit check', items: [{ l: 'Credit limit used if won', v: 92, max: 100, vl: '92%', tone: 'warning' }] }
+          ]
+        ] }
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

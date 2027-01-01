@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Products</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Inventory', item: 'Products',
+      head: { title: 'Products', sub: '1,186 active items · 42 categories', actions: [{ l: 'Print labels', i: 'printer' }, { l: 'Import', i: 'paperclip' }, { l: 'New product', v: 'primary', i: 'plus', key: 'N' }] },
+      rows: [
+        [{ type: 'table', bare: true, chips: [['All', '1,186', true], ['Raw material', '84'], ['WIP', '36'], ['Finished', '212'], ['Packing', '58'], ['Spares', '796']], tools: { search: 'Name, SKU or scan a barcode', filters: ['Location: All', 'Stock: Any'] },
+          cols: [{ l: 'Product', w: 'minmax(240px, 2fr)', sort: true }, { l: 'Category', w: '130px' }, { l: 'On hand', a: 'right', w: '120px' }, { l: 'Reserved', a: 'right', w: '110px' }, { l: 'Available', a: 'right', w: '120px' }, { l: 'Reorder at', a: 'right', w: '110px' }, { l: 'Value · PKR', a: 'right', w: '150px' }, { l: 'Status', w: '130px' }],
+          rows: [
+            [{ t: 'Raw cotton · Punjab grade 3', s: 'RM-COT-P3 · bales of 170 kg' }, 'Raw material', '1,140 bales', '620 bales', '520 bales', '1,800 bales', '51,240,000', { p: 'Below reorder', tone: 'danger' }],
+            { c: [{ t: 'Denim yarn Ne 10/1 OE', s: 'YRN-D10-OE · cone 2.2 kg' }, 'Finished', '182 t', '100 t', '82 t', '60 t', '14,778,400', { p: 'In stock', tone: 'positive' }], hover: true },
+            [{ t: 'Ring-spun 30s combed', s: 'YRN-RS30-C · cone 1.9 kg' }, 'Finished', '96 t', '60 t', '36 t', '40 t', '9,984,000', { p: 'Low', tone: 'warning' }],
+            [{ t: 'Stretch core-spun 16/1', s: 'YRN-CS16 · cone 2.0 kg' }, 'Finished', '24 t', '0 t', '24 t', '10 t', '2,712,000', { p: 'In stock', tone: 'positive' }],
+            [{ t: 'Polyester staple 1.4D', s: 'RM-PSF-14 · 38 mm' }, 'Raw material', '42 t', '18 t', '24 t', '30 t', '13,020,000', { p: 'Watch', tone: 'caution' }],
+            [{ t: 'Paper cones 4°20′', s: 'PK-CONE-420' }, 'Packing', '38,000 pcs', '12,000 pcs', '26,000 pcs', '40,000 pcs', '760,000', { p: 'Low', tone: 'warning' }],
+            [{ t: 'Ring travellers 2/0', s: 'SP-TRV-20 · box of 1,000' }, 'Spares', '24 boxes', '0', '24 boxes', '30 boxes', '86,400', { p: 'Low', tone: 'warning' }],
+            [{ t: 'Carded sliver · WIP', s: 'WIP-SLV-C' }, 'WIP', '18.6 t', '18.6 t', '0 t', '—', '3,720,000', { p: 'In process', tone: 'neutral' }]
+          ], foot: 'Showing 1–25 of 1,186' }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

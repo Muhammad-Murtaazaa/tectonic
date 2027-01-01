@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payroll run</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const P = { heat: 'P', tone: 'positive' }, L = { heat: 'L', tone: 'caution' }, A = { heat: 'A', tone: 'danger' }, O = { heat: '·', tone: 'none' }, T = { heat: 'Late', tone: 'warning' }, HD = { heat: '½', tone: 'tint' };
+    return { cfg: {
+  module: 'People', item: 'Payroll', crumb: 'November 2026', user: 'Ayesha Raza',
+  head: { title: 'Payroll · November 2026', sub: '1,248 employees · pay date 1 Dec · bank file for Meezan and HBL', actions: [{ l: 'Preview payslips', i: 'file' }, { l: 'Approve and pay', v: 'primary', i: 'check' }] },
+  rows: [
+    [{ type: 'stages', steps: [{ label: 'Attendance locked', caption: '25 Nov', status: 'done' }, { label: 'Changes reviewed', caption: '14 changes', status: 'done' }, { label: 'Calculated', caption: 'Today 10:14', status: 'current' }, { label: 'Approved', caption: 'CFO', status: 'todo' }, { label: 'Paid', caption: '1 Dec', status: 'todo' }] }],
+    [{ type: 'kpis', items: [
+      { label: 'Gross pay · PKR', value: '80.2M', icon: 'wallet', delta: '+2.0%', tone: 'neutral', dir: 'up', caption: 'vs Oct' },
+      { label: 'Deductions · PKR', value: '6.9M', icon: 'minus', caption: 'tax, EOBI, PF, loans' },
+      { label: 'Net to bank · PKR', value: '73.3M', icon: 'building', caption: '1,231 transfers' },
+      { label: 'Cash payouts', value: '17', icon: 'alert', tone: 'warning', caption: 'no bank account' }
+    ] }],
+    { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+      { type: 'table', title: 'By unit', cols: [{ l: 'Unit', w: 'minmax(140px, 1.4fr)' }, { l: 'People', a: 'right', w: '80px' }, { l: 'Gross', a: 'right', w: '130px' }, { l: 'Overtime', a: 'right', w: '120px' }, { l: 'Deductions', a: 'right', w: '120px' }, { l: 'Net', a: 'right', w: '130px' }], rows: [
+        ['Spinning', '412', '22,640,000', '1,180,000', '(1,402,000)', '21,238,000'],
+        ['Weaving', '386', '21,890,000', '1,420,000', '(1,366,000)', '20,524,000'],
+        ['Finishing', '214', '12,310,000', '610,000', '(774,000)', '11,536,000'],
+        ['Outlets', '64', '3,780,000', '0', '(238,000)', '3,542,000'],
+        ['Office & support', '172', '19,580,000', '0', '(3,120,000)', '16,460,000'],
+        { c: [{ t: 'Total', b: true }, { t: '1,248', b: true }, { t: '80,200,000', b: true }, { t: '3,210,000', b: true }, { t: '(6,900,000)', b: true }, { t: '73,300,000', b: true }], total: true }
+      ] },
+      [
+        { type: 'list', title: 'Changes this month', items: [
+          { i: 'user', t: '22 joiners, 8 leavers', s: 'Pro-rated automatically', p: 'OK', tone: 'positive' },
+          { i: 'wallet', t: 'Minimum wage applied', s: 'Punjab PKR 40,000 · 312 people topped up', p: 'OK', tone: 'positive' },
+          { i: 'alert', t: '14 joiners without bank details', s: '17 cash payouts in total', p: 'Fix', tone: 'warning' }
+        ] },
+        { type: 'kv', title: 'Filings due', items: [['Income tax (withheld)', 'PKR 2.84M · by 15 Dec'], ['EOBI', 'PKR 1.37M · by 15 Dec'], ['PESSI', 'PKR 1.12M · by 15 Dec']] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

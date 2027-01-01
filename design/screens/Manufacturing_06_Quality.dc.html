@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quality inspections</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Manufacturing', item: 'Quality', user: 'Sana Mir',
+  head: { title: 'Quality', sub: 'Inspections, lab tests and rejections', actions: [{ l: 'Lab results', i: 'chart' }, { l: 'New inspection', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'kpis', items: [
+      { label: 'First-pass yield', value: '96.4%', icon: 'check-circle', delta: '+0.6 pts', tone: 'positive', dir: 'up', caption: '30 days' },
+      { label: 'Fabric points / 100 m²', value: '18.2', icon: 'layers', caption: 'A grade under 20' },
+      { label: 'Customer claims', value: '1', icon: 'alert', caption: 'PKR 84,000 open' },
+      { label: 'Waiting for inspection', value: '5 lots', icon: 'clock', caption: 'oldest 6 h' }
+    ] }],
+    [{ type: 'table', bare: true, chips: [['Waiting', '5', true], ['Passed', '142'], ['On hold', '2'], ['Rejected', '4']], tools: { search: 'Lot, work order, product…', filters: ['Test: All'] },
+      cols: [{ l: 'Lot', w: '140px' }, { l: 'Product', w: 'minmax(180px, 1.6fr)' }, { l: 'Work order', w: '140px' }, { l: 'Test', w: '160px' }, { l: 'Sample', a: 'right', w: '100px' }, { l: 'Waiting', w: '90px' }, { l: 'Inspector', w: '150px' }, { l: 'Status', w: '120px' }],
+      rows: [
+        { c: [{ m: 'F-KN-2611' }, { t: 'Knit fabric 180 gsm', s: 'Karachi Knits' }, { m: 'WO-2026-1180' }, '4-point fabric', '14 rolls', '6 h', { who: 'Sana Mir' }, { p: 'In progress', tone: 'caution' }], sel: true },
+        [{ m: 'F-CV-2611' }, { t: 'Canvas 12 oz', s: 'Lumen Labs' }, { m: 'WO-2026-1178' }, '4-point fabric', '8 rolls', '3 h', { who: 'Sana Mir' }, { p: 'Waiting', tone: 'neutral' }],
+        [{ m: 'Y-30C-2612' }, { t: '30s combed yarn', s: 'Ravi Denim Exports' }, { m: 'WO-2026-1184' }, 'HVI + CSP + evenness', '6 cones', '2 h', { who: 'Lab · Bilal' }, { p: 'Waiting', tone: 'neutral' }],
+        [{ m: 'RM-ML-2611' }, { t: 'Raw cotton grade 3', s: 'Multan Ginners' }, { m: 'GRN-2026-0389' }, 'Moisture + trash', '6 bales', '1 h', { who: 'Lab · Bilal' }, { p: 'Waiting', tone: 'neutral' }],
+        [{ m: 'Y-30C-2611' }, { t: '30s combed yarn', s: 'Ravi Denim Exports' }, { m: 'WO-2026-1184' }, 'HVI + CSP + evenness', '6 cones', '—', { who: 'Lab · Bilal' }, { p: 'Passed', tone: 'positive' }],
+        [{ m: 'F-TW-2609' }, { t: 'Terry towel 500 gsm', s: 'Halcyon Home' }, { m: 'WO-2026-1172' }, 'GSM + shrinkage', '20 pcs', '—', { who: 'Sana Mir' }, { p: 'On hold', tone: 'warning' }]
+      ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

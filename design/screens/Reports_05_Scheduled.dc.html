@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scheduled reports</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Reports', item: 'Scheduled', user: 'Ayesha Raza',
+  head: { title: 'Scheduled reports', sub: 'Sent automatically by email or WhatsApp', actions: [{ l: 'New schedule', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'table', bare: true, chips: [['Active', '9', true], ['Paused', '2']],
+      cols: [{ l: 'Report', w: 'minmax(200px, 1.6fr)' }, { l: 'When', w: '170px' }, { l: 'Sent to', w: 'minmax(180px, 1.5fr)' }, { l: 'Format', w: '100px' }, { l: 'Last sent', w: '130px' }, { l: 'On', a: 'center', w: '70px' }],
+      rows: [
+        [{ t: 'Daily flash', s: 'Sales, cash, production' }, 'Every day 07:30', 'Kamran Sheikh, management group', 'WhatsApp', { p: 'Today 07:30', tone: 'positive' }, { sw: true }],
+        [{ t: 'OEE by line', s: 'Manufacturing' }, 'Every day 07:00', 'Usman Tariq, Rashid Ali', 'PDF', { p: 'Today 07:00', tone: 'positive' }, { sw: true }],
+        [{ t: 'Aged receivables', s: 'Finance' }, 'Mondays 09:00', 'Ayesha Raza, sales team', 'Excel', { p: 'Mon 2 Nov', tone: 'positive' }, { sw: true }],
+        [{ t: 'Profit and loss', s: 'Finance' }, '3rd working day', 'Board (5 people)', 'PDF', { p: '4 Nov due', tone: 'neutral' }, { sw: true }],
+        [{ t: 'Overtime by department', s: 'People' }, 'Fridays 17:00', 'Nadia Khan', 'Excel', { p: 'Failed · mailbox full', tone: 'danger' }, { sw: true }],
+        [{ t: 'Supplier delivery', s: 'Purchasing' }, '1st of month', 'Bilal Ahmed', 'PDF', { p: 'Paused', tone: 'neutral' }, { sw: false }]
+      ] }],
+    [{ type: 'alert', tone: 'agent', alertTitle: 'The daily flash goes to 6 people; 2 never open it', text: 'Remove them, or switch them to a weekly summary?' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

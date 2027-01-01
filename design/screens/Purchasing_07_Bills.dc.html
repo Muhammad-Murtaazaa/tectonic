@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Supplier bills</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+      module: 'Purchasing', item: 'Bills', user: 'Ayesha Raza',
+      head: { title: 'Supplier bills', sub: '3-way match: purchase order · goods received · bill', actions: [{ l: 'Upload bills', i: 'paperclip' }, { l: 'Pay selected', v: 'primary', i: 'wallet' }] },
+      rows: [
+        [{ type: 'alert', tone: 'agent', alertTitle: 'Read 14 bills from email and WhatsApp this week', text: '11 match their PO and receipt exactly. 3 need a look: shown first below.' }],
+        [{ type: 'table', bare: true, chips: [['Needs review', '3', true], ['Matched', '11'], ['Scheduled', '8'], ['Paid', '204']], tools: { search: 'Bill number, supplier…', filters: ['Due: Any'] },
+          cols: [{ l: 'Bill', w: '120px' }, { l: 'Supplier', w: 'minmax(170px, 1.4fr)' }, { l: 'PO', a: 'center', w: '110px' }, { l: 'Receipt', a: 'center', w: '110px' }, { l: 'Price', a: 'center', w: '110px' }, { l: 'Due', w: '90px' }, { l: 'Amount', a: 'right', w: '150px' }, { l: 'Issue', w: 'minmax(180px, 1.6fr)' }],
+          rows: [
+            [{ m: 'FB-7741' }, 'Multan Ginners', H('Match', 'positive'), H('600/1,200', 'danger'), H('Match', 'positive'), '29 Nov', 'PKR 51,840,000', { t: 'Billed before the second lot arrived', c: 'var(--warning-text)' }],
+            [{ m: 'SS-2210' }, 'Saeed Textile Spares', H('Match', 'positive'), H('Match', 'positive'), H('+4.2%', 'warning'), '15 Nov', 'PKR 112,536', { t: 'Unit price above the PO', c: 'var(--warning-text)' }],
+            [{ m: 'CL-0931' }, 'Chenab Logistics', H('No PO', 'danger'), H('n/a', 'none'), H('—', 'none'), '10 Nov', 'PKR 48,000', { t: 'Extra waiting charge, no PO', c: 'var(--warning-text)' }],
+            [{ m: 'FP-5520' }, 'Fazal Packaging', H('Match', 'positive'), H('Match', 'positive'), H('Match', 'positive'), '26 Nov', 'PKR 760,000', { p: 'Ready to pay', tone: 'positive' }],
+            [{ m: 'KE-10-26' }, 'K-Electric', H('Match', 'positive'), H('n/a', 'none'), H('Match', 'positive'), '7 Nov', 'PKR 412,300', { p: 'Scheduled 6 Nov', tone: 'neutral' }],
+            [{ m: 'SNGPL-1026' }, 'Sui Northern Gas', H('Match', 'positive'), H('n/a', 'none'), H('Match', 'positive'), '12 Nov', 'PKR 3,218,400', { p: 'Ready to pay', tone: 'positive' }]
+          ], foot: 'Showing 1–25 of 226' }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RFQ comparison</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+      module: 'Purchasing', item: 'RFQs', crumb: 'RFQ-2026-0042', user: 'Bilal Ahmed',
+      head: { back: 'RFQs', title: 'Compare quotes · Raw cotton grade 3, 1,200 bales', sub: 'RFQ-2026-0042 · sent to 4 suppliers on 28 Oct · 3 replied · closes 2 Nov 17:00', actions: [{ l: 'Ask for revised prices', i: 'send' }, { l: 'Award to Multan Ginners', v: 'primary', i: 'check' }] },
+      rows: [
+        [{ type: 'alert', tone: 'agent', alertTitle: 'Recommended: Multan Ginners', text: 'Lowest landed cost after freight (PKR 43,860 per bale), 92% on-time record, and the best trash content in your last 6 lab tests. Hamza Cotton is cheaper ex-gin but adds PKR 1,400 per bale in freight.' }],
+        [{ type: 'table', title: 'Side by side', sub: 'Green is best in the row', cols: [{ l: 'Criterion', w: 'minmax(200px, 1.4fr)' }, { l: 'Multan Ginners', a: 'center' }, { l: 'Hamza Cotton Co.', a: 'center' }, { l: 'Sindh Agro Ginning', a: 'center' }, { l: 'Bahawal Ginners', a: 'center' }], rows: [
+          ['Price per bale (ex-gin)', H('PKR 43,200', 'neutral'), H('PKR 42,600', 'positive'), H('PKR 44,100', 'neutral'), H('No reply', 'none')],
+          ['Freight to Faisalabad', H('PKR 660', 'positive'), H('PKR 2,060', 'neutral'), H('PKR 1,850', 'neutral'), H('—', 'none')],
+          [{ t: 'Landed cost per bale', b: true }, H('PKR 43,860', 'positive'), H('PKR 44,660', 'neutral'), H('PKR 45,950', 'warning'), H('—', 'none')],
+          ['Total for 1,200 bales', H('PKR 52.63M', 'positive'), H('PKR 53.59M', 'neutral'), H('PKR 55.14M', 'warning'), H('—', 'none')],
+          ['Delivery', H('9 days', 'positive'), H('12 days', 'neutral'), H('10 days', 'neutral'), H('—', 'none')],
+          ['Payment terms', H('30 days', 'positive'), H('Advance 50%', 'warning'), H('15 days', 'neutral'), H('—', 'none')],
+          ['Staple length (avg)', H('28.2 mm', 'positive'), H('27.6 mm', 'neutral'), H('28.0 mm', 'neutral'), H('—', 'none')],
+          ['Trash content (last 6 tests)', H('3.1%', 'positive'), H('4.4%', 'warning'), H('3.6%', 'neutral'), H('—', 'none')],
+          ['On-time delivery · 12 months', H('92%', 'positive'), H('81%', 'neutral'), H('68%', 'danger'), H('—', 'none')]
+        ] }],
+        { cols: 'repeat(3, minmax(0, 1fr))', blocks: [
+          { type: 'kv', title: 'Request', items: [['Item', 'RM-COT-P3 · Punjab grade 3'], ['Quantity', '1,200 bales'], ['Needed by', '10 Nov 2026'], ['Budget', 'PKR 54,000,000']] },
+          { type: 'feed', title: 'Replies', items: [
+            { who: 'Multan Ginners', action: 'replied by', target: 'WhatsApp', time: '30 Oct, 14:20', icon: 'chat' },
+            { who: 'Hamza Cotton Co.', action: 'replied by', target: 'email', time: '29 Oct, 18:05', icon: 'mail' },
+            { who: 'Tectonic agent', action: 'read the PDF quote from', target: 'Sindh Agro', time: '29 Oct, 11:40', agent: true }
+          ] },
+          { type: 'fields', title: 'Award', colsN: 1, items: [{ l: 'Supplier', v: 'Multan Ginners', k: 'combo' }, { l: 'Note to supplier', v: 'Please confirm delivery in two lots of 600 bales.', k: 'area' }] }
+        ] }
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

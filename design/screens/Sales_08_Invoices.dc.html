@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoices</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Invoices',
+      head: { title: 'Invoices', sub: 'PKR 214.7M outstanding · PKR 11.7M overdue', actions: [{ l: 'Send reminders', i: 'send' }, { l: 'New invoice', v: 'primary', i: 'plus', key: 'N' }] },
+      rows: [
+        [{ type: 'kpis', items: [
+          { label: 'Outstanding · PKR', value: '214.7M', icon: 'wallet', caption: '118 invoices' },
+          { label: 'Overdue · PKR', value: '11.7M', icon: 'clock', delta: '+9%', tone: 'danger', dir: 'up', caption: '9 invoices' },
+          { label: 'Collected · Oct · PKR', value: '118.2M', icon: 'check-circle', delta: '+4%', tone: 'positive', dir: 'up', caption: 'vs Sep' },
+          { label: 'Days sales outstanding', value: '47', icon: 'calendar', delta: '−2', tone: 'positive', dir: 'down', caption: 'target 45' }
+        ] }],
+        [{ type: 'table', bare: true, chips: [['All', '1,042'], ['Draft', '6'], ['Sent', '103', true], ['Overdue', '9'], ['Paid', '924']], tools: { search: 'Invoice, customer, amount…', filters: ['Due: Any', 'Currency: All'] },
+          cols: [{ l: 'Invoice', w: '150px' }, { l: 'Customer', w: 'minmax(200px, 1.6fr)' }, { l: 'Issued', w: '100px' }, { l: 'Due', w: '100px', sort: true }, { l: 'Amount', a: 'right', w: '160px' }, { l: 'Balance', a: 'right', w: '160px' }, { l: 'Status', w: '140px' }],
+          rows: [
+            [{ m: 'INV-2026-0117' }, 'Lumen Labs', '23 Sep', '23 Oct', 'USD 7,240.00', 'USD 7,240.00', { p: '9 days late', tone: 'danger' }],
+            [{ m: 'INV-2026-0109' }, 'Northwind Traders', '12 Oct', '11 Nov', 'USD 21,000.00', 'USD 21,000.00', { p: 'Sent', tone: 'neutral' }],
+            [{ m: 'INV-2026-0118' }, 'Northwind Traders', '29 Oct', '28 Nov', 'USD 18,600.00', 'USD 18,600.00', { p: 'Viewed', tone: 'caution' }],
+            [{ m: 'INV-2026-0121' }, 'Ravi Denim Exports', '29 Oct', '13 Dec', 'PKR 14,200,000', 'PKR 14,200,000', { p: 'Sent', tone: 'neutral' }],
+            [{ m: 'INV-2026-0101' }, 'Ravi Denim Exports', '3 Oct', '17 Nov', 'PKR 14,200,000', 'PKR 8,000,000', { p: 'Part paid', tone: 'caution' }],
+            [{ m: 'INV-2026-0119' }, 'Sialkot Sports', '27 Oct', '26 Nov', 'PKR 1,920,000', 'PKR 0', { p: 'Paid', tone: 'positive' }],
+            [{ m: 'CN-2026-0016' }, 'Karachi Knits', '24 Oct', '—', '(PKR 120,000)', '(PKR 120,000)', { p: 'Credit note', tone: 'neutral' }]
+          ], foot: 'Showing 1–25 of 103' }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

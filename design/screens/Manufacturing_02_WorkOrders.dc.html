@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work orders board</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Manufacturing', item: 'Work orders', user: 'Kamran Sheikh',
+  head: { title: 'Work orders', sub: '26 active · drag a card to move it to the next stage', tabs: ['Board', 'List', 'Calendar'], actions: [{ l: 'Filter', i: 'sliders' }, { l: 'New work order', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'board', columns: [
+      { title: 'Planned', count: 7, dot: 'var(--chart-muted)', cards: [
+        { id: 'WO-2026-1193', title: 'Polo pique 220 gsm', sub: 'Sialkot Sports · 18,000 m', due: '14 Nov', people: [{ name: 'Rashid Ali' }] },
+        { id: 'WO-2026-1192', title: '40s compact yarn', sub: 'Stock · 22,000 kg', due: '12 Nov', people: [{ name: 'Usman Tariq' }] },
+        { id: 'WO-2026-1191', title: '20s carded yarn', sub: 'Stock · 30,000 kg', due: '8 Nov' }
+      ] },
+      { title: 'Materials ready', count: 4, dot: 'var(--chart-3)', cards: [
+        { id: 'WO-2026-1190', title: 'Terry towel 500 gsm', sub: 'Halcyon Home · 9,600 pcs', prog: 30, progL: 'Yarn issued', progV: '30%', due: '7 Nov', people: [{ name: 'Rashid Ali' }] },
+        { id: 'WO-2026-1189', title: 'Bedsheet 144 TC', sub: 'Lahore Weaves · 12,000 m', prog: 100, progL: 'Yarn issued', progV: '100%', due: '10 Nov' }
+      ] },
+      { title: 'In production', count: 9, dot: 'var(--lime)', cards: [
+        { id: 'WO-2026-1186', title: 'Denim 10 oz indigo', sub: 'Ravi Denim Exports · 24,000 m', pri: 'Urgent', prog: 46, progL: 'Woven', progV: '11,040 m', progT: 'warning', due: '5 Nov', overdue: true, people: [{ name: 'Usman Tariq' }, { name: 'Rashid Ali' }], active: true },
+        { id: 'WO-2026-1184', title: '30s combed yarn', sub: 'Ravi Denim Exports · 40,000 kg', prog: 82, progL: 'Spun', progV: '32,800 kg', due: '4 Nov', people: [{ name: 'Usman Tariq' }] },
+        { id: 'WO-2026-1183', title: 'Grey poplin 133×72', sub: 'Northwind Traders · 30,000 m', prog: 64, progL: 'Woven', progV: '19,200 m', due: '9 Nov' }
+      ] },
+      { title: 'Quality check', count: 3, dot: 'var(--caution-fill)', cards: [
+        { id: 'WO-2026-1180', title: 'Knit fabric 180 gsm', sub: 'Karachi Knits · 14,000 kg', prog: 100, progL: 'Inspected', progV: '62%', due: '3 Nov', people: [{ name: 'Sana Mir' }] },
+        { id: 'WO-2026-1178', title: 'Canvas 12 oz', sub: 'Lumen Labs · 6,000 m', due: '4 Nov' }
+      ] },
+      { title: 'Done', count: 38, dot: 'var(--positive-fill)', cards: [
+        { id: 'WO-2026-1176', title: '30s combed yarn', sub: 'Dhaka Mills · 25,000 kg', progL: 'Yield', progV: '97.2%', prog: 97, due: '1 Nov' },
+        { id: 'WO-2026-1174', title: 'Twill 3/1 khaki', sub: 'Faisal Fabrics · 18,000 m', progL: 'Yield', progV: '95.8%', prog: 96, due: '31 Oct' }
+      ] }
+    ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

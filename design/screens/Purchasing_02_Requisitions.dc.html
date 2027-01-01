@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Purchase requisitions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Purchasing', item: 'Requisitions', user: 'Bilal Ahmed',
+      head: { title: 'Requisitions', sub: 'Requests from departments, before they become purchase orders', actions: [{ l: 'New requisition', v: 'primary', i: 'plus', key: 'N' }] },
+      rows: [
+        [{ type: 'table', bare: true, chips: [['To approve', '6', true], ['Approved', '11'], ['Ordered', '84'], ['Rejected', '3']], tools: { search: 'Item, department, requester…', filters: ['Department: All'] }, bulk: '4 selected · PKR 2,914,000', bulkActions: [{ l: 'Reject', i: 'x' }, { l: 'Approve 4', v: 'primary', i: 'check' }],
+          cols: [{ l: '', w: '44px' }, { l: 'Request', w: '140px' }, { l: 'Item', w: 'minmax(220px, 2fr)' }, { l: 'Department', w: '140px' }, { l: 'Requested by', w: '170px' }, { l: 'Needed by', w: '110px' }, { l: 'Estimate', a: 'right', w: '140px' }, { l: 'Status', w: '130px' }],
+          rows: [
+            { c: [{ chk: true }, { m: 'PR-2026-0331' }, { t: 'Ring travellers 2/0 · 60 boxes', s: 'For frames 14 and 22' }, 'Spinning', { who: 'Usman Tariq' }, '6 Nov', 'PKR 216,000', { p: 'Urgent', tone: 'danger' }], sel: true },
+            { c: [{ chk: true }, { m: 'PR-2026-0330' }, { t: 'Bearings 6205-2RS · 40 pcs', s: 'Card machine maintenance' }, 'Maintenance', { who: 'Rashid Ali' }, '10 Nov', 'PKR 98,000', { p: 'To approve', tone: 'caution' }], sel: true },
+            { c: [{ chk: true }, { m: 'PR-2026-0329' }, { t: 'Shrink wrap 50 µm · 600 kg', s: 'Agent · from stock count' }, 'Stores', { who: 'Tectonic agent', agent: true }, '8 Nov', 'PKR 270,000', { p: 'To approve', tone: 'caution' }], sel: true },
+            { c: [{ chk: true }, { m: 'PR-2026-0328' }, { t: 'Humidification nozzles · 120 pcs', s: 'Winter season prep' }, 'Utilities', { who: 'Rashid Ali' }, '20 Nov', 'PKR 2,330,000', { p: 'Needs CFO', tone: 'warning' }], sel: true },
+            [{ chk: false }, { m: 'PR-2026-0327' }, { t: 'Office laptops · 3', s: 'Accounts team' }, 'Finance', { who: 'Ayesha Raza' }, '30 Nov', 'PKR 690,000', { p: 'To approve', tone: 'caution' }],
+            [{ chk: false }, { m: 'PR-2026-0326' }, { t: 'Safety shoes · 40 pairs', s: 'New hires, weaving unit' }, 'HR', { who: 'Nadia Khan' }, '15 Nov', 'PKR 176,000', { p: 'To approve', tone: 'caution' }]
+          ] }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

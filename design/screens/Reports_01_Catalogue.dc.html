@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report catalogue</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Reports', item: 'Catalogue', user: 'Ayesha Raza',
+  head: { title: 'Reports', sub: '64 ready-made reports, 11 of yours · all numbers live', tabs: ['All', 'Favourites', 'Shared with me'], actions: [{ l: 'Ask a question', i: 'spark', key: '⌘J' }, { l: 'New report', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'actions', items: [{ l: 'Search reports…', i: 'search', block: true }], justify: 'stretch' }],
+    [{ type: 'cards', title: 'Favourites', min: '240px', items: [
+      { i: 'chart', t: 'Profit and loss', s: 'Monthly, by unit · Finance', meta: 'Opened today', lime: true },
+      { i: 'wallet', t: 'Cash flow forecast', s: '13 weeks · Finance', meta: 'Opened yesterday' },
+      { i: 'factory', t: 'OEE by line', s: 'Daily · Manufacturing', meta: 'Every morning 07:00' },
+      { i: 'users', t: 'Overtime by department', s: 'Monthly · People', meta: 'Shared by Nadia Khan' }
+    ] }],
+    { cols: 'repeat(3, minmax(0, 1fr))', blocks: [
+      { type: 'list', title: 'Finance', link: '18 reports', items: [{ i: 'file', t: 'Trial balance', s: 'Any date' }, { i: 'file', t: 'Balance sheet', s: 'Monthly' }, { i: 'file', t: 'Aged receivables', s: 'PKR + USD' }, { i: 'file', t: 'Sales tax return (FBR)', s: 'Monthly' }] },
+      { type: 'list', title: 'Sales and stock', link: '22 reports', items: [{ i: 'file', t: 'Sales by customer', s: 'Any period' }, { i: 'file', t: 'Gross margin by product', s: 'Monthly' }, { i: 'file', t: 'Stock valuation', s: 'FIFO, by warehouse' }, { i: 'file', t: 'Slow-moving stock', s: 'Over 90 days' }] },
+      { type: 'list', title: 'Operations and people', link: '24 reports', items: [{ i: 'file', t: 'Production vs plan', s: 'Daily' }, { i: 'file', t: 'Quality rejections', s: 'By defect' }, { i: 'file', t: 'Headcount and turnover', s: 'Monthly' }, { i: 'file', t: 'Supplier delivery', s: 'On-time %' }] }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

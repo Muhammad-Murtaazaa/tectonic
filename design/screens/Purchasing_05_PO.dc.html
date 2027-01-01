@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Purchase order record</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Purchasing', item: 'Purchase orders', crumb: 'PO-2026-0224', user: 'Bilal Ahmed',
+      head: { back: 'Purchase orders', title: 'PO-2026-0224 · Multan Ginners', sub: 'Raw cotton grade 3 · ordered 24 Oct by Bilal Ahmed · approved by Ayesha Raza', actions: [{ l: 'Print', i: 'printer' }, { l: 'Send to supplier', i: 'send' }, { l: 'Receive goods', v: 'primary', i: 'box', key: 'R' }] },
+      rows: [
+        [{ type: 'stages', steps: [{ label: 'Draft', status: 'done' }, { label: 'Approved', caption: '24 Oct', status: 'done' }, { label: 'Sent', caption: 'WhatsApp + email', status: 'done' }, { label: 'Receiving', caption: '600 of 1,220', status: 'current' }, { label: 'Billed', status: 'todo' }, { label: 'Paid', status: 'todo' }] }],
+        { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+          [
+            { type: 'lines', title: 'Items', cols: [{ l: 'Item', w: 'minmax(180px, 2fr)' }, { l: 'Ordered', a: 'right', w: '110px' }, { l: 'Received', a: 'right', w: '110px' }, { l: 'Rate', a: 'right', w: '100px' }, { l: 'Amount', a: 'right', w: '140px' }], rows: [
+              [{ t: 'Raw cotton · Punjab grade 3', s: 'RM-COT-P3 · bales of 170 kg' }, '1,200 bales', '600 bales', '43,200', '51,840,000'],
+              [{ t: 'Raw cotton · Punjab grade 2', s: 'RM-COT-P2 · trial lot' }, '20 bales', '0 bales', '43,200', '864,000']
+            ], totals: [['Subtotal', 'PKR 52,704,000'], ['Withholding tax 4.5% (deducted on payment)', '(PKR 2,371,680)']], total: ['Total payable', 'PKR 50,332,320'] },
+            { type: 'table', title: 'Receipts and bills', cols: [{ l: 'Document', w: '160px' }, { l: 'Date', w: '100px' }, { l: 'Qty', a: 'right', w: '120px' }, { l: 'Amount', a: 'right' }, { l: 'Status', w: '130px' }], rows: [
+              [{ m: 'GRN-2026-0388' }, '1 Nov', '480 bales', 'PKR 20,736,000', { p: 'Received', tone: 'positive' }],
+              [{ m: 'GRN-2026-0381' }, '29 Oct', '120 bales', 'PKR 5,184,000', { p: 'Received', tone: 'positive' }],
+              [{ m: 'FB-7741' }, '30 Oct', '1,200 bales', 'PKR 51,840,000', { p: 'Mismatch', tone: 'warning' }]
+            ] }
+          ],
+          [
+            { type: 'kv', title: 'Supplier', link: 'Open', items: [['Contact', 'Haji Aslam'], ['Phone', '+92 61 450 2201'], ['NTN', '3740129-6'], ['Terms', '30 days from receipt'], ['Delivery', 'Two lots, ex-gin Multan'], ['Freight', 'Chenab Logistics · PKR 660 / bale']] },
+            { type: 'alert', tone: 'warning', alertTitle: 'Bill is ahead of the goods', text: 'FB-7741 bills all 1,200 bales; 600 have arrived. Hold payment until the second lot is received.' },
+            { type: 'feed', title: 'History', items: [
+              { who: 'Usman Tariq', action: 'received', target: '480 bales', time: '1 Nov, 09:15', icon: 'box' },
+              { who: 'Tectonic agent', action: 'flagged a mismatch on', target: 'FB-7741', time: '30 Oct, 16:02', agent: true },
+              { who: 'Ayesha Raza', action: 'approved', target: 'PKR 52.7M', time: '24 Oct, 12:30', icon: 'check-circle' }
+            ] }
+          ]
+        ] }
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

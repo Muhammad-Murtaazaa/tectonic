@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Production planning</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Manufacturing', item: 'Planning', user: 'Kamran Sheikh',
+  head: { title: 'Production plan', sub: 'Week 45 · 2–8 Nov · capacity by work centre', tabs: ['Day', 'Week', 'Month'], actions: [{ l: 'Re-plan with agent', i: 'spark' }, { l: 'Publish plan', v: 'primary', i: 'check' }] },
+  rows: [
+    [{ type: 'kpis', items: [
+      { label: 'Capacity used', value: '91%', icon: 'chart', caption: 'all work centres' },
+      { label: 'Orders on time', value: '22 of 24', icon: 'check-circle', tone: 'warning', caption: '2 at risk' },
+      { label: 'Overtime planned', value: '14 h', icon: 'clock', caption: 'PKR 182,000' },
+      { label: 'Idle looms', value: '0', icon: 'layers', caption: 'after re-plan' }
+    ] }],
+    [{ type: 'gantt', title: 'Schedule', sub: 'Red line is now · drag bars to move work', head: 'Work centre', labelW: '230px', cols: ['Mon 2', 'Tue 3', 'Wed 4', 'Thu 5', 'Fri 6', 'Sat 7', 'Sun 8'], today: 1.55, rows: [
+      { t: 'Ring frames 1–24', s: 'Spinning', bars: [{ from: 0, len: 2.6, tone: 'lime', label: 'WO-1184 · 30s combed' }, { from: 2.7, len: 4.2, tone: 'neutral', label: 'WO-1191 · 20s carded' }] },
+      { t: 'Ring frames 25–48', s: 'Spinning', bars: [{ from: 0, len: 3.5, tone: 'neutral', label: 'WO-1188 · 40s compact' }, { from: 3.6, len: 3.3, tone: 'neutral', label: 'WO-1192 · 40s compact' }] },
+      { t: 'Rapier looms', s: 'Weaving · 2 down', bars: [{ from: 0, len: 4.4, tone: 'warning', label: 'WO-1186 · Denim · late' }, { from: 4.5, len: 2.4, tone: 'neutral', label: 'WO-1193 · Pique' }] },
+      { t: 'Air-jet looms', s: 'Weaving', bars: [{ from: 0, len: 1.8, tone: 'neutral', label: 'WO-1190 · Towel' }, { from: 1.8, len: 1.2, tone: 'lime', label: 'Denim (moved)' }, { from: 3.1, len: 2.5, tone: 'neutral', label: 'WO-1190 · Towel' }] },
+      { t: 'Stenter', s: 'Finishing', bars: [{ from: 0.5, len: 1.5, tone: 'neutral', label: 'WO-1183' }, { from: 4.4, len: 1.6, tone: 'neutral', label: 'WO-1186' }] },
+      { t: 'Folding & inspection', s: 'Quality', bars: [{ from: 0, len: 1, tone: 'positive', label: 'WO-1180' }, { from: 1.1, len: 0.9, tone: 'neutral', label: 'WO-1178' }, { from: 5.2, len: 1.4, tone: 'neutral', label: 'WO-1186' }] },
+      { t: 'Maintenance', s: 'Planned stops', bars: [{ from: 6, len: 1, tone: 'caution', label: 'Sunday PM · carding' }] }
+    ] }],
+    [{ type: 'alert', tone: 'agent', alertTitle: 'Re-plan ready: both at-risk orders finish on time', text: 'Moves 6 air-jet looms to denim for 29 hours on Tue–Wed and adds 14 h overtime on Saturday. Towel order WO-1190 still ships 7 Nov.' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Production dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Manufacturing', item: 'Dashboard', user: 'Kamran Sheikh',
+  head: { title: 'Production today', sub: 'Tuesday 3 Nov · shift B running · 3 units, 48 ring frames, 120 looms', tabs: ['Today', 'Week', 'Month'], actions: [{ l: 'Shift report', i: 'download' }, { l: 'New work order', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'agent', who: "Tectonic agent · 06:00 briefing", agentTitle: "Denim for Ravi Denim is 9 hours behind", text: "Move 6 air-jet looms from towel to denim tonight and both orders still ship on time, with no overtime.", actions: [{ l: "See plan", i: 'calendar' }, { l: "Apply re-plan", v: 'primary', i: 'check' }] }],
+    [{ type: 'kpis', items: [
+      { label: 'Yarn produced · kg', value: '41,860', icon: 'box', delta: '+4%', tone: 'positive', dir: 'up', caption: 'vs plan 40,200', trend: [36, 38, 37, 40, 39, 41, 38, 40, 42, 41, 40, 42], color: 'var(--chart-1)' },
+      { label: 'OEE · all lines', value: '78.4%', icon: 'chart', delta: '+1.8 pts', tone: 'positive', dir: 'up', caption: 'world class 85%' },
+      { label: 'Fabric woven · metres', value: '58,300', icon: 'layers', delta: '-6%', tone: 'warning', dir: 'down', caption: '2 looms down' },
+      { label: 'Rejection rate', value: '1.9%', icon: 'alert', delta: '-0.4 pts', tone: 'positive', dir: 'down', caption: 'target under 2.5%' }
+    ] }],
+    { cols: 'minmax(0, 3fr) minmax(0, 2fr)', blocks: [
+      { type: 'bar', chartTitle: 'Output by hour', chartSub: 'kg of yarn · shift A and B · today', labels: ['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17'], series: [{ name: 'Actual', values: [3300, 3520, 3610, 3480, 3550, 3420, 2890, 3510, 3580, 3600, 3640, 3360] }], target: 3350, targetLabel: 'Plan 3,350', highlight: 6, fmt: { pre: '', suf: '' }, h: 220 },
+      { type: 'progress', title: 'OEE by line', sub: 'Availability × performance × quality', items: [
+        { l: 'Spinning · ring frames 1–24', v: 84, max: 100, vl: '84%', tone: 'positive' },
+        { l: 'Spinning · ring frames 25–48', v: 81, max: 100, vl: '81%', tone: 'positive' },
+        { l: 'Weaving · air-jet looms', v: 72, max: 100, vl: '72%', tone: 'caution' },
+        { l: 'Weaving · rapier looms', v: 64, max: 100, vl: '64%', tone: 'warning' },
+        { l: 'Finishing · stenter', v: 79, max: 100, vl: '79%', tone: 'positive' }
+      ] }
+    ] },
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'table', title: 'Work orders due this week', link: 'All work orders', cols: [{ l: 'Order', w: '130px' }, { l: 'Product', w: 'minmax(160px, 2fr)' }, { l: 'Progress', w: '150px' }, { l: 'Due', w: '80px' }], rows: [
+        [{ m: 'WO-2026-1184' }, { t: '30s combed yarn', s: 'Ravi Denim Exports' }, { pct: 82 }, '4 Nov'],
+        [{ m: 'WO-2026-1186' }, { t: 'Denim 10 oz indigo', s: 'Ravi Denim Exports' }, { pct: 46, tone: 'warning' }, '5 Nov'],
+        [{ m: 'WO-2026-1190' }, { t: 'Terry towel 500 gsm', s: 'Halcyon Home' }, { pct: 30 }, '7 Nov'],
+        [{ m: 'WO-2026-1191' }, { t: '20s carded yarn', s: 'Stock' }, { pct: 12 }, '8 Nov']
+      ] },
+      { type: 'list', title: 'On the floor now', items: [
+        { i: 'alert', t: 'Rapier looms R-07 and R-11 stopped', s: 'Warp breakage · maintenance on the way · 46 min down', p: 'Down', tone: 'danger' },
+        { i: 'clock', t: 'WO-2026-1186 is 9 hours behind plan', s: 'Denim for Ravi Denim · ship date 6 Nov at risk', p: 'At risk', tone: 'warning' },
+        { i: 'spark', t: 'Move 6 looms from towel to denim for the night shift', s: 'Agent · keeps both orders on time, no overtime', p: 'Suggestion', tone: 'lime' },
+        { i: 'check-circle', t: 'Lot Y-30C-2611 passed HVI and CSP tests', s: 'Lab · 11:20', p: 'Passed', tone: 'positive' }
+      ] }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

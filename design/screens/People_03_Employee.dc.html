@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Employee profile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const P = { heat: 'P', tone: 'positive' }, L = { heat: 'L', tone: 'caution' }, A = { heat: 'A', tone: 'danger' }, O = { heat: '·', tone: 'none' }, T = { heat: 'Late', tone: 'warning' }, HD = { heat: '½', tone: 'tint' };
+    return { cfg: {
+  module: 'People', item: 'Directory', crumb: 'Rashid Ali', user: 'Nadia Khan',
+  head: { back: 'Directory', title: 'Rashid Ali', sub: 'Weaving supervisor · WV-0211 · shift B · reports to Usman Tariq', tabs: ['Overview', 'Job & pay', 'Attendance', 'Leave', 'Documents'], actions: [{ l: 'Message', i: 'chat' }, { l: 'Edit', v: 'primary', i: 'edit' }] },
+  rows: [
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'kv', title: 'Personal', items: [['CNIC', '33100-4419772-5'], ['Date of birth', '14 Mar 1988'], ['Phone', '+92 321 770 4419'], ['Address', 'Ghulam Muhammad Abad, Faisalabad'], ['Emergency', 'Shazia Ali (wife) · 0300 412 8810']] },
+      { type: 'kv', title: 'Job', items: [['Joined', '8 Jan 2018 · 8 yrs 10 mos'], ['Grade', 'S-3 · supervisory'], ['Team', '42 weavers, 6 helpers'], ['EOBI no.', 'FSD-1188403'], ['PESSI no.', '07-221-90314']] },
+      { type: 'kv', title: 'Pay · monthly', items: [['Basic', 'PKR 92,000'], ['House rent', 'PKR 41,400'], ['Utilities + conveyance', 'PKR 18,600'], ['Gross', 'PKR 152,000'], ['Bank', 'Meezan · ****4410']] }
+    ] },
+    { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+      { type: 'bar', chartTitle: 'Hours worked', chartSub: 'Last 12 weeks · standard 48 h', labels: ['W33', 'W34', 'W35', 'W36', 'W37', 'W38', 'W39', 'W40', 'W41', 'W42', 'W43', 'W44'], series: [{ name: 'Hours', values: [48, 52, 48, 56, 48, 48, 50, 48, 54, 48, 58, 52] }], target: 48, targetLabel: '48 h', fmt: { pre: '', suf: ' h' }, h: 200 },
+      [
+        { type: 'progress', title: 'Leave balance · 2026', items: [{ l: 'Annual', v: 9, max: 14, vl: '9 of 14 used' }, { l: 'Casual', v: 6, max: 10, vl: '6 of 10 used' }, { l: 'Sick', v: 2, max: 8, vl: '2 of 8 used' }] },
+        { type: 'list', title: 'Documents', items: [{ i: 'file', t: 'Appointment letter', s: 'Signed 8 Jan 2018' }, { i: 'file', t: 'CNIC copy', s: 'Expires 2031' }, { i: 'alert', t: 'Medical fitness', s: 'Expired 1 Oct 2026', p: 'Renew', tone: 'warning' }] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

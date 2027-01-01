@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock movements</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Inventory', item: 'Movements',
+      head: { title: 'Stock movements', sub: 'Every quantity change, newest first · 2,418 this month', actions: [{ l: 'Export', i: 'download' }, { l: 'Adjust stock', i: 'edit' }, { l: 'New transfer', v: 'primary', i: 'truck', key: 'T' }] },
+      rows: [
+        [{ type: 'table', bare: true, chips: [['All', '2,418', true], ['Receipts', '312'], ['Issues', '1,104'], ['Transfers', '86'], ['Sales', '884'], ['Adjustments', '32']], tools: { search: 'Item, reference or lot', filters: ['Location: All', 'Date: Oct 2026'] },
+          cols: [{ l: 'When', w: '120px', sort: true }, { l: 'Reference', w: '160px' }, { l: 'Type', w: '130px' }, { l: 'Item', w: 'minmax(220px, 2fr)' }, { l: 'From → to', w: 'minmax(200px, 1.4fr)' }, { l: 'Qty', a: 'right', w: '120px' }, { l: 'By', w: '150px' }],
+          rows: [
+            [{ t: '1 Nov 10:42' }, { m: 'DN-2026-0391' }, { p: 'Sale', tone: 'neutral' }, { t: 'Denim yarn Ne 10/1 OE', s: 'Lot 2610-A' }, 'Main mill → Customer', '(40 t)', { who: 'Usman Tariq' }],
+            [{ t: '1 Nov 09:15' }, { m: 'GRN-2026-0388' }, { p: 'Receipt', tone: 'positive' }, { t: 'Raw cotton · Punjab grade 3', s: 'Multan Ginners' }, 'Supplier → Cotton godown', '+480 bales', { who: 'Usman Tariq' }],
+            [{ t: '1 Nov 08:30' }, { m: 'WO-2026-1187' }, { p: 'Production', tone: 'lime' }, { t: 'Ring-spun 30s combed', s: 'Lot 2611-A' }, 'Spinning → Main mill', '+12.4 t', { who: 'Tectonic agent', agent: true }],
+            [{ t: '1 Nov 08:30' }, { m: 'WO-2026-1187' }, { p: 'Issue', tone: 'caution' }, { t: 'Raw cotton · Punjab grade 3', s: '' }, 'Cotton godown → Blow room', '(86 bales)', { who: 'Tectonic agent', agent: true }],
+            { c: [{ t: '31 Oct 17:05' }, { m: 'TRF-2026-0086' }, { p: 'Transfer', tone: 'neutral' }, { t: 'Denim yarn Ne 10/1 OE', s: 'Truck LES-4471' }, 'Main mill → Lahore depot', '32 t', { who: 'Bilal Ahmed' }], hover: true },
+            [{ t: '31 Oct 16:40' }, { m: 'CNT-2026-0044' }, { p: 'Adjustment', tone: 'warning' }, { t: 'Paper cones 4°20′', s: 'Count variance' }, 'Main mill', '(1,200 pcs)', { who: 'Ayesha Raza' }],
+            [{ t: '31 Oct 11:20' }, { m: 'RET-2026-0009' }, { p: 'Return', tone: 'positive' }, { t: 'Greige fabric', s: 'Lumen Labs · shade issue' }, 'Customer → Quality hold', '+1,200 m', { who: 'Sana Mir' }],
+            [{ t: '30 Oct 14:02' }, { m: 'SCR-2026-0031' }, { p: 'Scrap', tone: 'danger' }, { t: 'Comber noil', s: 'Sold as waste' }, 'Spinning → Waste yard', '(2.6 t)', { who: 'Usman Tariq' }]
+          ], foot: 'Showing 1–25 of 2,418' }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

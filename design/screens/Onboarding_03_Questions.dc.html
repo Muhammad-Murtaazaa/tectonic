@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quick questions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  shell: 'bare', bare: B('Step 2 of 5 · A few questions', 34), maxW: '960px',
+  rows: [
+    [{ type: 'hero', left: true, eyebrow: 'Step 2 of 5', heroTitle: 'A few quick questions', text: 'So Tectonic can switch on the right things. Skip any you’re not sure about.' }],
+    [{ type: 'choices', items: [
+      { q: 'How many people work for you?', opts: [{ l: '1–10' }, { l: '11–50' }, { l: '51–250' }, { l: '250+', sel: true }] },
+      { q: 'Where do you sell?', opts: [{ l: 'In Pakistan', sel: true }, { l: 'Export', sel: true }, { l: 'Own shops', sel: true }, { l: 'Online' }] },
+      { q: 'Do you make what you sell?', opts: [{ l: 'Yes, in our own factory', sel: true, rec: true }, { l: 'Some, rest is job work' }, { l: 'No, we buy and resell' }] },
+      { q: 'How do you keep accounts today?', opts: [{ l: 'Paper' }, { l: 'Excel', sel: true }, { l: 'Another software' }, { l: 'An accountant does it' }] },
+      { q: 'Currencies', opts: [{ l: 'PKR', sel: true }, { l: 'USD', sel: true }, { l: 'EUR' }, { l: 'AED' }] }
+    ] }],
+    [{ type: 'actions', items: [{ l: 'Back', i: 'arrow-left' }, { l: 'Continue', v: 'primary', i: 'arrow-up-right', iconEnd: true, key: '↵' }], justify: 'space-between' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

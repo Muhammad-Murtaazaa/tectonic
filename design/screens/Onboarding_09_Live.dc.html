@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your system is live</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  module: 'Finance', item: 'Dashboard', user: 'Kamran Sheikh',
+  head: { title: 'Good afternoon, Kamran', sub: 'Indus Textiles is live on Tectonic · 7 modules · set up in 23 minutes', actions: [{ l: 'Invite your team', v: 'primary', i: 'users' }] },
+  rows: [
+    [{ type: 'agent', who: "Tectonic agent · just now", agentTitle: "Your system is live", text: "I set up 7 modules, 1,284 products, 4 warehouses, 3 shops and 12 reports. Here are the next 4 things that make the biggest difference.", size: 88 }],
+    [{ type: 'cards', bare: true, min: '240px', items: [
+      { i: 'building', t: 'Connect your banks', s: 'Meezan and HBL · 2 minutes', badge: 'Next', btone: 'lime', lime: true },
+      { i: 'users', t: 'Invite your managers', s: 'Usman, Ayesha, Bilal, Nadia' },
+      { i: 'scan', t: 'Connect attendance machines', s: 'ZKTeco at 4 gates' },
+      { i: 'file', t: 'Enter opening balances', s: 'Or import your trial balance' }
+    ] }],
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'progress', title: 'Getting started', items: [{ l: 'Setup', v: 7, max: 7, vl: 'Done', tone: 'positive' }, { l: 'Connections', v: 1, max: 4, vl: '1 of 4' }, { l: 'Team invited', v: 0, max: 12, vl: '0 of 12' }, { l: 'First transactions', v: 0, max: 3, vl: '0 of 3' }] },
+      { type: 'list', title: 'Take a 2-minute tour', items: [{ i: 'search', t: 'Find anything with ⌘K', s: 'Records, reports, settings' }, { i: 'spark', t: 'Ask Tectonic with ⌘J', s: '“How much cotton do we have?”' }, { i: 'grid', t: 'Build a module', s: 'Describe something the system doesn’t do yet' }] }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

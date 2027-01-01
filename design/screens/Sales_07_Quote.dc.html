@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quote editor</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Quotes & orders', crumb: 'SQ-2026-0311',
+      head: { back: 'Quotes & orders', title: 'Quote SQ-2026-0311', sub: 'Ravi Denim Exports · revision 3 · valid until 15 Nov 2026', actions: [{ l: 'Preview PDF', i: 'file' }, { l: 'Send on WhatsApp', i: 'send' }, { l: 'Convert to order', v: 'primary', i: 'check', key: '⌘↵' }] },
+      rows: [
+        [{ type: 'stages', steps: [{ label: 'Draft', status: 'done' }, { label: 'Sent', caption: '28 Oct', status: 'done' }, { label: 'Viewed', caption: '2 times', status: 'current' }, { label: 'Accepted', status: 'todo' }, { label: 'Ordered', status: 'todo' }] }],
+        { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+          [
+            { type: 'fields', title: 'Customer and terms', colsN: 3, items: [
+              { l: 'Customer', v: 'Ravi Denim Exports', k: 'combo' }, { l: 'Contact', v: 'Imran Qureshi', k: 'combo' }, { l: 'Price list', v: 'Export-linked · Q4', k: 'combo' },
+              { l: 'Currency', v: 'PKR · Pakistani rupee', k: 'combo' }, { l: 'Payment terms', v: '45 days', k: 'combo' }, { l: 'Valid until', v: '15 Nov 2026', k: 'date' },
+              { l: 'Delivery', v: 'Ex-mill Faisalabad, weekly lots of 40 t', span: 3 }
+            ] },
+            { type: 'lines', title: 'Items', link: '+ Add item', cols: [{ l: '#', w: '36px' }, { l: 'Item', w: 'minmax(180px, 2fr)' }, { l: 'Qty', a: 'right', w: '64px' }, { l: 'Unit price', a: 'right', w: '104px' }, { l: 'Disc.', a: 'right', w: '56px' }, { l: 'Tax', w: '84px' }, { l: 'Amount', a: 'right', w: '128px' }], rows: [
+              ['1', { t: 'Denim yarn Ne 10/1 OE', s: 'YRN-D10-OE · stock 182 t' }, '300 t', '98,000.00', '2%', 'GST 18%', '28,812,000.00'],
+              ['2', { t: 'Denim yarn Ne 12/1 slub', s: 'YRN-D12-SL · make to order' }, '120 t', '104,000.00', '2%', 'GST 18%', '12,230,400.00'],
+              ['3', { t: 'Stretch core-spun 16/1', s: 'YRN-CS16 · stock 24 t' }, '60 t', '118,000.00', '0%', 'GST 18%', '7,080,000.00']
+            ], totals: [['Subtotal', 'PKR 48,122,400.00'], ['Discount', '(PKR 122,400.00)'], ['GST 18%', 'PKR 8,640,000.00']], total: ['Total', 'PKR 56,640,000.00'] }
+          ],
+          [
+            { type: 'alert', tone: 'agent', alertTitle: 'Margin check', text: 'Gross margin is 17.4% at today’s cotton cost (PKR 18,900 per maund). Above your 15% floor.' },
+            { type: 'kv', title: 'Summary', items: [['Weight', '480 t'], ['Gross margin', '17.4%'], ['Lead time', '6 weeks'], ['Approval', 'Not needed under 2%'], ['Owner', 'Sana Mir']] },
+            { type: 'fields', title: 'Notes to customer', colsN: 1, items: [{ l: 'Shown on the quote', v: 'Prices hold for orders confirmed by 15 Nov. Slub lot ships after lab approval.', k: 'area' }] }
+          ]
+        ] }
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

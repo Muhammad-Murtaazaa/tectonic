@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Business type</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  shell: 'bare', bare: B('Step 1 of 5 · Your business', 18), maxW: '960px',
+  rows: [
+    [{ type: 'hero', eyebrow: 'Step 1 of 5', heroTitle: 'What does your business do?', text: 'Type it in your own words, or pick the closest one.', input: { ph: 'e.g. textile mill, pharmacy, restaurant chain…', v: 'textile mill', icon: 'search' } }],
+    [{ type: 'cards', bare: true, min: '260px', items: [
+      { i: 'factory', t: 'Textile mill', s: 'Spinning, weaving, finishing', meta: 'Best match', sel: true, lime: true },
+      { i: 'factory', t: 'Garment manufacturer', s: 'Cutting, stitching, export orders' },
+      { i: 'box', t: 'Textile trader', s: 'Buying and selling fabric and yarn' },
+      { i: 'cart', t: 'Fabric retail shop', s: 'One or more stores, by the metre' },
+      { i: 'factory', t: 'Dyeing and printing unit', s: 'Job work for other mills' },
+      { i: 'spark', t: 'Something else', s: 'Describe it and the agent will work it out' }
+    ] }],
+    [{ type: 'actions', items: [{ l: 'Back', i: 'arrow-left' }, { l: 'Continue', v: 'primary', i: 'arrow-up-right', iconEnd: true, key: '↵' }], justify: 'space-between' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

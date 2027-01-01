@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resource planning</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Projects', item: 'Timeline', crumb: 'Resources', user: 'Kamran Sheikh',
+  head: { title: 'Who is busy', sub: 'Planned hours as a share of each person’s week · next 6 weeks', tabs: ['People', 'Teams'], actions: [{ l: 'Balance with agent', i: 'spark' }] },
+  rows: [
+    [{ type: 'table', cols: [{ l: 'Person', w: 'minmax(200px, 1.6fr)' }, { l: 'W45', a: 'center' }, { l: 'W46', a: 'center' }, { l: 'W47', a: 'center' }, { l: 'W48', a: 'center' }, { l: 'W49', a: 'center' }, { l: 'W50', a: 'center' }], rows: [
+      [{ who: 'Rashid Ali', s: 'Weaving supervisor' }, H('118%', 'danger'), H('124%', 'danger'), H('110%', 'warning'), H('96%', 'caution'), H('92%', 'caution'), H('88%', 'positive')],
+      [{ who: 'Sana Mir', s: 'Quality lead' }, H('102%', 'warning'), H('98%', 'caution'), H('90%', 'caution'), H('84%', 'positive'), H('70%', 'positive'), H('64%', 'tint')],
+      [{ who: 'Usman Tariq', s: 'Production manager' }, H('92%', 'caution'), H('88%', 'positive'), H('86%', 'positive'), H('80%', 'positive'), H('80%', 'positive'), H('76%', 'positive')],
+      [{ who: 'Ayesha Raza', s: 'Finance manager' }, H('84%', 'positive'), H('96%', 'caution'), H('104%', 'warning'), H('80%', 'positive'), H('72%', 'positive'), H('70%', 'positive')],
+      [{ who: 'Imran Butt', s: 'Loom fitter' }, H('62%', 'tint'), H('58%', 'tint'), H('60%', 'tint'), H('64%', 'tint'), H('70%', 'positive'), H('72%', 'positive')],
+      [{ who: 'Bilal Ahmed', s: 'Purchase manager' }, H('76%', 'positive'), H('82%', 'positive'), H('88%', 'positive'), H('94%', 'caution'), H('80%', 'positive'), H('70%', 'positive')]
+    ] }],
+    [{ type: 'alert', tone: 'agent', alertTitle: 'Move 12 h a week of effluent site checks from Rashid Ali to Imran Butt', text: 'Brings Rashid under 100% from week 46. Imran has done the same checks on the old plant and has room.' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

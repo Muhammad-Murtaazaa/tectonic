@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Timesheets</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Projects', item: 'Timesheets', user: 'Sana Mir',
+  head: { title: 'My timesheet', sub: 'Week 45 · 2–8 Nov · submit by Saturday 18:00', tabs: ['Mine', 'Team approvals'], actions: [{ l: 'Copy last week', i: 'layers' }, { l: 'Submit week', v: 'primary', i: 'send' }] },
+  rows: [
+    [{ type: 'table', cols: [{ l: 'Project · task', w: 'minmax(230px, 2fr)' }, { l: 'Mon', a: 'center', w: '80px' }, { l: 'Tue', a: 'center', w: '80px' }, { l: 'Wed', a: 'center', w: '80px' }, { l: 'Thu', a: 'center', w: '80px' }, { l: 'Fri', a: 'center', w: '80px' }, { l: 'Sat', a: 'center', w: '80px' }, { l: 'Total', a: 'right', w: '80px' }, { l: 'Billable', a: 'center', w: '90px' }], rows: [
+      [{ t: 'Halcyon Home · spring range', s: 'HH-28 Lab dips' }, H('3.0', 'tint'), H('2.5', 'tint'), H('', 'none'), H('', 'none'), H('', 'none'), H('', 'none'), '5.5', { sw: true }],
+      [{ t: 'Halcyon Home · spring range', s: 'HH-24 Packing artwork' }, H('1.5', 'tint'), H('2.0', 'tint'), H('', 'none'), H('', 'none'), H('', 'none'), H('', 'none'), '3.5', { sw: true }],
+      [{ t: 'Better Cotton certification', s: 'Farm records review' }, H('2.0', 'tint'), H('1.0', 'tint'), H('', 'none'), H('', 'none'), H('', 'none'), H('', 'none'), '3.0', { sw: false }],
+      [{ t: 'Quality · daily', s: 'Inspections, lab' }, H('1.5', 'tint'), H('3.0', 'tint'), H('', 'none'), H('', 'none'), H('', 'none'), H('', 'none'), '4.5', { sw: false }],
+      { c: [{ t: 'Total', b: true }, H('8.0', 'positive'), H('8.5', 'positive'), H('0', 'none'), H('0', 'none'), H('0', 'none'), H('0', 'none'), { t: '16.5', b: true }, ' '], total: true }
+    ] }],
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'alert', tone: 'agent', alertTitle: 'Filled from your calendar and task updates', text: 'Tuesday’s 2.5 h on lab dips comes from your meeting with Halcyon’s buyer and two task comments. Edit anything that looks wrong.' },
+      { type: 'progress', title: 'This week', items: [{ l: 'Logged', v: 16.5, max: 48, vl: '16.5 of 48 h' }, { l: 'Billable share', v: 9, max: 16.5, vl: '55%', tone: 'positive' }] }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

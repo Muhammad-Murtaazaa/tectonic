@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Content block</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0} .pb-sw .tt-switch{gap:0} .pb-sw .tt-switch__track{flex:none} .pb-sw .tt-switch > :not(.tt-switch__track){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</helmet>
+<section aria-label="{{label}}" style="min-width: 0; height: {{height}}; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: {{pad}}; border-radius: 16px; background: {{cardBg}}; border: {{cardBorder}}; color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 20px;">
+
+  <sc-if value="{{hasHead}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+        <h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600;">{{title}}</h2>
+        <sc-if value="{{sub}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{sub}}</span></sc-if>
+      </div>
+      <sc-if value="{{link}}" hint-placeholder-val="{{false}}"><a href="#" style="font-size: 13px; line-height: 18px; color: var(--lime-text); white-space: nowrap;">{{link}}</a></sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.kpis}}" hint-placeholder-val="{{false}}">
+    <div style="display: grid; grid-template-columns: repeat({{kcols}}, minmax(0, 1fr)); gap: 12px;">
+      <sc-for list="{{b.items}}" as="k" hint-placeholder-count="4">
+        <x-import component-from-global-scope="Tectonic.KpiCard" label="{{k.label}}" value="{{k.value}}" icon="{{k.icon}}" delta="{{k.delta}}" delta-tone="{{k.tone}}" direction="{{k.dir}}" caption="{{k.caption}}" trend="{{k.trend}}" trend-color="{{k.color}}"></x-import>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.line}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Tectonic.LineChart" title="{{b.chartTitle}}" subtitle="{{b.chartSub}}" labels="{{b.labels}}" series="{{b.series}}" height="{{chartH}}" format="{{fmt}}" area="{{b.area}}"></x-import>
+  </sc-if>
+  <sc-if value="{{is.bar}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Tectonic.BarChart" title="{{b.chartTitle}}" subtitle="{{b.chartSub}}" labels="{{b.labels}}" series="{{b.series}}" height="{{chartH}}" format="{{fmt}}" stacked="{{b.stacked}}" target="{{b.target}}" target-label="{{b.targetLabel}}" highlight="{{b.highlight}}"></x-import>
+  </sc-if>
+  <sc-if value="{{is.breakdown}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Tectonic.BreakdownBar" title="{{b.chartTitle}}" total="{{b.total}}" items="{{b.items}}" format="{{fmt}}"></x-import>
+  </sc-if>
+
+  <sc-if value="{{is.table}}" hint-placeholder-val="{{false}}">
+    <sc-if value="{{chips}}" hint-placeholder-val="{{false}}">
+      <div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+          <x-import component-from-global-scope="Tectonic.Chip" selected="{{c.sel}}" count="{{c.count}}">{{c.label}}</x-import>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{b.tools}}" hint-placeholder-val="{{false}}">
+      <div role="toolbar" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px; width: 280px; max-width: 100%; height: 36px; padding: 0 8px 0 12px; box-sizing: border-box; border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--canvas);">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="search" size="{{n16}}"></x-import></span>
+          <input aria-label="Search" readonly value="" placeholder="{{searchPh}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px;">
+          <kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--ink-muted);">/</kbd>
+        </div>
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="2">
+          <x-import component-from-global-scope="Tectonic.Button" variant="outline" size="sm" icon-end="chevron-down">{{f}}</x-import>
+        </sc-for>
+        <span style="flex: 1;"></span>
+        <x-import component-from-global-scope="Tectonic.IconButton" icon="sliders" label="Columns and density" variant="outline" size="sm"></x-import>
+      </div>
+    </sc-if>
+    <sc-if value="{{b.bulk}}" hint-placeholder-val="{{false}}">
+      <div role="toolbar" aria-label="Bulk actions" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; padding: 4px 6px 4px 16px; box-sizing: border-box; border-radius: 9999px; background: var(--surface-strong);">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600;">{{b.bulk}}</span>
+        <span style="flex: 1;"></span>
+        <sc-for list="{{bulkActions}}" as="a" hint-placeholder-count="2">
+          <x-import component-from-global-scope="Tectonic.Button" variant="{{a.variant}}" size="sm" icon="{{a.icon}}">{{a.label}}</x-import>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div style="border: {{tableBorder}}; border-radius: 12px; overflow: hidden;">
+      <div style="overflow: auto; max-height: {{maxH}};">
+        <div role="table" aria-label="{{label}}" style="min-width: {{minW}}; font-size: 13px; line-height: 18px;">
+          <div role="row" style="position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: {{gtc}}; align-items: center; min-height: 38px; background: var(--surface-strong); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted);">
+            <sc-for list="{{cols}}" as="h" hint-placeholder-count="5">
+              <span role="columnheader" style="padding: 0 12px; text-align: {{h.align}}; white-space: nowrap; color: {{h.color}};">{{h.label}}</span>
+            </sc-for>
+          </div>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+            <sc-if value="{{r.isGroup}}" hint-placeholder-val="{{false}}">
+              <div role="row" style="display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px; background: var(--surface-raised); border-bottom: 1px solid var(--line); font-size: 12px; line-height: 16px; font-weight: 600;">{{r.label}}<span style="font-weight: 400; color: var(--ink-subtle);">{{r.sub}}</span></div>
+            </sc-if>
+            <sc-if value="{{r.isRow}}" hint-placeholder-val="{{true}}">
+              <div role="row" aria-selected="{{r.selStr}}" style="display: grid; grid-template-columns: {{gtc}}; align-items: center; min-height: {{rowH}}; border-bottom: 1px solid var(--line); background: {{r.bg}}; font-weight: {{r.weight}};">
+                <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="5">
+                  <span role="cell" style="padding: 6px 12px; min-width: 0; text-align: {{c.align}}; font-variant-numeric: tabular-nums;">
+                    <sc-if value="{{c.isText}}" hint-placeholder-val="{{true}}">
+                      <span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{c.color}}; font-weight: {{c.weight}}; font-family: {{c.font}}; font-size: {{c.size}};" title="{{c.text}}">{{c.text}}</span>
+                      <sc-if value="{{c.sub}}" hint-placeholder-val="{{false}}"><span style="display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 16px; color: var(--ink-muted); font-weight: 400;">{{c.sub}}</span></sc-if>
+                    </sc-if>
+                    <sc-if value="{{c.isPill}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{c.tone}}" icon="{{c.icon}}">{{c.text}}</x-import></sc-if>
+                    <sc-if value="{{c.isPerson}}" hint-placeholder-val="{{false}}">
+                      <span style="display: inline-flex; align-items: center; gap: 8px; max-width: 100%;"><x-import component-from-global-scope="Tectonic.Avatar" name="{{c.text}}" size="{{n24}}" tone="{{c.tone}}"></x-import><span style="display: flex; flex-direction: column; min-width: 0; text-align: left;"><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.text}}</span><sc-if value="{{c.sub}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.sub}}</span></sc-if></span></span>
+                    </sc-if>
+                    <sc-if value="{{c.isProgress}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.ProgressBar" value="{{c.value}}" value-label="{{c.vl}}" tone="{{c.tone}}" size="sm"></x-import></sc-if>
+                    <sc-if value="{{c.isIcon}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 8px; color: {{c.color}};"><x-import component-from-global-scope="Tectonic.Icon" name="{{c.icon}}" size="{{n16}}"></x-import>{{c.text}}</span></sc-if>
+                    <sc-if value="{{c.isCheck}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.Checkbox" label="Select row" hide-label="{{yes}}" default-checked="{{c.checked}}"></x-import></sc-if>
+                    <sc-if value="{{c.isSwitch}}" hint-placeholder-val="{{false}}"><span class="pb-sw" style="display: inline-flex; flex: none;"><x-import component-from-global-scope="Tectonic.Switch" label="Toggle" default-checked="{{c.checked}}"></x-import></span></sc-if>
+                    <sc-if value="{{c.isHeat}}" hint-placeholder-val="{{false}}"><span style="display: block; padding: 4px 6px; border-radius: 8px; background: {{c.bg}}; color: {{c.fg}}; font-size: 12px; line-height: 16px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{c.text}}</span></sc-if>
+                  </span>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-for>
+        </div>
+      </div>
+      <sc-if value="{{b.foot}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--surface-strong); font-size: 13px; line-height: 18px; color: var(--ink-muted);">
+          <span>{{b.foot}}</span><span style="flex: 1;"></span>
+          <x-import component-from-global-scope="Tectonic.IconButton" icon="chevron-left" label="Previous page" variant="ghost" size="sm"></x-import>
+          <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 9999px; background: var(--inverse); color: var(--on-inverse); font-weight: 600;">1</span>
+          <span>2</span><span>3</span>
+          <x-import component-from-global-scope="Tectonic.IconButton" icon="chevron-right" label="Next page" variant="ghost" size="sm"></x-import>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{totals}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; justify-content: flex-end;"><div style="width: min(380px, 100%);"><x-import component-from-global-scope="Tectonic.Totals" rows="{{totals}}" total="{{totalV}}" total-label="{{totalL}}"></x-import></div></div>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{is.board}}" hint-placeholder-val="{{false}}">
+    <div style="display: grid; grid-auto-flow: column; grid-auto-columns: minmax(210px, 1fr); gap: 12px; overflow-x: auto; align-items: start;">
+      <sc-for list="{{b.columns}}" as="col" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; background: var(--surface-raised); border: 1px solid var(--line); min-width: 0;">
+          <div style="display: flex; align-items: center; gap: 8px; padding: 2px 4px;">
+            <span style="width: 8px; height: 8px; border-radius: 9999px; background: {{col.dot}};"></span>
+            <span style="flex: 1; font-size: 14px; line-height: 20px; font-weight: 600;">{{col.title}}</span>
+            <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted); font-variant-numeric: tabular-nums;">{{col.count}}</span>
+            <x-import component-from-global-scope="Tectonic.IconButton" icon="plus" label="Add to {{col.title}}" variant="ghost" size="sm"></x-import>
+          </div>
+          <sc-for list="{{col.cards}}" as="k" hint-placeholder-count="3">
+            <x-import component-from-global-scope="Tectonic.WorkItemCard" id="{{k.id}}" title="{{k.title}}" subtitle="{{k.sub}}" priority="{{k.pri}}" progress="{{k.prog}}" progress-label="{{k.progL}}" progress-value="{{k.progV}}" progress-tone="{{k.progT}}" due="{{k.due}}" overdue="{{k.overdue}}" people="{{k.people}}" active="{{k.active}}"></x-import>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.record}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Tectonic.RecordHeader" id="{{b.id}}" icon="{{b.icon}}" status="{{b.status}}" status-tone="{{b.tone}}" title="{{b.recTitle}}" meta="{{b.meta}}"></x-import>
+  </sc-if>
+  <sc-if value="{{is.stages}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Tectonic.StageTracker" steps="{{b.steps}}" label="{{label}}"></x-import>
+  </sc-if>
+  <sc-if value="{{is.tabs}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Tectonic.Tabs" items="{{tabItems}}" value="{{tabValue}}" label="{{label}}"></x-import>
+  </sc-if>
+  <sc-if value="{{is.feed}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Tectonic.ActivityFeed" items="{{b.items}}"></x-import>
+  </sc-if>
+  <sc-if value="{{is.agent}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+      <img src="/_blob/0e9e9ec6b563b0f8e15314de12c3fdc1" alt="Tectonic agent" style="width: {{mascotSize}}px; height: {{mascotSize}}px; display: block; flex: none;">
+      <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{agentWho}}</span>
+        <span style="font-size: 17px; line-height: 24px; font-weight: 600; color: var(--ink);">{{b.agentTitle}}</span>
+        <span style="font-size: 14px; line-height: 21px; color: var(--ink-muted);">{{b.text}}</span>
+      </div>
+      <sc-if value="{{agentHasActs}}" hint-placeholder-val="{{true}}">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; flex: none;">
+          <sc-for list="{{agentActs}}" as="a" hint-placeholder-count="2">
+            <x-import component-from-global-scope="Tectonic.Button" variant="{{a.variant}}" size="{{a.size}}" icon="{{a.icon}}" icon-end="{{a.iconEnd}}">{{a.label}}</x-import>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+  <sc-if value="{{is.alert}}" hint-placeholder-val="{{false}}">
+    <x-import component-from-global-scope="Tectonic.Alert" tone="{{b.tone}}" title="{{b.alertTitle}}">{{b.text}}</x-import>
+  </sc-if>
+  <sc-if value="{{is.note}}" hint-placeholder-val="{{false}}">
+    <p style="margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted);">{{b.text}}</p>
+  </sc-if>
+
+  <sc-if value="{{is.fields}}" hint-placeholder-val="{{false}}">
+    <div style="display: grid; grid-template-columns: repeat({{fcols}}, minmax(0, 1fr)); gap: 14px 16px;">
+      <sc-for list="{{fields}}" as="f" hint-placeholder-count="4">
+        <div style="grid-column: span {{f.span}}; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+          <sc-if value="{{f.isSwitch}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.Switch" label="{{f.l}}" default-checked="{{f.on}}"></x-import></sc-if>
+          <sc-if value="{{f.isInput}}" hint-placeholder-val="{{true}}">
+            <span style="font-size: 12px; line-height: 16px; font-weight: 500;">{{f.l}}</span>
+            <div style="display: flex; align-items: {{f.align}}; gap: 8px; min-height: {{f.h}}; padding: {{f.pad}}; box-sizing: border-box; border-radius: 12px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 14px; line-height: 20px;">
+              <sc-if value="{{f.pre}}" hint-placeholder-val="{{false}}"><span style="color: var(--ink-muted); font-size: 13px;">{{f.pre}}</span></sc-if>
+              <span style="flex: 1; min-width: 0; white-space: {{f.ws}}; overflow: hidden; text-overflow: ellipsis; font-family: {{f.font}}; color: {{f.vColor}};">{{f.v}}</span>
+              <sc-if value="{{f.icon}}" hint-placeholder-val="{{false}}"><span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="{{f.icon}}" size="{{n16}}"></x-import></span></sc-if>
+            </div>
+            <sc-if value="{{f.h2}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; line-height: 16px; color: {{f.hColor}};">{{f.h2}}</span></sc-if>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.list}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{b.items}}" as="a" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line);">
+          <span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 34px; border-radius: 9999px; background: var(--surface-strong);"><x-import component-from-global-scope="Tectonic.Icon" name="{{a.i}}" size="{{n16}}"></x-import></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+            <span style="font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{a.t}}</span>
+            <span style="font-size: 12px; line-height: 16px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{a.s}}</span>
+          </span>
+          <sc-if value="{{a.amt}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; color: {{a.amtColor}};">{{a.amt}}</span></sc-if>
+          <sc-if value="{{a.p}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{a.tone}}">{{a.p}}</x-import></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.cards}}" hint-placeholder-val="{{false}}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, {{cardMin}}), 1fr)); gap: 12px;">
+      <sc-for list="{{cardItems}}" as="k" hint-placeholder-count="6">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px; background: {{k.bg}}; color: {{k.fg}}; border: {{k.border}}; min-height: {{cardH}}; box-sizing: border-box;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9999px; background: {{k.disc}}; color: {{k.discFg}};"><x-import component-from-global-scope="Tectonic.Icon" name="{{k.i}}" size="{{n20}}"></x-import></span>
+            <sc-if value="{{k.badge}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{k.btone}}">{{k.badge}}</x-import></sc-if>
+          </div>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600;">{{k.t}}</span>
+          <sc-if value="{{k.s}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; line-height: 18px; opacity: 0.78;">{{k.s}}</span></sc-if>
+          <sc-if value="{{k.meta}}" hint-placeholder-val="{{false}}"><span style="margin-top: auto; font-family: var(--font-mono); font-size: 12px; line-height: 16px; opacity: 0.7;">{{k.meta}}</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.gantt}}" hint-placeholder-val="{{false}}">
+    <div style="overflow-x: auto;">
+      <div style="min-width: 900px; display: grid; grid-template-columns: {{ganttLabelW}} 1fr; font-size: 13px; line-height: 18px;">
+        <span style="padding: 0 12px; height: 34px; display: flex; align-items: center; font-size: 12px; font-weight: 500; color: var(--ink-muted); background: var(--surface-strong); border-radius: 10px 0 0 10px;">{{ganttHead}}</span>
+        <div style="display: grid; grid-template-columns: repeat({{gcols}}, minmax(0, 1fr)); background: var(--surface-strong); border-radius: 0 10px 10px 0;">
+          <sc-for list="{{b.cols}}" as="g" hint-placeholder-count="8"><span style="height: 34px; display: flex; align-items: center; padding: 0 8px; font-size: 12px; font-weight: 500; color: var(--ink-muted); border-left: 1px solid var(--line);">{{g}}</span></sc-for>
+        </div>
+        <sc-for list="{{grows}}" as="r" hint-placeholder-count="6">
+          <span style="padding: 8px 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; min-height: 52px; box-sizing: border-box;"><span style="font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{r.t}}</span><span style="font-size: 12px; line-height: 16px; color: var(--ink-muted);">{{r.s}}</span></span>
+          <div style="position: relative; border-bottom: 1px solid var(--line); min-height: 52px; background-image: {{gridBg}};">
+            <sc-for list="{{r.bars}}" as="bar" hint-placeholder-count="1">
+              <span title="{{bar.label}}" style="position: absolute; top: 12px; height: 28px; left: {{bar.left}}; width: {{bar.width}}; box-sizing: border-box; padding: 0 10px; border-radius: 8px; background: {{bar.bg}}; color: {{bar.fg}}; font-size: 12px; line-height: 28px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{bar.label}}</span>
+            </sc-for>
+            <sc-if value="{{todayLeft}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{todayLeft}}; width: 2px; background: var(--danger-text);"></span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.chat}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <sc-for list="{{msgs}}" as="m" hint-placeholder-count="3">
+        <sc-if value="{{m.isUser}}" hint-placeholder-val="{{false}}">
+          <span style="align-self: flex-end; max-width: 78%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: var(--inverse); color: var(--on-inverse); font-size: 14px; line-height: 20px;">{{m.text}}</span>
+        </sc-if>
+        <sc-if value="{{m.isAgent}}" hint-placeholder-val="{{true}}">
+          <x-import component-from-global-scope="Tectonic.AgentMessage" from="agent" name="Tectonic" time="{{m.time}}" busy="{{m.busy}}" steps="{{m.steps}}" actions="{{m.actions}}">{{m.text}}</x-import>
+        </sc-if>
+      </sc-for>
+      <sc-if value="{{b.composer}}" hint-placeholder-val="{{false}}">
+        <x-import component-from-global-scope="Tectonic.AgentComposer" placeholder="{{composerPh}}" suggestions="{{composerSug}}" hint="{{composerHint}}"></x-import>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.products}}" hint-placeholder-val="{{false}}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px;">
+      <sc-for list="{{b.items}}" as="p" hint-placeholder-count="8">
+        <x-import component-from-global-scope="Tectonic.ProductTile" name="{{p.name}}" price="{{p.price}}" icon="{{p.icon}}"></x-import>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{is.cart}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <sc-for list="{{b.items}}" as="p" hint-placeholder-count="3">
+        <x-import component-from-global-scope="Tectonic.CartLine" name="{{p.name}}" price="{{p.price}}" qty="{{p.qty}}" total="{{p.total}}" icon="{{p.icon}}"></x-import>
+      </sc-for>
+    </div>
+    <x-import component-from-global-scope="Tectonic.Totals" rows="{{totals}}" total="{{totalV}}" total-label="{{totalL}}"></x-import>
+  </sc-if>
+
+  <sc-if value="{{is.stat}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{b.statLabel}}</span>
+      <span style="font-size: 32px; line-height: 38px; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; color: {{statColor}};">{{b.value}}</span>
+      <sc-if value="{{b.statSub}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{b.statSub}}</span></sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.progress}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <sc-for list="{{b.items}}" as="p" hint-placeholder-count="4">
+        <x-import component-from-global-scope="Tectonic.ProgressBar" label="{{p.l}}" value="{{p.v}}" max="{{p.max}}" value-label="{{p.vl}}" tone="{{p.tone}}"></x-import>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.kv}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{kv}}" as="p" hint-placeholder-count="4">
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 18px;"><span style="color: var(--ink-muted);">{{p.k}}</span><span style="text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; color: {{p.color}};">{{p.v}}</span></div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.nav}}" hint-placeholder-val="{{false}}">
+    <nav aria-label="{{label}}" style="display: flex; flex-direction: column; gap: 2px;">
+      <sc-for list="{{navItems}}" as="n" hint-placeholder-count="6">
+        <a href="#" aria-current="{{n.cur}}" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 10px; background: {{n.bg}}; color: {{n.fg}}; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: {{n.weight}};"><x-import component-from-global-scope="Tectonic.Icon" name="{{n.i}}" size="{{n18}}"></x-import>{{n.l}}</a>
+      </sc-for>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{is.toggles}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column;">
+      <sc-for list="{{b.items}}" as="t" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line);">
+          <span style="display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-strong);"><x-import component-from-global-scope="Tectonic.Icon" name="{{t.i}}" size="{{n20}}"></x-import></span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;"><span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{t.t}}</span><span style="font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{t.s}}</span></span>
+          <sc-if value="{{t.tag}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.StatusPill" tone="{{t.tagTone}}">{{t.tag}}</x-import></sc-if>
+          <span class="pb-sw" style="display: inline-flex; flex: none;"><x-import component-from-global-scope="Tectonic.Switch" label="{{t.t}}" default-checked="{{t.on}}"></x-import></span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.choices}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 22px;">
+      <sc-for list="{{choiceItems}}" as="q" hint-placeholder-count="3">
+        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px;">
+          <legend style="padding: 0; margin-bottom: 10px; font-size: 16px; line-height: 24px; font-weight: 600;">{{q.q}}</legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{q.opts}}" as="o" hint-placeholder-count="3">
+              <button type="button" aria-pressed="{{o.pressed}}" style="all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 9999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer;">{{o.l}}<sc-if value="{{o.rec}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 500; opacity: 0.75;">Recommended</span></sc-if></button>
+            </sc-for>
+          </div>
+        </fieldset>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.palette}}" hint-placeholder-val="{{false}}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;">
+      <sc-for list="{{b.swatches}}" as="w" hint-placeholder-count="6">
+        <div style="display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 96px; padding: 10px; box-sizing: border-box; border-radius: 14px; background: {{w.hex}}; color: {{w.fg}}; border: 1px solid var(--line);">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 600;">{{w.n}}</span>
+          <span style="font-family: var(--font-mono); font-size: 11px; line-height: 14px; opacity: 0.85;">{{w.hex}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.hero}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; align-items: {{heroAlign}}; gap: 18px; text-align: {{heroText}}; padding: 8px 0;">
+      <sc-if value="{{b.eyebrow}}" hint-placeholder-val="{{false}}"><span style="font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime-text);">{{b.eyebrow}}</span></sc-if>
+      <sc-if value="{{b.mark}}" hint-placeholder-val="{{false}}"><x-import component-from-global-scope="Tectonic.AgentMark" size="{{n56}}"></x-import></sc-if>
+      <h1 style="margin: 0; max-width: 820px; font-size: {{heroSize}}; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em;">{{b.heroTitle}}</h1>
+      <sc-if value="{{b.text}}" hint-placeholder-val="{{false}}"><p style="margin: 0; max-width: 620px; font-size: 17px; line-height: 26px; color: var(--ink-muted);">{{b.text}}</p></sc-if>
+      <sc-if value="{{b.input}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; align-items: center; gap: 12px; width: min(680px, 100%); height: 60px; padding: 0 8px 0 22px; box-sizing: border-box; border-radius: 9999px; border: 1px solid var(--ink); background: var(--surface); box-shadow: var(--focus-ring);">
+          <span style="color: var(--ink-muted); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="{{inputIcon}}" size="{{n20}}"></x-import></span>
+          <input aria-label="{{inputPh}}" readonly value="{{inputV}}" placeholder="{{inputPh}}" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 17px; text-align: left;">
+          <x-import component-from-global-scope="Tectonic.IconButton" icon="mic" label="Speak instead" variant="outline"></x-import>
+        </div>
+      </sc-if>
+      <sc-if value="{{heroActions}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; justify-content: {{heroAlign}}; gap: 10px;">
+          <sc-for list="{{heroActions}}" as="a" hint-placeholder-count="2">
+            <x-import component-from-global-scope="Tectonic.Button" variant="{{a.variant}}" size="lg" icon="{{a.icon}}" icon-end="{{a.iconEnd}}">{{a.label}}</x-import>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{is.actions}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: {{actJustify}};">
+      <sc-for list="{{actItems}}" as="a" hint-placeholder-count="2">
+        <x-import component-from-global-scope="Tectonic.Button" variant="{{a.variant}}" size="{{a.size}}" icon="{{a.icon}}" icon-end="{{a.iconEnd}}" block="{{a.block}}">{{a.label}}</x-import>
+      </sc-for>
+    </div>
+  </sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"b":{"editor":null,"tsType":"object"},"$preview":{"width":640,"height":400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = this.props.b || { type: 'note', title: 'Block', text: 'A content block. Its type and data come from the page that uses it.' };
+    const T = b.type;
+    const types = ['kpis', 'line', 'bar', 'breakdown', 'table', 'lines', 'board', 'record', 'stages', 'tabs', 'feed', 'alert', 'note', 'fields', 'list', 'cards', 'gantt', 'chat', 'products', 'cart', 'stat', 'progress', 'kv', 'nav', 'toggles', 'choices', 'palette', 'hero', 'actions', 'agent'];
+    const is = {};
+    types.forEach((t) => { is[t] = T === t; });
+    if (T === 'lines') is.table = true;
+    const bare = b.bare ?? ['kpis', 'record', 'stages', 'tabs', 'alert', 'actions'].includes(T);
+    const TONE = {
+      positive: ['var(--positive-fill)', 'var(--positive-text)'], caution: ['var(--caution-fill)', 'var(--caution-text)'],
+      warning: ['var(--warning-fill)', 'var(--warning-text)'], danger: ['var(--danger-fill)', 'var(--danger-text)'],
+      lime: ['var(--lime)', 'var(--on-lime)'], tint: ['var(--lime-tint)', 'var(--lime-text)'], neutral: ['var(--surface-strong)', 'var(--ink-muted)'],
+      none: ['transparent', 'var(--ink-subtle)'], inverse: ['var(--inverse)', 'var(--on-inverse)']
+    };
+    const negRe = /^\(.*\d.*\)$/;
+    const colsIn = b.cols || [];
+    const cols = colsIn.map((c) => (typeof c === 'string' ? { l: c } : c));
+    const cell = (c, col) => {
+      const align = (col && col.a) || 'left';
+      const base = { align, isText: false, isPill: false, isPerson: false, isProgress: false, isIcon: false, isCheck: false, isSwitch: false, isHeat: false, text: '', sub: '', color: 'var(--ink)', weight: 'inherit', font: 'var(--font-sans)', size: '13px' };
+      if (c == null || c === '') return { ...base, isText: true, text: '—', color: 'var(--ink-subtle)' };
+      if (typeof c === 'string' || typeof c === 'number') { const s = String(c); return { ...base, isText: true, text: s, color: negRe.test(s) ? 'var(--danger-text)' : 'var(--ink)' }; }
+      if (c.p) return { ...base, isPill: true, text: c.p, tone: c.tone || 'neutral', icon: c.i };
+      if (c.m) return { ...base, isText: true, text: c.m, font: 'var(--font-mono)', size: '12px', color: c.muted ? 'var(--ink-muted)' : 'var(--ink)', sub: c.s || '' };
+      if (c.who) return { ...base, isPerson: true, text: c.who, sub: c.s || '', tone: c.agent ? 'lime' : 'paper' };
+      if (c.pct != null) return { ...base, isProgress: true, value: c.pct, vl: c.l || (c.pct + '%'), tone: c.tone || 'lime' };
+      if (c.i) return { ...base, isIcon: true, icon: c.i, text: c.t || '', color: c.c || 'var(--ink)' };
+      if (c.chk != null) return { ...base, isCheck: true, checked: !!c.chk };
+      if (c.sw != null) return { ...base, isSwitch: true, checked: !!c.sw };
+      if (c.heat != null) { const t = TONE[c.tone || 'neutral'] || TONE.neutral; return { ...base, isHeat: true, text: c.heat, bg: t[0], fg: t[1] }; }
+      const s = String(c.t ?? '');
+      return { ...base, isText: true, text: s, sub: c.s || '', weight: c.b ? 600 : 'inherit', color: c.c || (negRe.test(s) ? 'var(--danger-text)' : (c.muted ? 'var(--ink-muted)' : 'var(--ink)')), font: c.mono ? 'var(--font-mono)' : 'var(--font-sans)', size: c.mono ? '12px' : '13px' };
+    };
+    const rows = (b.rows || []).map((r, i) => {
+      const o = Array.isArray(r) ? { c: r } : r;
+      if (o.group) return { isGroup: true, isRow: false, label: o.group, sub: o.sub || '' };
+      const tone = o.sel ? 'var(--lime-tint)' : o.hover ? 'var(--surface-raised)' : o.total ? 'var(--surface-strong)' : o.tone ? (TONE[o.tone] || TONE.neutral)[0] : 'transparent';
+      return { isGroup: false, isRow: true, selStr: o.sel ? 'true' : 'false', bg: tone, weight: o.total || o.strong ? 600 : 400, cells: (o.c || []).map((c, j) => cell(c, cols[j])) };
+    });
+    const gtc = b.gtc || cols.map((c) => c.w || 'minmax(110px, 1fr)').join(' ');
+    const fmtP = b.fmt || { pre: '', suf: '' };
+    const fmt = (v) => (fmtP.pre || '') + (Math.round(v * 100) / 100).toLocaleString('en-US') + (fmtP.suf || '');
+    const FIELD = (f) => {
+      const k = f.k || 'text';
+      const err = !!f.e;
+      const locked = k === 'locked';
+      const area = k === 'area';
+      const icon = { combo: 'chevron-down', date: 'calendar', search: 'search', locked: 'clock', money: null, file: 'paperclip' }[k] || null;
+      return {
+        l: f.l, v: f.v ?? '', span: f.span || 1, isSwitch: k === 'switch', isInput: k !== 'switch', on: !!f.on,
+        icon, pre: f.pre || '', h2: f.e || f.h || '', hColor: err ? 'var(--danger-text)' : 'var(--ink-muted)',
+        border: err ? 'var(--danger-text)' : locked ? 'var(--line)' : 'var(--line-strong)', bg: locked ? 'var(--surface-strong)' : 'var(--surface-raised)',
+        fg: 'var(--ink)', vColor: f.v ? (locked ? 'var(--ink-muted)' : 'var(--ink)') : 'var(--ink-subtle)', font: f.mono ? 'var(--font-mono)' : 'var(--font-sans)',
+        h: area ? '84px' : '40px', pad: area ? '10px 12px' : '0 12px', align: area ? 'flex-start' : 'center', ws: area ? 'normal' : 'nowrap'
+      };
+    };
+    const fields = (b.items && is.fields ? b.items : []).map((f) => ({ ...FIELD(f), v: f.v || f.ph || '' , vColor: f.v ? (f.k === 'locked' ? 'var(--ink-muted)' : 'var(--ink)') : 'var(--ink-subtle)' }));
+    const sel = (on) => ({ bg: on ? 'var(--lime)' : 'transparent', fg: on ? 'var(--on-lime)' : 'var(--ink)', border: on ? 'var(--lime)' : 'var(--line-strong)', pressed: on ? 'true' : 'false' });
+    const gcols = (b.cols || []).length || 1;
+    const grows = (is.gantt ? b.rows || [] : []).map((r) => ({
+      t: r.t, s: r.s || '',
+      bars: (r.bars || [r]).filter((x) => x.len).map((x) => { const t = TONE[x.tone || 'lime'] || TONE.lime; return { left: (x.from / gcols * 100) + '%', width: 'calc(' + (x.len / gcols * 100) + '% - 6px)', bg: t[0], fg: t[1], label: x.label || '' }; })
+    }));
+    const btn = (a) => ({ label: a.label || a.l, variant: a.variant || a.v || 'outline', icon: a.icon || a.i, iconEnd: a.iconEnd, size: a.size || 'md', block: !!a.block });
+    const card = (k) => ({ ...k, bg: k.lime ? 'var(--lime)' : k.sel ? 'var(--inverse)' : 'var(--surface-raised)', fg: k.lime ? 'var(--on-lime)' : k.sel ? 'var(--on-inverse)' : 'var(--ink)', border: k.lime || k.sel ? '0' : '1px solid var(--line)', disc: k.lime ? 'var(--inverse)' : k.sel ? 'var(--lime)' : 'var(--surface-strong)', discFg: k.lime ? 'var(--on-inverse)' : k.sel ? 'var(--on-lime)' : 'var(--ink)', btone: k.btone || 'neutral', i: k.i || 'grid' });
+    const pair = (p) => (Array.isArray(p) ? { label: p[0], value: p[1] } : p);
+    return {
+      b, is, yes: true,
+      label: b.title || b.type,
+      hasHead: !!b.title && !['hero'].includes(T), title: b.title || '', sub: b.sub || '', link: b.link || '',
+      pad: bare ? '0' : (b.pad || '20px'), cardBg: bare ? 'transparent' : (T === 'agent' ? 'var(--lime-tint)' : 'var(--surface)'), cardBorder: bare ? '0' : (T === 'agent' ? '1px solid var(--line)' : '1px solid var(--line)'), height: b.fill ? '100%' : 'auto',
+      kcols: (b.items || []).length || 4, chartH: b.h || 220, fmt,
+      chips: (b.chips || []).map((c) => ({ label: c[0], count: c[1], sel: !!c[2] })),
+      filters: (b.tools && b.tools.filters) || [], searchPh: (b.tools && b.tools.search) || 'Search…',
+      bulkActions: (b.bulkActions || []).map(btn),
+      tableBorder: bare || b.flush ? '0' : '1px solid var(--line)',
+      cols: cols.map((c) => ({ label: c.l, align: c.a || 'left', color: c.sort ? 'var(--ink)' : 'var(--ink-muted)' })),
+      rows, gtc, minW: b.minW || '0', maxH: b.maxH || 'none', rowH: b.rowH || '44px',
+      totals: b.totals ? b.totals.map(pair) : null, totalV: b.total ? b.total[1] : undefined, totalL: b.total ? b.total[0] : undefined,
+      tabItems: (b.items && is.tabs ? b.items : []).map((t, i) => (typeof t === 'string' ? { id: 't' + i, label: t } : { id: 't' + i, ...t })), tabValue: 't' + (b.value || 0),
+      fcols: b.colsN || 2, fields,
+      cardItems: (is.cards ? b.items || [] : []).map(card), cardMin: b.min || '220px', cardH: b.cardH || 'auto',
+      ganttLabelW: b.labelW || '220px', ganttHead: b.head || '', gcols, grows,
+      gridBg: 'repeating-linear-gradient(90deg, transparent 0, transparent calc(' + (100 / gcols) + '% - 1px), var(--line) calc(' + (100 / gcols) + '% - 1px), var(--line) ' + (100 / gcols) + '%)',
+      todayLeft: b.today != null ? (b.today / gcols * 100) + '%' : '',
+      msgs: (b.msgs || []).map((m) => (m.u ? { isUser: true, isAgent: false, text: m.u } : { isUser: false, isAgent: true, text: m.a, time: m.time || 'now', busy: !!m.busy, steps: m.steps ? m.steps.map((x) => (typeof x === 'string' ? { label: x, status: 'done' } : x)) : undefined, actions: m.actions ? m.actions.map((a) => ({ label: a.l || a.label, icon: a.i || a.icon, primary: a.v === 'primary' || !!a.primary })) : undefined })),
+      composerPh: (b.composer && b.composer.ph) || 'Ask or tell Tectonic what to do…', composerSug: (b.composer && b.composer.sug) || undefined, composerHint: (b.composer && b.composer.hint) || undefined,
+      statColor: b.tone === 'danger' ? 'var(--danger-text)' : b.tone === 'lime' ? 'var(--lime-text)' : 'var(--ink)',
+      kv: (b.items && is.kv ? b.items : []).map((p) => ({ k: p[0], v: p[1], color: negRe.test(String(p[1])) ? 'var(--danger-text)' : 'var(--ink)' })),
+      navItems: (is.nav ? b.items || [] : []).map((n) => ({ ...n, cur: n.on ? 'page' : undefined, bg: n.on ? 'var(--inverse)' : 'transparent', fg: n.on ? 'var(--on-inverse)' : 'var(--ink-muted)', weight: n.on ? 600 : 500 })),
+      choiceItems: (is.choices ? b.items || [] : []).map((q) => ({ q: q.q, opts: q.opts.map((o) => ({ l: o.l, rec: !!o.rec, ...sel(!!o.sel) })) })),
+      heroAlign: b.left ? 'flex-start' : 'center', heroText: b.left ? 'left' : 'center', heroSize: b.big ? 'clamp(40px, 5vw, 64px)' : 'clamp(30px, 3.4vw, 44px)',
+      inputIcon: (b.input && b.input.icon) || 'search', inputPh: (b.input && b.input.ph) || '', inputV: (b.input && b.input.v) || '',
+      heroActions: b.actions && is.hero ? b.actions.map(btn) : null,
+      actItems: (is.actions ? b.items || [] : []).map(btn), actJustify: b.justify || 'flex-start', agentActs: (is.agent ? b.actions || [] : []).map(btn), agentHasActs: !!(is.agent && b.actions && b.actions.length), agentWho: b.who || 'Tectonic agent', mascotSize: b.size || 72,
+      n16: 16, n18: 18, n20: 20, n24: 24, n56: 56
+    };
+  }
+}
+</script>
+</body>
+</html>

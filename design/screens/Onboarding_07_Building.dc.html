@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Building your system</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  shell: 'bare', bare: B('Building…', 84), maxW: '960px',
+  rows: [
+    [{ type: 'hero', mark: true, eyebrow: 'Building · about 2 minutes left', heroTitle: 'Setting up Indus Textiles', text: 'You can leave this page. We’ll send a WhatsApp when it’s ready.' }],
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'chat', msgs: [
+        { a: 'Working through your setup:', steps: [{ label: 'Created chart of accounts (Pakistani mill template)', status: 'done' }, { label: 'Added 4 warehouses and 3 shops', status: 'done' }, { label: 'Imported 1,284 products from your Excel', status: 'done' }, { label: 'Setting up 6 approval rules', status: 'running' }, { label: 'Connecting Meezan and HBL statements', status: 'todo' }, { label: 'Building 12 starter reports', status: 'todo' }], busy: true, time: 'now' }
+      ] },
+      [
+        { type: 'progress', title: 'Progress', items: [{ l: 'Finance', v: 100, max: 100, vl: 'Done', tone: 'positive' }, { l: 'Inventory', v: 100, max: 100, vl: 'Done', tone: 'positive' }, { l: 'Manufacturing', v: 70, max: 100, vl: '70%' }, { l: 'Purchasing', v: 60, max: 100, vl: '60%' }, { l: 'Sales & CRM', v: 40, max: 100, vl: '40%' }, { l: 'People', v: 10, max: 100, vl: 'Waiting' }, { l: 'Point of sale', v: 0, max: 100, vl: 'Waiting' }] },
+        { type: 'alert', tone: 'warning', alertTitle: '14 rows in your product list need a look', text: 'Missing units. They’re saved as drafts; fix them any time.' }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

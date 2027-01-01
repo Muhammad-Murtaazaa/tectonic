@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Follow-up questions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  shell: 'bare', bare: B('Step 4 of 5 · Tell the agent', 72), maxW: '960px',
+  rows: [
+    [{ type: 'hero', left: true, eyebrow: 'Step 4 of 5', heroTitle: '3 things to check before I build', text: 'Answer these and I’ll get the details right the first time.' }],
+    [{ type: 'choices', items: [
+      { q: 'How do you value cotton stock?', opts: [{ l: 'Average cost', sel: true, rec: true }, { l: 'First in, first out' }, { l: 'Not sure' }] },
+      { q: 'Do you track cotton by bale and lot?', opts: [{ l: 'Yes, by bale and lot', sel: true, rec: true }, { l: 'Only by weight' }] },
+      { q: 'Your shops: do they keep their own stock?', opts: [{ l: 'Yes, each shop has stock', sel: true }, { l: 'No, sent from the mill daily' }] }
+    ] }],
+    [{ type: 'alert', tone: 'agent', alertTitle: 'Why I’m asking', text: 'Most mills in Faisalabad use average cost and lot tracking for cotton. It also makes quality claims easier to trace later.' }],
+    [{ type: 'actions', items: [{ l: 'Skip, use the recommended answers' }, { l: 'Build my system', v: 'primary', i: 'spark', key: '↵' }], justify: 'space-between' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

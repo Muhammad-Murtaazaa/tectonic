@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inspection drawer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Manufacturing', item: 'Quality', crumb: 'F-KN-2611', user: 'Sana Mir',
+  head: { title: 'Quality', sub: 'Inspections, lab tests and rejections', actions: [{ l: 'New inspection', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'table', bare: true, chips: [['Waiting', '5', true], ['Passed', '142'], ['On hold', '2'], ['Rejected', '4']],
+      cols: [{ l: 'Lot', w: '140px' }, { l: 'Product', w: 'minmax(180px, 1.6fr)' }, { l: 'Test', w: '160px' }, { l: 'Status', w: '120px' }],
+      rows: [
+        { c: [{ m: 'F-KN-2611' }, 'Knit fabric 180 gsm', '4-point fabric', { p: 'In progress', tone: 'caution' }], sel: true },
+        [{ m: 'F-CV-2611' }, 'Canvas 12 oz', '4-point fabric', { p: 'Waiting', tone: 'neutral' }],
+        [{ m: 'Y-30C-2612' }, '30s combed yarn', 'HVI + CSP', { p: 'Waiting', tone: 'neutral' }],
+        [{ m: 'RM-ML-2611' }, 'Raw cotton grade 3', 'Moisture + trash', { p: 'Waiting', tone: 'neutral' }]
+      ] }]
+  ],
+  drawer: { title: 'Inspect lot F-KN-2611', sub: 'Knit fabric 180 gsm · WO-2026-1180 · Karachi Knits · 14 of 62 rolls sampled', pill: ['In progress', 'caution'], w: 640,
+    blocks: [
+      { type: 'lines', bare: true, cols: [{ l: 'Check', w: 'minmax(150px, 1.6fr)' }, { l: 'Spec', a: 'right', w: '110px' }, { l: 'Result', a: 'right', w: '100px' }, { l: '', w: '100px' }], rows: [
+        ['GSM', '180 ± 5', { t: '182', b: true }, { p: 'Pass', tone: 'positive' }],
+        ['Width (open)', '72 in ± 1', { t: '71.5 in', b: true }, { p: 'Pass', tone: 'positive' }],
+        ['Shrinkage · length', 'under 5%', { t: '5.6%', b: true }, { p: 'Fail', tone: 'danger' }],
+        ['Shade vs approved', 'ΔE under 1', { t: '0.7', b: true }, { p: 'Pass', tone: 'positive' }],
+        ['Defect points / 100 m²', 'under 20', { t: '16.4', b: true }, { p: 'Pass', tone: 'positive' }]
+      ] },
+      { type: 'alert', tone: 'warning', alertTitle: 'Shrinkage over spec', text: 'Lot can be re-compacted on the stenter (about 3 hours). Customer limit in the contract is 5%.' },
+      { type: 'fields', bare: true, colsN: 2, items: [
+        { l: 'Decision', v: 'Hold · rework on stenter', k: 'combo' }, { l: 'Rework order', v: 'Create WO-2026-1195', k: 'combo' },
+        { l: 'Photos', v: '3 photos attached', k: 'file', span: 2 }, { l: 'Notes', v: 'Re-test 4 rolls after compacting.', k: 'area', span: 2 }
+      ] }
+    ],
+    note: 'Customer gets the certificate when the lot passes', actions: [{ l: 'Save draft', key: '⌘S' }, { l: 'Submit result', v: 'primary', i: 'check', key: '⌘↵' }] }
+} };
+  }
+}
+</script>
+</body>
+</html>

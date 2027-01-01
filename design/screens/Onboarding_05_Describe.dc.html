@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Describe your business</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  shell: 'bare', bare: B('Step 4 of 5 · Tell the agent', 66), maxW: '960px',
+  rows: [
+    [{ type: 'hero', left: true, eyebrow: 'Step 4 of 5', heroTitle: 'Tell Tectonic how you work', text: 'Talk or type, in English or Urdu. The agent sets up your products, warehouses, approval rules and reports from what you say.' }],
+    [{ type: 'chat', msgs: [
+      { u: 'We buy raw cotton from ginners in Multan and Sindh, spin 20s to 40s yarn, weave denim and towels, and sell to exporters and our 3 shops. Purchases over 5 lakh need my approval. We pay workers on the 1st, mostly by bank, some cash.' },
+      { a: 'Got it. Here is what I’ll set up:', steps: ['Products: raw cotton (by grade), yarn 20s–40s, denim, towels', 'Warehouses: raw cotton godown, yarn store, fabric store, 3 shops', 'Approval: purchases over PKR 500,000 go to you', 'Payroll on the 1st, bank transfer with a cash list'], time: 'now' }
+    ], composer: { ph: 'Keep talking, or press the mic…', sug: ['We also do job work for other mills', 'Our year ends in June', 'Import my product list'], hint: 'Hold space to talk' } }],
+    [{ type: 'actions', items: [{ l: 'Back', i: 'arrow-left' }, { l: 'That’s it, build it', v: 'primary', i: 'spark', key: '↵' }], justify: 'space-between' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

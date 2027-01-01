@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask a question</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Reports', item: 'Ask a question', user: 'Kamran Sheikh',
+  head: { title: 'Ask a question', sub: 'Plain-language questions about your data · answers show where each number comes from', actions: [{ l: 'History', i: 'clock' }, { l: 'New chat', v: 'primary', i: 'plus' }] },
+  rows: [
+    { cols: 'minmax(0, 1fr) minmax(0, 1.1fr)', blocks: [
+      { type: 'chat', title: 'Conversation', msgs: [
+        { u: 'Which customers are paying us slower this year than last year?' },
+        { a: 'Four customers are paying slower. Northwind Traders moved the most: 38 days on average last year, 61 days this year, with PKR 18.4M now overdue.', steps: ['Read 1,412 invoices and 1,288 receipts, Jul 2025 – Oct 2026', 'Compared days to pay by customer, FY 2025–26 vs FY 2026–27', 'Left out customers with fewer than 5 invoices'], time: '10:42' },
+        { u: 'Show it as a chart and draft a reminder to Northwind.' },
+        { a: 'Chart is on the right. Reminder drafted in English and Urdu, with the 6 overdue invoices attached.', actions: [{ l: 'Open draft', i: 'mail' }, { l: 'Pin chart to dashboard', v: 'primary', i: 'grid' }], time: '10:43' }
+      ], composer: { ph: 'Ask about sales, stock, cash, people…', sug: ['Break down by month', 'What is overdue over 90 days?', 'Compare with suppliers'], hint: 'Answers use live data you have access to' } },
+      [
+        { type: 'bar', chartTitle: 'Average days to pay', chartSub: 'FY 2025–26 vs FY 2026–27 so far', labels: ['Northwind', 'Lumen Labs', 'Halcyon', 'Karachi Knits', 'Ravi Denim', 'Dhaka Mills'], series: [{ name: 'Last year', values: [38, 41, 44, 33, 29, 47] }, { name: 'This year', values: [61, 55, 52, 39, 27, 45] }], fmt: { pre: '', suf: ' d' }, h: 260 },
+        { type: 'table', title: 'Detail', cols: [{ l: 'Customer', w: 'minmax(140px, 1.6fr)' }, { l: 'Last year', a: 'right', w: '90px' }, { l: 'This year', a: 'right', w: '90px' }, { l: 'Overdue', a: 'right', w: '120px' }], rows: [
+          ['Northwind Traders', '38 d', { t: '61 d', c: 'var(--danger-text)', b: true }, 'PKR 18.4M'],
+          ['Lumen Labs', '41 d', { t: '55 d', c: 'var(--warning-text)', b: true }, 'USD 22,600'],
+          ['Halcyon Home', '44 d', { t: '52 d', c: 'var(--warning-text)', b: true }, 'USD 8,100'],
+          ['Karachi Knits', '33 d', { t: '39 d', c: 'var(--warning-text)', b: true }, 'PKR 2.1M']
+        ] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

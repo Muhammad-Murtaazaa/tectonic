@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>People dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const P = { heat: 'P', tone: 'positive' }, L = { heat: 'L', tone: 'caution' }, A = { heat: 'A', tone: 'danger' }, O = { heat: '·', tone: 'none' }, T = { heat: 'Late', tone: 'warning' }, HD = { heat: '½', tone: 'tint' };
+    return { cfg: {
+  module: 'People', item: 'Dashboard', user: 'Nadia Khan',
+  head: { title: 'People', sub: '1,248 employees · 3 units, head office and 3 outlets', tabs: ['Month', 'Quarter', 'Year'], actions: [{ l: 'Add employee', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'agent', who: "Tectonic agent · 06:00 briefing", agentTitle: "November payroll can run 2 days early", text: "Attendance is clean apart from 9 missing punches. 14 new joiners still need bank details; I sent each of them a WhatsApp form.", actions: [{ l: "See who’s missing", v: 'primary', i: 'users' }] }],
+    [{ type: 'kpis', items: [
+      { label: 'Headcount', value: '1,248', icon: 'users', delta: '+22', tone: 'positive', dir: 'up', caption: 'this month', trend: [1180, 1192, 1201, 1208, 1215, 1222, 1226, 1230, 1238, 1241, 1226, 1248], color: 'var(--chart-1)' },
+      { label: 'Present today', value: '94.1%', icon: 'check-circle', caption: '1,174 of 1,248' },
+      { label: 'Payroll · Oct · PKR', value: '78.6M', icon: 'wallet', caption: 'paid 1 Nov' },
+      { label: 'Turnover · 12 months', value: '11.4%', icon: 'arrow-left', delta: '-2.1 pts', tone: 'positive', dir: 'down', caption: 'mostly weaving' }
+    ] }],
+    { cols: 'minmax(0, 3fr) minmax(0, 2fr)', blocks: [
+      { type: 'bar', chartTitle: 'Attendance this week', chartSub: 'Share of staff present by unit', labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], series: [{ name: 'Spinning', values: [96, 95, 0, 0, 0, 0] }, { name: 'Weaving', values: [92, 91, 0, 0, 0, 0] }, { name: 'Finishing', values: [94, 96, 0, 0, 0, 0] }], fmt: { pre: '', suf: '%' }, h: 220 },
+      { type: 'breakdown', chartTitle: 'Where people work', total: '1,248 people', items: [{ label: 'Spinning', value: 412 }, { label: 'Weaving', value: 386 }, { label: 'Finishing', value: 214 }, { label: 'Outlets', value: 64 }, { label: 'Office & support', value: 172 }], fmt: { pre: '', suf: '' } }
+    ] },
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'list', title: 'Waiting for you', items: [
+        { i: 'calendar', t: '9 leave requests', s: '3 for next week overlap in weaving shift B', p: 'Review', tone: 'caution' },
+        { i: 'wallet', t: 'November payroll opens on 25 Nov', s: '14 new joiners need bank details', p: '14 missing', tone: 'warning' },
+        { i: 'file', t: '6 contracts end in December', s: 'Seasonal staff, finishing unit', p: 'Decide', tone: 'neutral' },
+        { i: 'spark', t: '41 overtime hours look unusual', s: 'Agent · same 3 badges punched in for each other', p: 'Check', tone: 'lime' }
+      ] },
+      { type: 'feed', title: 'This week', items: [
+        { who: 'Zainab Akhtar', action: 'joined as', target: 'Quality inspector', time: 'Mon 2 Nov', icon: 'user' },
+        { who: 'Imran Butt', action: 'completed', target: '5 years', time: 'Sun 1 Nov', icon: 'check-circle' },
+        { who: 'Tectonic agent', action: 'filed EOBI and PESSI returns for', target: 'October', time: 'Sun 1 Nov', agent: true },
+        { who: 'Nadia Khan', action: 'posted a job:', target: 'Loom fitter (3)', time: 'Fri 30 Oct', icon: 'briefcase' }
+      ] }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

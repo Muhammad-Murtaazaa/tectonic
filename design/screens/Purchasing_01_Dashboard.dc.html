@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Purchasing dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Purchasing', item: 'Dashboard', user: 'Bilal Ahmed',
+      head: { title: 'Purchasing overview', sub: 'October 2026 · 38 suppliers active · PKR', tabs: ['Month', 'Quarter', 'Year'], actions: [{ l: 'New requisition', i: 'file' }, { l: 'New purchase order', v: 'primary', i: 'plus', key: 'N' }] },
+      rows: [
+    [{ type: 'agent', who: "Tectonic agent · 06:00 briefing", agentTitle: "Cotton is up 7% since July. Lock in a price?", text: "Spot is PKR 18,900 per maund and still rising. Multan Ginners will hold PKR 43,200 per bale for 2,400 bales until Friday.", actions: [{ l: "Not now" }, { l: "Review offer", v: 'primary', i: 'arrow-up-right' }] }],
+        [{ type: 'kpis', items: [
+          { label: 'Spend · Oct · PKR', value: '82.4M', icon: 'wallet', delta: '+7%', tone: 'warning', dir: 'up', caption: 'vs Sep', trend: [61, 66, 72, 70, 68, 74, 77, 73, 76, 78, 77, 82], color: 'var(--chart-2)' },
+          { label: 'Open purchase orders · PKR', value: '64.1M', icon: 'file', caption: '23 orders' },
+          { label: 'On-time delivery', value: '88%', icon: 'truck', delta: '+3 pts', tone: 'positive', dir: 'up', caption: 'last 90 days' },
+          { label: 'Waiting for approval', value: '6', icon: 'clock', caption: 'PKR 14.2M' }
+        ] }],
+        { cols: 'minmax(0, 3fr) minmax(0, 2fr)', blocks: [
+          { type: 'bar', chartTitle: 'Monthly spend vs budget', chartSub: 'PKR millions · FY 2026–27', labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], series: [{ name: 'Spend', values: [71.2, 68.4, 77.0, 82.4, 0, 0] }, { name: 'Budget', values: [74, 74, 76, 78, 80, 80] }], fmt: { pre: '', suf: 'M' }, h: 220 },
+          { type: 'breakdown', chartTitle: 'Spend by category · Oct', total: 'PKR 82.4M', items: [{ label: 'Raw cotton', value: 52.6 }, { label: 'Polyester', value: 10.3 }, { label: 'Packing', value: 6.1 }, { label: 'Spares', value: 5.8 }, { label: 'Utilities & services', value: 7.6 }], fmt: { pre: 'PKR ', suf: 'M' } }
+        ] },
+        { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+          { type: 'table', title: 'Top suppliers', link: 'All suppliers', cols: [{ l: 'Supplier', w: 'minmax(160px, 2fr)' }, { l: 'Spend · YTD', a: 'right', w: '130px' }, { l: 'On time', w: '140px' }], rows: [
+            [{ t: 'Multan Ginners', s: 'Raw cotton' }, 'PKR 214.8M', { pct: 92 }],
+            [{ t: 'Saeed Textile Spares', s: 'Spares, polyester' }, 'PKR 41.6M', { pct: 74, tone: 'warning' }],
+            [{ t: 'Fazal Packaging', s: 'Cones, cartons' }, 'PKR 22.9M', { pct: 96 }],
+            [{ t: 'Chenab Logistics', s: 'Freight' }, 'PKR 9.4M', { pct: 89 }]
+          ] },
+          { type: 'list', title: 'Needs attention', items: [
+            { i: 'clock', t: 'PO-2026-0218 · Saeed Textile Spares is 5 days late', s: 'Ring travellers · production short on 2 frames', amt: 'PKR 216,000', p: 'Late', tone: 'danger' },
+            { i: 'alert', t: 'Bill FB-7741 doesn’t match the receipt', s: '3-way match: billed 1,200 bales, received 1,180', amt: 'PKR 864,000', p: 'Mismatch', tone: 'warning' },
+            { i: 'check-circle', t: '6 requisitions waiting for your approval', s: 'Oldest from 28 Oct', amt: 'PKR 14.2M', p: 'Approve', tone: 'caution' },
+            { i: 'spark', t: '3 purchase orders drafted from reorder suggestions', s: 'Agent · today 06:00', amt: 'PKR 63.8M', p: 'Review', tone: 'lime' }
+          ] }
+        ] }
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

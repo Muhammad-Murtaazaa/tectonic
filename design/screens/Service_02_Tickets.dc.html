@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticket inbox</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Service desk', item: 'Tickets', user: 'Faisal Anwar',
+  head: { title: 'Tickets', sub: '47 open · sorted by SLA', actions: [{ l: 'Views', i: 'sliders' }, { l: 'New ticket', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'table', bare: true, chips: [['Mine', '11', true], ['Unassigned', '6'], ['All open', '47'], ['Waiting on customer', '9'], ['Solved', '565']], tools: { search: 'Ticket, customer, order…', filters: ['Type: All', 'Priority: All'] },
+      cols: [{ l: 'Ticket', w: '100px' }, { l: 'Subject', w: 'minmax(240px, 2.2fr)' }, { l: 'Customer', w: 'minmax(150px, 1.2fr)' }, { l: 'Channel', w: '100px' }, { l: 'Priority', w: '100px' }, { l: 'SLA', w: '90px' }, { l: 'Status', w: '130px' }],
+      rows: [
+        { c: [{ m: 'TK-8841' }, { t: 'Shade variation in 3 rolls of denim', s: 'INV-2026-0388 · photos attached' }, 'Ravi Denim Exports', 'WhatsApp', { p: 'High', tone: 'danger' }, { t: '3 h', c: 'var(--danger-text)', b: true }, { p: 'Open', tone: 'caution' }], sel: true },
+        [{ m: 'TK-8852' }, { t: 'Card terminal offline at register 1', s: 'HBL terminal · error 05' }, 'Liberty outlet', 'Phone', { p: 'High', tone: 'danger' }, { t: '5 h', c: 'var(--warning-text)' }, { p: 'Open', tone: 'caution' }],
+        [{ m: 'TK-8856' }, { t: 'Short delivery: 40 cartons missing', s: 'DN-2026-1120 · Rotterdam' }, 'Halcyon Home', 'Email', { p: 'Normal', tone: 'neutral' }, '9 h', { p: 'Investigating', tone: 'neutral' }],
+        [{ m: 'TK-8858' }, { t: 'Need revised invoice with HS codes', s: 'For customs at Chittagong' }, 'Dhaka Mills', 'Email', { p: 'Normal', tone: 'neutral' }, '1 d', { p: 'Agent drafted', tone: 'lime', i: 'spark' }],
+        [{ m: 'TK-8860' }, { t: 'When will order SO-0431 ship?', s: 'Asked twice this week' }, 'Northwind Traders', 'Portal', { p: 'Low', tone: 'neutral' }, '2 d', { p: 'Agent replied', tone: 'positive' }],
+        [{ m: 'TK-8861' }, { t: 'Payroll login not working', s: 'Internal · IT' }, 'Zainab Akhtar', 'Chat', { p: 'Low', tone: 'neutral' }, '2 d', { p: 'Open', tone: 'caution' }]
+      ], foot: 'Showing 1–11 of 11' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

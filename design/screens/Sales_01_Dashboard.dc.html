@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Dashboard',
+      head: { title: 'Sales overview', sub: 'October 2026 · all sales teams · PKR', tabs: ['Month', 'Quarter', 'Year'], actions: [{ l: 'Export', i: 'download' }, { l: 'New quote', v: 'primary', i: 'plus', key: 'N' }], tip: { text: 'New quote', key: 'N' } },
+      rows: [
+    [{ type: 'agent', who: "Tectonic agent · 06:00 briefing", agentTitle: "Northwind Traders is paying 23 days slower than last year", text: "PKR 18.4M is overdue across 6 invoices. I drafted a polite reminder in English and Urdu with the invoices attached.", actions: [{ l: "Call first", i: 'phone' }, { l: "Review reminder", v: 'primary', i: 'mail' }] }],
+        [{ type: 'kpis', items: [
+          { label: 'Revenue · Oct · PKR', value: '126.4M', icon: 'receipt', delta: '+6.0%', tone: 'positive', dir: 'up', caption: 'vs Sep', trend: [98, 105, 92, 102, 110, 115, 109, 113, 117, 114, 119, 126] },
+          { label: 'Pipeline · PKR', value: '342.8M', icon: 'kanban', delta: '+12%', tone: 'positive', dir: 'up', caption: '64 open deals', trend: [240, 255, 262, 270, 281, 290, 302, 310, 318, 325, 336, 343], color: 'var(--chart-2)' },
+          { label: 'Win rate', value: '31%', icon: 'check-circle', delta: '−2 pts', tone: 'warning', dir: 'down', caption: 'last 90 days' },
+          { label: 'Overdue · PKR', value: '11.7M', icon: 'clock', delta: '+9%', tone: 'danger', dir: 'up', caption: '9 invoices' }
+        ] }],
+        { cols: 'minmax(0, 3fr) minmax(0, 2fr)', blocks: [
+          { type: 'bar', chartTitle: 'Revenue by month', chartSub: 'PKR millions · target 120M', labels: ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'], series: [{ name: 'Export', values: [62, 66, 70, 68, 72, 78] }, { name: 'Local', values: [47, 47, 47, 46, 47, 48] }], stacked: true, target: 120, targetLabel: 'Target', fmt: { pre: '', suf: 'M' }, h: 240 },
+          { type: 'breakdown', chartTitle: 'Pipeline by stage', total: 'PKR 342.8M', items: [{ label: 'Qualified', value: 96.4 }, { label: 'Proposal', value: 118.2 }, { label: 'Negotiation', value: 84.7 }, { label: 'Verbal yes', value: 43.5 }], fmt: { pre: 'PKR ', suf: 'M' } }
+        ] },
+        { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+          { type: 'table', title: 'Top deals closing this month', link: 'Open pipeline', cols: [{ l: 'Deal' }, { l: 'Customer' }, { l: 'Value', a: 'right', w: '150px' }, { l: 'Stage', w: '130px' }], rows: [
+            [{ t: 'Denim yarn · FY27 contract', s: 'Owner Sana Mir' }, 'Ravi Denim Exports', 'PKR 48,000,000', { p: 'Negotiation', tone: 'caution' }],
+            [{ t: 'Ring-spun 30s · 400 t', s: 'Owner Bilal Ahmed' }, 'Northwind Traders (US)', 'USD 182,000', { p: 'Proposal', tone: 'neutral' }],
+            [{ t: 'Greige fabric · Q1', s: 'Owner Sana Mir' }, 'Lumen Labs', 'PKR 22,500,000', { p: 'Verbal yes', tone: 'positive' }],
+            [{ t: 'Towel yarn trial', s: 'Owner Usman Tariq' }, 'Halcyon Home', 'PKR 6,800,000', { p: 'Qualified', tone: 'neutral' }]
+          ] },
+          { type: 'list', title: 'Needs attention', link: 'View all', items: [
+            { i: 'clock', t: 'INV-2026-0117 · Lumen Labs is 34 days overdue', s: 'Reminder sent twice · last 28 Oct', amt: 'USD 7,240.00', p: 'Overdue', tone: 'warning' },
+            { i: 'alert', t: 'Ravi Denim credit limit 92% used', s: 'Limit PKR 60M · open orders PKR 55.2M', amt: '', p: 'Review', tone: 'caution' },
+            { i: 'spark', t: '3 quotes the agent drafted from enquiries', s: 'WhatsApp and email · today', amt: 'PKR 14.2M', p: 'Ready', tone: 'lime' },
+            { i: 'users', t: '5 leads with no follow-up for 7 days', s: 'Assigned to Bilal Ahmed', amt: '', p: 'Stale', tone: 'neutral' }
+          ] }
+        ] }
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

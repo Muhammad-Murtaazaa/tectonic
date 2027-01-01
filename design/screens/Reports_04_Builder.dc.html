@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report builder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Reports', item: 'Builder', crumb: 'New report', user: 'Ayesha Raza',
+  head: { title: 'Untitled report', sub: 'Drag fields in, or describe what you want', actions: [{ l: 'Describe it', i: 'spark' }, { l: 'Save', key: '⌘S' }, { l: 'Save and share', v: 'primary', i: 'send' }] },
+  rows: [
+    { cols: '260px minmax(0, 1fr) 300px', blocks: [
+      [
+        { type: 'nav', title: 'Data', items: [{ i: 'cart', l: 'Sales invoices', on: true }, { i: 'users', l: 'Customers' }, { i: 'box', l: 'Products' }, { i: 'receipt', l: 'Payments' }, { i: 'building', l: 'Outlets' }] },
+        { type: 'list', title: 'Fields', items: [{ i: 'calendar', t: 'Invoice date' }, { i: 'user', t: 'Customer' }, { i: 'tag', t: 'Product group' }, { i: 'wallet', t: 'Amount (PKR)' }, { i: 'globe', t: 'Country' }, { i: 'user', t: 'Salesperson' }] }
+      ],
+      [
+        { type: 'bar', chartTitle: 'Sales by product group and quarter', chartSub: 'PKR millions · FY 2025–26 and FY 2026–27', labels: ['Q1 FY26', 'Q2 FY26', 'Q3 FY26', 'Q4 FY26', 'Q1 FY27'], series: [{ name: 'Yarn', values: [212, 228, 219, 240, 251] }, { name: 'Fabric', values: [148, 155, 162, 171, 184] }, { name: 'Home textiles', values: [62, 71, 66, 74, 81] }], stacked: true, fmt: { pre: '', suf: 'M' }, h: 260 },
+        { type: 'table', title: 'Preview', sub: 'First 5 of 15 rows', cols: [{ l: 'Quarter', w: '110px' }, { l: 'Product group', w: 'minmax(140px, 1.4fr)' }, { l: 'Invoices', a: 'right', w: '90px' }, { l: 'Sales · PKR', a: 'right', w: '150px' }], rows: [
+          ['Q1 FY27', 'Yarn', '318', '251,400,000'], ['Q1 FY27', 'Fabric', '204', '184,100,000'], ['Q1 FY27', 'Home textiles', '96', '81,200,000'], ['Q4 FY26', 'Yarn', '301', '240,300,000'], ['Q4 FY26', 'Fabric', '197', '171,000,000']
+        ] }
+      ],
+      [
+        { type: 'fields', title: 'Setup', colsN: 1, items: [
+          { l: 'Rows', v: 'Invoice date · by quarter', k: 'combo' }, { l: 'Group by', v: 'Product group', k: 'combo' },
+          { l: 'Value', v: 'Sum of Amount (PKR)', k: 'combo' }, { l: 'Filter', v: 'Status is Posted', k: 'combo' },
+          { l: 'Chart', v: 'Stacked bars', k: 'combo' }, { l: 'Who can see it', v: 'Finance and management', k: 'combo' }
+        ] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

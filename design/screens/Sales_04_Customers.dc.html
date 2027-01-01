@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Customers',
+      head: { title: 'Customers', sub: '286 customers · PKR 214.7M receivable', actions: [{ l: 'Import', i: 'paperclip' }, { l: 'Export', i: 'download' }, { l: 'New customer', v: 'primary', i: 'plus', key: 'N' }], tip: { text: 'New customer', key: 'N' } },
+      rows: [
+        [{ type: 'table', bare: true, chips: [['All', '286', true], ['Export', '64'], ['Local', '222'], ['Over 30 days', '9'], ['Credit hold', '3']], tools: { search: 'Name, city, phone, NTN…', filters: ['Owner: All', 'City: All'] }, bulk: '3 selected', bulkActions: [{ l: 'Send statement', i: 'mail' }, { l: 'Assign owner', i: 'user' }, { l: 'Export', i: 'download' }],
+          cols: [{ l: '', w: '44px' }, { l: 'Customer', w: 'minmax(240px, 2fr)', sort: true }, { l: 'Type', w: '100px' }, { l: 'Balance due', a: 'right', w: '170px' }, { l: 'Credit used', w: '180px' }, { l: 'Last order', w: '120px' }, { l: 'Owner', w: '150px' }, { l: 'Status', w: '130px' }],
+          rows: [
+            { c: [{ chk: true }, { who: 'Ravi Denim Exports', s: 'Lahore · NTN 4211983-7' }, 'Local', 'PKR 48,410,000', { pct: 92, tone: 'warning' }, '29 Oct', 'Sana Mir', { p: 'Review', tone: 'caution' }], sel: true },
+            { c: [{ chk: true }, { who: 'Northwind Traders', s: 'New Jersey, USA' }, 'Export', 'USD 18,600.00', { pct: 41 }, '29 Oct', 'Bilal Ahmed', { p: 'Active', tone: 'positive' }], sel: true },
+            { c: [{ chk: true }, { who: 'Lumen Labs', s: 'Karachi' }, 'Local', 'USD 7,240.00', { pct: 58 }, '23 Oct', 'Bilal Ahmed', { p: 'Overdue', tone: 'warning' }], sel: true },
+            [{ chk: false }, { who: 'Halcyon Home', s: 'Karachi' }, 'Local', 'PKR 2,180,000', { pct: 22 }, '18 Oct', 'Usman Tariq', { p: 'Active', tone: 'positive' }],
+            { c: [{ chk: false }, { who: 'Karachi Knits', s: 'Karachi · SITE' }, 'Local', '(PKR 120,000)', { pct: 0, l: 'Credit 120k' }, '2 Oct', 'Bilal Ahmed', { p: 'Credit note', tone: 'neutral' }], hover: true },
+            [{ chk: false }, { who: 'Dhaka Mills Ltd', s: 'Dhaka, Bangladesh' }, 'Export', 'USD 0.00', { pct: 0, l: '0%' }, '—', 'Sana Mir', { p: 'Prospect', tone: 'neutral' }],
+            [{ chk: false }, { who: 'Sialkot Sports', s: 'Sialkot' }, 'Local', 'PKR 1,920,000', { pct: 31 }, '11 Oct', 'Usman Tariq', { p: 'Active', tone: 'positive' }],
+            [{ chk: false }, { who: 'Faisal Fabrics', s: 'Faisalabad' }, 'Local', 'PKR 19,600,000', { pct: 100, tone: 'danger', l: '104%' }, '29 Oct', 'Bilal Ahmed', { p: 'Credit hold', tone: 'danger' }]
+          ], foot: 'Showing 1–25 of 286' }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

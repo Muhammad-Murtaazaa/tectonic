@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Purchase orders</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Purchasing', item: 'Purchase orders', user: 'Bilal Ahmed',
+      head: { title: 'Purchase orders', sub: '23 open · PKR 64.1M to receive', actions: [{ l: 'Export', i: 'download' }, { l: 'New purchase order', v: 'primary', i: 'plus', key: 'N' }], tip: { text: 'New purchase order', key: 'N' } },
+      rows: [
+        [{ type: 'table', bare: true, chips: [['Drafts', '3'], ['To approve', '2'], ['Open', '23', true], ['Late', '2'], ['Closed', '312']], tools: { search: 'PO number, supplier, item…', filters: ['Supplier: All', 'Buyer: All'] },
+          cols: [{ l: 'PO', w: '140px' }, { l: 'Supplier', w: 'minmax(200px, 1.6fr)' }, { l: 'Ordered', w: '100px' }, { l: 'Expected', w: '100px', sort: true }, { l: 'Received', w: '170px' }, { l: 'Amount', a: 'right', w: '150px' }, { l: 'Status', w: '130px' }],
+          rows: [
+            [{ m: 'PO-2026-0218' }, { t: 'Saeed Textile Spares', s: 'Ring travellers 2/0' }, '20 Oct', '27 Oct', { pct: 0, l: '0 of 30 boxes', tone: 'danger' }, 'PKR 108,000', { p: '5 days late', tone: 'danger' }],
+            [{ m: 'PO-2026-0224' }, { t: 'Multan Ginners', s: 'Raw cotton grade 3' }, '24 Oct', '2 Nov', { pct: 49, l: '600 of 1,220 bales' }, 'PKR 52,704,000', { p: 'Part received', tone: 'caution' }],
+            [{ m: 'PO-2026-0226' }, { t: 'Fazal Packaging', s: 'Paper cones, cartons' }, '26 Oct', '3 Nov', { pct: 0, l: 'Dispatched' }, 'PKR 1,480,000', { p: 'In transit', tone: 'neutral' }],
+            [{ m: 'PO-2026-0227' }, { t: 'Saeed Textile Spares', s: 'Polyester staple 1.4D' }, '27 Oct', '17 Nov', { pct: 0, l: 'Confirmed' }, 'PKR 10,263,000', { p: 'Confirmed', tone: 'neutral' }],
+            { c: [{ m: 'PO-2026-0229' }, { t: 'Chenab Logistics', s: 'Freight · November' }, '30 Oct', '30 Nov', { pct: 0, l: 'Service' }, 'PKR 940,000', { p: 'To approve', tone: 'caution' }], hover: true },
+            [{ m: 'PO-2026-0230' }, { t: 'Multan Ginners', s: 'Agent draft · from reorder' }, '1 Nov', '10 Nov', { pct: 0, l: 'Not sent' }, 'PKR 51,840,000', { p: 'Draft', tone: 'lime', i: 'spark' }],
+            [{ m: 'PO-2026-0216' }, { t: 'K-Electric', s: 'Electricity · Karachi depot' }, '18 Oct', '18 Oct', { pct: 100, l: 'Done' }, 'PKR 412,300', { p: 'Billed', tone: 'positive' }]
+          ], foot: 'Showing 1–23 of 23 open' }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

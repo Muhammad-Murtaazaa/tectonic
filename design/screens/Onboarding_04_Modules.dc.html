@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recommended modules</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  shell: 'bare', bare: B('Step 3 of 5 · Modules', 52), maxW: '960px',
+  rows: [
+    [{ type: 'hero', left: true, eyebrow: 'Step 3 of 5', heroTitle: 'Here’s what we recommend for a textile mill', text: 'Based on your answers. Everything is switched on for a 14-day trial; keep what you use.' }],
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'toggles', title: 'Recommended', items: [
+        { i: 'wallet', t: 'Finance', s: 'Ledger, banks, FBR tax', on: true, tag: 'Essential', tagTone: 'neutral' },
+        { i: 'box', t: 'Inventory', s: 'Cotton, yarn, fabric, spares', on: true },
+        { i: 'factory', t: 'Manufacturing', s: 'Work orders, BOMs, quality', on: true, tag: 'For mills', tagTone: 'lime' },
+        { i: 'truck', t: 'Purchasing', s: 'Cotton buying, RFQs', on: true },
+        { i: 'trend-up', t: 'Sales & CRM', s: 'Export and local orders', on: true },
+        { i: 'users', t: 'People', s: 'Attendance, payroll, EOBI', on: true }
+      ] },
+      [
+        { type: 'toggles', title: 'Also useful', items: [
+          { i: 'cart', t: 'Point of sale', s: 'You said you have shops', on: true },
+          { i: 'kanban', t: 'Projects', s: 'Customer ranges, capex', on: false },
+          { i: 'headset', t: 'Service desk', s: 'Quality claims', on: false }
+        ] },
+        { type: 'alert', tone: 'agent', alertTitle: 'Plan: Enterprise trial', text: 'Manufacturing is in Enterprise. After 14 days you can move to Business (PKR 12,999 / month) if you don’t need it.' }
+      ]
+    ] },
+    [{ type: 'actions', items: [{ l: 'Back', i: 'arrow-left' }, { l: 'Continue with 7 modules', v: 'primary', i: 'arrow-up-right', iconEnd: true, key: '↵' }], justify: 'space-between' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

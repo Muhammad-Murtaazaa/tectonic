@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customer record</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Customers', crumb: 'Ravi Denim Exports',
+      head: { back: 'Customers', title: 'Ravi Denim Exports', sub: 'Customer since 2019 · Lahore · owner Sana Mir', tabs: ['Overview', 'Orders', 'Invoices', 'Contacts', 'Notes'], actions: [{ l: 'Statement', i: 'file' }, { l: 'New order', v: 'primary', i: 'plus' }] },
+      rows: [
+        [{ type: 'kpis', items: [
+          { label: 'Revenue · 12 months · PKR', value: '214.6M', icon: 'receipt', delta: '+18%', tone: 'positive', dir: 'up', caption: 'vs last year', trend: [12, 15, 14, 18, 16, 19, 17, 20, 18, 21, 22, 24] },
+          { label: 'Open orders · PKR', value: '55.2M', icon: 'box', caption: '3 orders · 410 t' },
+          { label: 'Balance due · PKR', value: '48.4M', icon: 'wallet', caption: 'None overdue' },
+          { label: 'Average days to pay', value: '41', icon: 'clock', delta: '−3 days', tone: 'positive', dir: 'down', caption: 'terms 45 days' }
+        ] }],
+        { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+          [
+            { type: 'table', title: 'Recent invoices', link: 'All invoices', cols: [{ l: 'Invoice', w: '130px' }, { l: 'Date', w: '70px' }, { l: 'Due', w: '70px' }, { l: 'Amount', a: 'right', w: 'minmax(130px, 1fr)' }, { l: 'Paid', a: 'right', w: 'minmax(130px, 1fr)' }, { l: 'Status', w: '110px' }], rows: [
+              [{ m: 'INV-2026-0121' }, '29 Oct', '13 Dec', 'PKR 14,200,000', 'PKR 0', { p: 'Sent', tone: 'neutral' }],
+              [{ m: 'INV-2026-0101' }, '3 Oct', '17 Nov', 'PKR 14,200,000', 'PKR 6,200,000', { p: 'Part paid', tone: 'caution' }],
+              [{ m: 'INV-2026-0088' }, '12 Sep', '27 Oct', 'PKR 22,400,000', 'PKR 22,400,000', { p: 'Paid', tone: 'positive' }],
+              [{ m: 'CN-2026-0014' }, '8 Sep', '—', '(PKR 410,000)', '—', { p: 'Credit note', tone: 'neutral' }],
+              [{ m: 'INV-2026-0071' }, '20 Aug', '4 Oct', 'PKR 18,000,000', 'PKR 18,000,000', { p: 'Paid', tone: 'positive' }]
+            ] },
+            { type: 'bar', chartTitle: 'Monthly purchases', chartSub: 'PKR millions · last 12 months', labels: ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'], series: [{ name: 'Revenue', values: [12, 15, 14, 18, 16, 19, 17, 20, 18, 21, 22, 24] }], fmt: { pre: '', suf: 'M' }, h: 200, highlight: 11 }
+          ],
+          [
+            { type: 'kv', title: 'Details', items: [['Contact', 'Imran Qureshi'], ['Email', 'imran@ravidenim.pk'], ['Phone', '+92 42 3577 1200'], ['NTN', '4211983-7'], ['Sales tax reg.', '03-04-5205-123-82'], ['Price list', 'Export-linked · Q4'], ['Terms', '45 days'], ['Credit limit', 'PKR 60,000,000']] },
+            { type: 'alert', tone: 'agent', alertTitle: 'Buying pattern', text: 'Orders peak 6 weeks before the spring denim season. Expect the next large order around 10 Dec.' },
+            { type: 'feed', title: 'Timeline', items: [
+              { who: 'Tectonic agent', action: 'sent statement for', target: 'October', time: '1 Nov, 08:00', agent: true },
+              { who: 'Sana Mir', action: 'moved deal to', target: 'Negotiation', time: '14 Oct, 15:20', icon: 'kanban' },
+              { who: 'Ayesha Raza', action: 'raised credit limit to', target: 'PKR 60M', time: '2 Sep, 10:05', icon: 'wallet' }
+            ] }
+          ]
+        ] }
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

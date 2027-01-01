@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App sidebar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="Main navigation" style="flex: 0 0 248px; width: 248px; min-height: 1000px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 16px 12px; background: var(--surface); border-right: 1px solid var(--line); color: var(--ink); font-family: var(--font-sans);">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 0 4px 0 6px; height: 40px;">
+    <img src="/_blob/e602a0aa23f900de16f1b95d650ae841" alt="" style="width: 32px; height: 32px; border-radius: 8px; display: block;">
+    <span style="flex: 1; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em;">Tectonic</span>
+    <x-import component-from-global-scope="Tectonic.IconButton" icon="chevron-left" label="Collapse sidebar ([)" title="Collapse sidebar  [" variant="ghost" size="sm"></x-import>
+  </div>
+  <a href="#" style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 8px 0 6px; border-radius: 9999px; background: var(--surface-strong); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 20px; font-weight: 500;">
+    <x-import component-from-global-scope="Tectonic.AgentMark" size="{{n28}}"></x-import>
+    <span style="flex: 1;">Ask Tectonic</span>
+    <kbd style="font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--ink-muted);">⌘J</kbd>
+  </a>
+  <div style="display: flex; flex-direction: column; gap: 1px;">
+    <span style="padding: 0 10px 6px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-subtle);">Modules</span>
+    <sc-for list="{{modules}}" as="m" hint-placeholder-count="12">
+      <div style="display: flex; flex-direction: column; gap: 1px;">
+        <a href="#" aria-expanded="{{m.openStr}}" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 10px; color: {{m.fg}}; text-decoration: none; font-size: 14px; line-height: 20px; font-weight: {{m.weight}};">
+          <x-import component-from-global-scope="Tectonic.Icon" name="{{m.icon}}" size="{{n18}}"></x-import>
+          <span style="flex: 1;">{{m.name}}</span>
+          <span style="color: var(--ink-subtle); display: inline-flex;"><x-import component-from-global-scope="Tectonic.Icon" name="{{m.chev}}" size="{{n14}}"></x-import></span>
+        </a>
+        <sc-if value="{{m.open}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 1px; padding: 2px 0 6px 28px;">
+            <sc-for list="{{m.items}}" as="it" hint-placeholder-count="5">
+              <a href="#" aria-current="{{it.cur}}" style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px; border-radius: 9999px; background: {{it.bg}}; color: {{it.fg}}; text-decoration: none; font-size: 13px; line-height: 18px; font-weight: {{it.weight}};">
+                <span style="width: 6px; height: 6px; border-radius: 9999px; background: {{it.dot}};"></span>
+                <span style="flex: 1;">{{it.label}}</span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </div>
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 1px; padding-top: 12px; border-top: 1px solid var(--line);">
+    <a href="#" style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 10px; color: var(--ink-muted); text-decoration: none; font-size: 14px; line-height: 20px;"><x-import component-from-global-scope="Tectonic.Icon" name="workflow" size="{{n18}}"></x-import><span>Build a module</span></a>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"module":{"editor":"enum","options":["Sales & CRM","Point of sale","Inventory","Purchasing","Manufacturing","Finance","People","Projects","Service desk","Reports","Settings"],"default":"Sales & CRM"},"item":{"editor":"text","default":"Dashboard"},"$preview":{"width":248,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mod = this.props.module ?? 'Sales & CRM';
+    const item = this.props.item ?? 'Dashboard';
+    const M = [
+      ['Sales & CRM', 'trend-up', ['Dashboard', 'Pipeline', 'Customers', 'Quotes & orders', 'Invoices']],
+      ['Point of sale', 'cart', ['Register', 'Orders', 'Shifts']],
+      ['Inventory', 'box', ['Dashboard', 'Products', 'Stock levels', 'Movements', 'Counts', 'Reorder']],
+      ['Purchasing', 'truck', ['Dashboard', 'Requisitions', 'RFQs', 'Purchase orders', 'Receipts', 'Bills', 'Suppliers']],
+      ['Manufacturing', 'factory', ['Dashboard', 'Work orders', 'Bills of materials', 'Planning', 'Quality', 'Maintenance']],
+      ['Finance', 'calculator', ['Dashboard', 'Chart of accounts', 'Journal entries', 'Trial balance', 'Period close']],
+      ['People', 'users', ['Dashboard', 'Directory', 'Attendance', 'Leave', 'Payroll', 'Recruiting']],
+      ['Projects', 'kanban', ['Portfolio', 'Tasks', 'Timeline', 'Timesheets', 'Billing']],
+      ['Service desk', 'headset', ['Dashboard', 'Tickets', 'Field visits', 'Assets', 'Knowledge base']],
+      ['Reports', 'chart', ['Catalogue', 'Ask a question', 'Builder', 'Scheduled']],
+      ['Settings', 'settings', ['Company', 'Users & roles', 'Branding', 'Modules', 'Integrations', 'Audit log', 'Billing']]
+    ];
+    const modules = M.map(([name, icon, items]) => {
+      const open = name === mod;
+      return {
+        name, icon, open, openStr: open ? 'true' : 'false', chev: open ? 'chevron-down' : 'chevron-right',
+        fg: open ? 'var(--ink)' : 'var(--ink-muted)', weight: open ? 600 : 500,
+        items: items.map((label) => {
+          const on = open && label === item;
+          return { label, cur: on ? 'page' : undefined, bg: on ? 'var(--inverse)' : 'transparent', fg: on ? 'var(--on-inverse)' : 'var(--ink-muted)', dot: on ? 'var(--lime)' : 'var(--line-strong)', weight: on ? 600 : 400 };
+        })
+      };
+    });
+    return { modules, n14: 14, n18: 18, n28: 28 };
+  }
+}
+</script>
+</body>
+</html>

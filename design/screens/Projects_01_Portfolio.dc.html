@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project portfolio</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Projects', item: 'Portfolio', user: 'Kamran Sheikh',
+  head: { title: 'Projects', sub: '9 active · PKR 486M approved budget · FY 2026–27', tabs: ['Cards', 'List'], actions: [{ l: 'Templates', i: 'layers' }, { l: 'New project', v: 'primary', i: 'plus', key: 'N' }] },
+  rows: [
+    [{ type: 'agent', who: "Tectonic agent · 06:00 briefing", agentTitle: "The effluent upgrade will finish PKR 7.2M over budget", text: "Civil works ran 6 weeks long. Moving the membrane order into the January quarter keeps this year’s capex inside PKR 486M.", actions: [{ l: "Show the numbers", v: 'primary', i: 'chart' }] }],
+    [{ type: 'kpis', items: [
+      { label: 'On track', value: '6 of 9', icon: 'check-circle', caption: '2 at risk, 1 late' },
+      { label: 'Budget used · PKR', value: '212M', icon: 'wallet', caption: '44% of 486M' },
+      { label: 'Billable · not invoiced', value: 'PKR 7.4M', icon: 'receipt', caption: '2 milestones done' },
+      { label: 'Hours this month', value: '3,920', icon: 'clock', caption: '61 people' }
+    ] }],
+    [{ type: 'table', bare: true, chips: [['Active', '9', true], ['Planning', '3'], ['Done', '14']], tools: { search: 'Project, owner, customer…', filters: ['Type: All'] },
+      cols: [{ l: 'Project', w: 'minmax(220px, 2fr)' }, { l: 'Type', w: '120px' }, { l: 'Owner', w: '160px' }, { l: 'Progress', w: '150px' }, { l: 'Budget used', w: '150px' }, { l: 'Finish', w: '90px' }, { l: 'Health', w: '110px' }],
+      rows: [
+        [{ t: 'Solar plant · 2.4 MW rooftop', s: 'Spinning unit 2 · with Zonergy' }, 'Capex', { who: 'Usman Tariq' }, { pct: 62 }, { pct: 58, l: 'PKR 174M of 300M' }, 'Feb 2027', { p: 'On track', tone: 'positive' }],
+        [{ t: 'Halcyon Home · spring 2027 range', s: 'Private label · 14 SKUs' }, 'Customer', { who: 'Sana Mir' }, { pct: 45 }, { pct: 51, l: 'PKR 9.2M of 18M' }, 'Jan 2027', { p: 'At risk', tone: 'warning' }],
+        [{ t: 'Air-jet weaving shed expansion', s: '48 Toyota JAT 910 looms' }, 'Capex', { who: 'Rashid Ali' }, { pct: 18 }, { pct: 12, l: 'PKR 14M of 120M' }, 'Jun 2027', { p: 'On track', tone: 'positive' }],
+        [{ t: 'Tectonic rollout · phase 2', s: 'Manufacturing + People modules' }, 'Internal', { who: 'Ayesha Raza' }, { pct: 70 }, { pct: 64, l: 'PKR 2.6M of 4M' }, 'Dec 2026', { p: 'On track', tone: 'positive' }],
+        [{ t: 'Effluent treatment upgrade', s: 'PEQS compliance · Punjab EPA' }, 'Compliance', { who: 'Rashid Ali' }, { pct: 34 }, { pct: 49, l: 'PKR 19.6M of 40M' }, 'Mar 2027', { p: 'Over budget', tone: 'danger' }],
+        [{ t: 'Better Cotton certification', s: 'Audit in January' }, 'Compliance', { who: 'Sana Mir' }, { pct: 55 }, { pct: 40, l: 'PKR 1.6M of 4M' }, 'Jan 2027', { p: 'At risk', tone: 'warning' }]
+      ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

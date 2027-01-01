@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Projects', item: 'Timeline', user: 'Kamran Sheikh',
+  head: { title: 'Timeline', sub: 'All active projects · Oct 2026 – Jun 2027', tabs: ['Month', 'Quarter'], actions: [{ l: 'Export', i: 'download' }, { l: 'Add milestone', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'gantt', head: 'Project', labelW: '260px', cols: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], today: 1.1, rows: [
+      { t: 'Solar plant · 2.4 MW', s: 'Usman Tariq', bars: [{ from: 0, len: 2.2, tone: 'lime', label: 'Panels + inverters' }, { from: 2.2, len: 1.6, tone: 'neutral', label: 'Net metering' }, { from: 3.8, len: 0.9, tone: 'neutral', label: 'Handover' }] },
+      { t: 'Halcyon Home · spring range', s: 'Sana Mir', bars: [{ from: 0, len: 1.3, tone: 'warning', label: 'Samples · late' }, { from: 1.3, len: 1.5, tone: 'neutral', label: 'Bulk production' }, { from: 2.8, len: 0.9, tone: 'neutral', label: 'Ship' }] },
+      { t: 'Air-jet weaving shed', s: 'Rashid Ali', bars: [{ from: 0, len: 2.5, tone: 'lime', label: 'Civil works' }, { from: 2.5, len: 3, tone: 'neutral', label: 'Loom install (48)' }, { from: 5.5, len: 3, tone: 'neutral', label: 'Trial run' }] },
+      { t: 'Tectonic rollout · phase 2', s: 'Ayesha Raza', bars: [{ from: 0, len: 1.4, tone: 'lime', label: 'Manufacturing' }, { from: 1.4, len: 1.2, tone: 'neutral', label: 'People + payroll' }] },
+      { t: 'Effluent treatment upgrade', s: 'Rashid Ali', bars: [{ from: 0, len: 3.2, tone: 'danger', label: 'Build · over budget' }, { from: 3.2, len: 2.4, tone: 'neutral', label: 'Commission + EPA test' }] },
+      { t: 'Better Cotton certification', s: 'Sana Mir', bars: [{ from: 0, len: 2.8, tone: 'caution', label: 'Farm records' }, { from: 3.1, len: 0.5, tone: 'neutral', label: 'Audit' }] },
+      { t: 'Export fair · Heimtextil', s: 'Sana Mir', bars: [{ from: 2.3, len: 1.4, tone: 'neutral', label: 'Prepare' }, { from: 3.4, len: 0.3, tone: 'lime', label: 'Fair' }] }
+    ] }],
+    { cols: 'repeat(3, minmax(0, 1fr))', blocks: [
+      { type: 'list', title: 'Milestones this month', items: [{ i: 'check-circle', t: 'Lab dips approved', s: 'Halcyon Home · 6 Nov', p: 'Late', tone: 'warning' }, { i: 'calendar', t: 'Roof block D done', s: 'Solar · 20 Nov' }] },
+      { type: 'list', title: 'Dependencies', items: [{ i: 'workflow', t: 'Loom install waits for shed roof', s: 'Weaving shed · Dec' }, { i: 'workflow', t: 'Payroll go-live needs bank file test', s: 'Tectonic rollout · Nov' }] },
+      { type: 'alert', tone: 'agent', alertTitle: 'Rashid Ali is on 3 projects in December', text: 'Weaving shed, effluent plant and daily shift B. Consider moving effluent site checks to Imran Butt.' }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

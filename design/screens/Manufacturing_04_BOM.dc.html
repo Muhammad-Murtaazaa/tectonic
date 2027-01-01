@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bill of materials</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Manufacturing', item: 'Bills of materials', crumb: 'BOM-DEN-10OZ', user: 'Kamran Sheikh',
+  head: { back: 'Bills of materials', title: 'Denim 10 oz indigo · per 1,000 m', sub: 'BOM-DEN-10OZ · version 3 · active since 1 Sep 2026 · 2 work orders use it', tabs: ['Materials', 'Routing', 'Costing', 'Versions'], actions: [{ l: 'Compare versions', i: 'layers' }, { l: 'New version', v: 'primary', i: 'plus' }] },
+  rows: [
+    { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+      { type: 'lines', title: 'Structure', sub: 'Expand a sub-assembly to see what it is made from', cols: [{ l: 'Component', w: 'minmax(220px, 2fr)' }, { l: 'Qty', a: 'right', w: '110px' }, { l: 'Waste', a: 'right', w: '80px' }, { l: 'Unit cost', a: 'right', w: '110px' }, { l: 'Cost · PKR', a: 'right', w: '120px' }], rows: [
+        { group: 'Denim 10 oz indigo · 1,000 m', sub: 'Finished good' },
+        [{ t: '▾  Warp beam, indigo 10s', s: 'Sub-assembly · made in-house' }, '1 beam', '—', '—', '198,400'],
+        [{ t: '      Yarn 10s OE indigo', s: 'Made from cotton grade 3 + indigo dye' }, '285 kg', '2.0%', '620 / kg', '180,250'],
+        [{ t: '      Sizing chemicals', s: 'Starch, PVA, wax' }, '17 kg', '—', '480 / kg', '8,160'],
+        [{ t: '      Warping + sizing labour', s: '0.6 h' }, '0.6 h', '—', '16,650 / h', '9,990'],
+        [{ t: '▸  Yarn 12s OE ecru (weft)', s: 'Sub-assembly · made in-house' }, '230 kg', '2.5%', '570 / kg', '134,400'],
+        [{ t: 'Weaving · rapier', s: 'Operation' }, '2.6 h', '—', '18,200 / h', '47,320'],
+        [{ t: 'Finishing · desize, singe, mercerise', s: 'Operation' }, '1,000 m', '1.5%', '22 / m', '22,330'],
+        [{ t: 'Packing · rolls + polybag', s: 'Fazal Packaging' }, '10 rolls', '—', '310 / roll', '3,100']
+      ], totals: [['Overheads (power, gas) · 18%', 'PKR 72,770']], total: ['Standard cost per 1,000 m', 'PKR 478,320'] },
+      [
+        { type: 'stat', statLabel: 'Cost per metre', value: 'PKR 478', statSub: 'Selling at PKR 610 · margin 21.6%', tone: 'positive' },
+        { type: 'breakdown', chartTitle: 'Where the cost goes', total: 'PKR 478,320', items: [{ label: 'Yarn', value: 314650 }, { label: 'Overheads', value: 72770 }, { label: 'Labour', value: 57310 }, { label: 'Finishing', value: 22330 }, { label: 'Other', value: 11260 }], fmt: { pre: 'PKR ', suf: '' } },
+        { type: 'alert', tone: 'agent', alertTitle: 'Cotton is up 7% since this BOM was costed', text: 'Re-costing at today’s price adds PKR 14 per metre. Update the standard cost?' }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

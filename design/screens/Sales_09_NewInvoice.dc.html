@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New invoice drawer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Invoices',
+      head: { title: 'Invoices', sub: 'PKR 214.7M outstanding · PKR 11.7M overdue', actions: [{ l: 'Send reminders', i: 'send' }, { l: 'New invoice', v: 'primary', i: 'plus' }] },
+      rows: [
+        [{ type: 'table', bare: true, chips: [['All', '1,042'], ['Sent', '103', true], ['Overdue', '9']],
+          cols: [{ l: 'Invoice', w: '150px' }, { l: 'Customer', w: 'minmax(200px, 1.6fr)' }, { l: 'Due', w: '100px' }, { l: 'Amount', a: 'right', w: '160px' }, { l: 'Status', w: '140px' }],
+          rows: [
+            [{ m: 'INV-2026-0117' }, 'Lumen Labs', '23 Oct', 'USD 7,240.00', { p: '9 days late', tone: 'danger' }],
+            [{ m: 'INV-2026-0109' }, 'Northwind Traders', '11 Nov', 'USD 21,000.00', { p: 'Sent', tone: 'neutral' }],
+            [{ m: 'INV-2026-0118' }, 'Northwind Traders', '28 Nov', 'USD 18,600.00', { p: 'Viewed', tone: 'caution' }],
+            [{ m: 'INV-2026-0121' }, 'Ravi Denim Exports', '13 Dec', 'PKR 14,200,000', { p: 'Sent', tone: 'neutral' }],
+            [{ m: 'INV-2026-0101' }, 'Ravi Denim Exports', '17 Nov', 'PKR 14,200,000', { p: 'Part paid', tone: 'caution' }]
+          ] }]
+      ],
+      drawer: { title: 'New invoice', sub: 'INV-2026-0122 · draft · autosaved 10:42', pill: ['Draft', 'neutral'], w: 640,
+        blocks: [
+          { type: 'alert', tone: 'agent', alertTitle: 'Filled from SO-2026-0410', text: '60 t delivered on 28 Oct (DN-2026-0388). Rate locked at USD 310 per tonne.' },
+          { type: 'fields', bare: true, colsN: 2, items: [
+            { l: 'Customer', v: 'Northwind Traders', k: 'combo' }, { l: 'Sales order', v: 'SO-2026-0410', k: 'combo', mono: true },
+            { l: 'Invoice date', v: '1 Nov 2026', k: 'date' }, { l: 'Due date', v: '1 Dec 2026', k: 'date', h: 'Terms: 30 days' },
+            { l: 'Currency', v: 'USD · rate 278.40', k: 'combo' }, { l: 'Tax', v: 'Zero-rated export', k: 'combo' }
+          ] },
+          { type: 'lines', bare: true, cols: [{ l: 'Item', w: 'minmax(180px, 2fr)' }, { l: 'Qty', a: 'right', w: '80px' }, { l: 'Rate', a: 'right', w: '100px' }, { l: 'Amount', a: 'right', w: '120px' }], rows: [
+            [{ t: 'Ring-spun 30s', s: 'DN-2026-0388' }, '60 t', '310.00', '18,600.00'],
+            [{ t: 'Freight to Karachi port', s: 'Chenab Logistics' }, '1', '0.00', '0.00']
+          ], totals: [['Subtotal', 'USD 18,600.00'], ['Tax', 'USD 0.00']], total: ['Total', 'USD 18,600.00'] },
+          { type: 'fields', bare: true, colsN: 1, items: [{ l: 'Send by', v: 'Email + WhatsApp · accounts@northwind.com', k: 'combo' }] }
+        ],
+        note: 'Posts to 1200 Accounts receivable', actions: [{ l: 'Save draft', key: '⌘S' }, { l: 'Send invoice', v: 'primary', i: 'send', key: '⌘↵' }] }
+    } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project billing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Projects', item: 'Billing', user: 'Ayesha Raza',
+  head: { title: 'Project billing', sub: 'Milestones and time that can be invoiced', actions: [{ l: 'Rates', i: 'settings' }, { l: 'Create invoices', v: 'primary', i: 'receipt' }] },
+  rows: [
+    [{ type: 'kpis', items: [
+      { label: 'Ready to invoice', value: 'PKR 7.4M', icon: 'receipt', caption: '2 milestones' },
+      { label: 'Invoiced this FY', value: 'PKR 41.2M', icon: 'check-circle', caption: '9 invoices' },
+      { label: 'Still to bill', value: 'PKR 74.6M', icon: 'clock', caption: 'on signed contracts' }
+    ] }],
+    [{ type: 'table', title: 'Milestones', chips: [['Ready', '2', true], ['Upcoming', '6'], ['Invoiced', '9']], cols: [{ l: '', w: '44px' }, { l: 'Milestone', w: 'minmax(220px, 2fr)' }, { l: 'Project', w: 'minmax(160px, 1.3fr)' }, { l: 'Customer', w: '150px' }, { l: 'Done on', w: '90px' }, { l: 'Amount', a: 'right', w: '150px' }, { l: 'Status', w: '120px' }], rows: [
+      { c: [{ chk: true }, { t: 'Pre-production samples approved', s: '30% of PO · USD 123,840' }, 'Spring 2027 range', 'Halcyon Home', '2 Nov', 'PKR 34,798,000', { p: 'Ready', tone: 'lime' }], sel: true },
+      { c: [{ chk: true }, { t: 'Design package delivered', s: 'Fixed fee' }, 'Uniform fabric', 'Sialkot Sports', '30 Oct', 'PKR 1,850,000', { p: 'Ready', tone: 'lime' }], sel: true },
+      [{ chk: false }, { t: 'Bulk shipment · lot 1', s: '50% of PO' }, 'Spring 2027 range', 'Halcyon Home', '—', 'PKR 57,996,000', { p: '20 Jan', tone: 'neutral' }],
+      [{ chk: false }, { t: 'Final balance', s: '20% after arrival' }, 'Spring 2027 range', 'Halcyon Home', '—', 'PKR 23,198,000', { p: 'Feb', tone: 'neutral' }],
+      [{ chk: false }, { t: 'Deposit', s: '20% on order' }, 'Spring 2027 range', 'Halcyon Home', '2 Oct', 'PKR 23,198,000', { p: 'Paid', tone: 'positive' }]
+    ], bulk: '2 selected · PKR 36,648,000', bulkActions: [{ l: 'Create 2 invoices', v: 'primary', i: 'receipt' }] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

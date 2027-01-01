@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI module builder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  module: 'Settings', item: 'Modules', crumb: 'Build a module', user: 'Kamran Sheikh',
+  head: { back: 'Modules', title: 'Build a module', sub: 'Describe what you need · the agent builds screens, fields, rules and reports', actions: [{ l: 'Templates', i: 'layers' }, { l: 'Publish module', v: 'primary', i: 'check' }] },
+  rows: [
+    { cols: 'minmax(0, 1fr) minmax(0, 1.15fr)', blocks: [
+      { type: 'chat', title: 'Dye-house costing', msgs: [
+        { u: 'We send greige fabric to 3 outside dye houses. I want to track each lot sent, the recipe, the rate per kg, shrinkage when it comes back, and compare the dye houses.' },
+        { a: 'Built a draft. It links to your stock transfers and supplier bills so nothing is typed twice.', steps: ['Records: Dye lot, Recipe, Dye house rate card', 'Fields: lot, shade, kg sent, kg back, shrinkage %, rate, cost', 'Rule: flag shrinkage over 4% and bill over rate card', 'Report: cost per kg by dye house, monthly'], actions: [{ l: 'Change fields', i: 'edit' }, { l: 'Try with sample data', v: 'primary', i: 'spark' }], time: '11:04' }
+      ], composer: { ph: 'Ask for changes…', sug: ['Add a photo of the shade card', 'Who approves rates?', 'Show it on the mobile app'], hint: 'Only admins can publish' } },
+      [
+        { type: 'tabs', items: ['Preview', 'Fields', 'Rules', 'Permissions'], value: 'Preview' },
+        { type: 'table', title: 'Dye lots', sub: 'Preview with sample data', cols: [{ l: 'Lot', w: '84px' }, { l: 'Dye house', w: 'minmax(110px, 1fr)' }, { l: 'Shade', w: '96px' }, { l: 'Kg sent', a: 'right', w: '70px' }, { l: 'Shrink', a: 'right', w: '64px' }, { l: 'PKR/kg', a: 'right', w: '64px' }], rows: [
+          [{ m: 'DL-0412' }, 'Al-Rehman Dyeing', 'Navy', '2,400', '3.1%', '142'],
+          [{ m: 'DL-0413' }, 'Kohinoor Processing', 'Black', '1,800', { t: '4.6%', c: 'var(--warning-text)', b: true }, '138'],
+          [{ m: 'DL-0414' }, 'Al-Rehman Dyeing', 'Indigo', '3,100', '2.8%', '156'],
+          [{ m: 'DL-0415' }, 'Sitara Dyeing', 'Sky blue', '900', '3.4%', { t: '171', c: 'var(--warning-text)', b: true }]
+        ] },
+        { type: 'bar', chartTitle: 'Cost per kg by dye house', chartSub: 'Sample data · last 3 months', labels: ['Al-Rehman', 'Kohinoor', 'Sitara'], series: [{ name: 'PKR / kg', values: [149, 138, 166] }], fmt: { pre: 'PKR ', suf: '' }, h: 180 }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticket record</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Service desk', item: 'Tickets', crumb: 'TK-8841', user: 'Faisal Anwar',
+  head: { back: 'Tickets', title: 'TK-8841 · Shade variation in 3 rolls of denim', sub: 'Ravi Denim Exports · claim · opened today 08:12 on WhatsApp · SLA 3 h left', actions: [{ l: 'Merge', i: 'layers' }, { l: 'Assign', i: 'user' }, { l: 'Solve', v: 'primary', i: 'check', key: '⌘↵' }] },
+  rows: [
+    { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+      { type: 'chat', title: 'Conversation', msgs: [
+        { u: 'Assalam o alaikum. 3 rolls from invoice 0388 (lot D-2610) are lighter than the approved shade. Photos attached. We cut 2 already, 1 is on hold. Please advise urgently, our buyer inspects Friday.' },
+        { a: 'I checked lot D-2610 against the lab record. Rolls 14, 15 and 22 measured Delta E 1.6 to 1.9 at final inspection, above your 1.0 limit, but were packed with the passed rolls by mistake.', steps: ['Matched invoice INV-2026-0388 → WO-2026-1162 → lot D-2610', 'Read the 4-point inspection and shade report', 'Found 3 rolls marked “B shade” in the folding log'], time: '08:19' },
+        { a: 'Draft reply to Ravi Denim: apologise, replace the 3 rolls (300 m) from lot D-2611 by Thursday, credit note PKR 64,800 for the 2 cut rolls. Send?', actions: [{ l: 'Edit draft', i: 'edit' }, { l: 'Send reply', v: 'primary', i: 'send' }], time: '08:20' }
+      ], composer: { ph: 'Reply to Ravi Denim or ask Tectonic…', sug: ['Offer a discount instead', 'Check stock in D-2611', 'Loop in Sana Mir'], hint: 'Replies go out on WhatsApp' } },
+      [
+        { type: 'kv', title: 'Customer', link: 'Open', items: [['Contact', 'Asif Javed · buyer'], ['Account', 'Ravi Denim Exports'], ['Tier', 'Key account · PKR 48M / yr'], ['Open claims', '1 (this one)']] },
+        { type: 'kv', title: 'Linked', items: [['Invoice', 'INV-2026-0388'], ['Work order', 'WO-2026-1162'], ['Lot', 'D-2610 · 42 rolls'], ['Stock D-2611', '1,100 m available']] },
+        { type: 'fields', title: 'Ticket', colsN: 1, items: [{ l: 'Type', v: 'Quality claim', k: 'combo' }, { l: 'Assignee', v: 'Faisal Anwar', k: 'combo' }, { l: 'Root cause', v: 'Packing error · folding', k: 'combo' }] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard builder</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Reports', item: 'Builder', crumb: 'Management dashboard', user: 'Kamran Sheikh',
+  head: { title: 'Management dashboard', sub: 'Editing · drag tiles to arrange · 7 tiles', actions: [{ l: 'Add tile', i: 'plus' }, { l: 'Preview', i: 'grid' }, { l: 'Publish', v: 'primary', i: 'check' }] },
+  rows: [
+    [{ type: 'agent', who: "Tectonic agent · suggestion", agentTitle: "Add a tile for overdue receivables by customer?", text: "You asked about it 4 times this month. I can pin it as a bar chart that refreshes every morning.", actions: [{ l: "Add tile", v: 'primary', i: 'plus' }] }],
+    { cols: '240px minmax(0, 1fr)', blocks: [
+      [
+        { type: 'cards', title: 'Tiles', min: '200px', items: [{ i: 'chart', t: 'Number', s: 'One KPI with trend' }, { i: 'trend-up', t: 'Line chart' }, { i: 'grid', t: 'Bar chart' }, { i: 'layers', t: 'Breakdown' }, { i: 'file', t: 'Table' }, { i: 'spark', t: 'From a question', s: 'Pin any answer', lime: true }] }
+      ],
+      [
+        { type: 'kpis', items: [
+          { label: 'Revenue · Oct · PKR', value: '191.7M', icon: 'chart', delta: '+5%', tone: 'positive', dir: 'up', caption: 'vs Sep' },
+          { label: 'Cash · all banks · PKR', value: '86.2M', icon: 'wallet', caption: '+ USD 412k' },
+          { label: 'OEE · all lines', value: '78.4%', icon: 'factory', caption: 'today' },
+          { label: 'Overdue receivables', value: 'PKR 31.8M', icon: 'clock', tone: 'warning', caption: '14 customers' }
+        ] },
+        { type: 'line', title: 'Revenue vs last year', sub: 'Tile · line chart', chartTitle: 'Revenue', chartSub: 'PKR millions', labels: ['Jul', 'Aug', 'Sep', 'Oct'], series: [{ name: 'FY 2026–27', values: [169, 163, 182, 192] }, { name: 'FY 2025–26', values: [151, 149, 166, 171] }], fmt: { pre: '', suf: 'M' }, h: 200 },
+        { type: 'note', text: 'Drop a tile here' }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

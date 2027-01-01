@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recruiting</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const P = { heat: 'P', tone: 'positive' }, L = { heat: 'L', tone: 'caution' }, A = { heat: 'A', tone: 'danger' }, O = { heat: '·', tone: 'none' }, T = { heat: 'Late', tone: 'warning' }, HD = { heat: '½', tone: 'tint' };
+    return { cfg: {
+  module: 'People', item: 'Recruiting', user: 'Nadia Khan',
+  head: { title: 'Recruiting · Loom fitter (3 openings)', sub: 'Posted 30 Oct on Rozee.pk, Facebook and the gate notice board · 64 applicants', tabs: ['Board', 'List'], actions: [{ l: 'Share job link', i: 'send' }, { l: 'Add candidate', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'alert', tone: 'agent', alertTitle: 'Screened 64 applications', text: '18 have 3+ years on rapier or air-jet looms. 9 live within 10 km of the mill. Top matches are marked.' }],
+    [{ type: 'board', columns: [
+      { title: 'New', count: 38, dot: 'var(--chart-muted)', cards: [
+        { id: 'Rozee.pk', title: 'Waqas Ahmed', sub: 'Rapier looms 4 yrs · Crescent Textiles', pri: 'Top match', people: [{ name: 'Waqas Ahmed' }] },
+        { id: 'Walk-in', title: 'Sajid Mehmood', sub: 'Air-jet 2 yrs · Nishat Mills', people: [{ name: 'Sajid Mehmood' }] },
+        { id: 'Facebook', title: 'Kashif Ali', sub: 'Power looms 6 yrs', people: [{ name: 'Kashif Ali' }] }
+      ] },
+      { title: 'Phone screen', count: 11, dot: 'var(--chart-3)', cards: [
+        { id: 'Referral · Imran Butt', title: 'Adeel Raza', sub: 'Rapier 5 yrs · Sapphire', pri: 'Top match', due: 'Today 16:00', people: [{ name: 'Nadia Khan' }] },
+        { id: 'Rozee.pk', title: 'Hamid Nawaz', sub: 'Air-jet 3 yrs', due: 'Wed 4 Nov', people: [{ name: 'Nadia Khan' }] }
+      ] },
+      { title: 'Trade test', count: 6, dot: 'var(--lime)', cards: [
+        { id: 'Floor test · R-07', title: 'Shahbaz Khan', sub: 'Rapier 7 yrs · Masood Textile', prog: 80, progL: 'Score', progV: '8 / 10', due: 'Done', people: [{ name: 'Rashid Ali' }], active: true },
+        { id: 'Floor test · AJ-12', title: 'Umer Farooq', sub: 'Air-jet 4 yrs', due: 'Thu 5 Nov', people: [{ name: 'Rashid Ali' }] }
+      ] },
+      { title: 'Offer', count: 2, dot: 'var(--caution-fill)', cards: [
+        { id: 'PKR 68,000 / month', title: 'Javed Iqbal', sub: 'Rapier 9 yrs · Gul Ahmed', due: 'Reply by 6 Nov', people: [{ name: 'Nadia Khan' }] }
+      ] },
+      { title: 'Hired', count: 1, dot: 'var(--positive-fill)', cards: [
+        { id: 'Starts 9 Nov', title: 'Mudassar Hussain', sub: 'Loom fitter · shift B', prog: 60, progL: 'Onboarding', progV: '3 / 5', people: [{ name: 'Mudassar Hussain' }] }
+      ] }
+    ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

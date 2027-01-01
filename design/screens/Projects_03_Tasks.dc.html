@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tasks board</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Projects', item: 'Tasks', user: 'Sana Mir',
+  head: { title: 'Halcyon Home · spring 2027 range', sub: '14 SKUs · towels and bath robes · shipment 20 Jan', tabs: ['Board', 'List', 'Mine'], actions: [{ l: 'Filter', i: 'sliders' }, { l: 'Add task', v: 'primary', i: 'plus', key: 'T' }] },
+  rows: [
+    [{ type: 'board', columns: [
+      { title: 'To do', count: 9, dot: 'var(--chart-muted)', cards: [
+        { id: 'HH-41', title: 'Book sea freight to Rotterdam', sub: 'Chenab Logistics · 2 × 40 ft', due: '20 Dec', people: [{ name: 'Bilal Ahmed' }] },
+        { id: 'HH-39', title: 'Order woven labels', sub: '14 SKUs · 48,000 pcs', due: '15 Nov', people: [{ name: 'Bilal Ahmed' }] },
+        { id: 'HH-37', title: 'OEKO-TEX renewal', sub: 'Certificate expires 31 Dec', due: '30 Nov' }
+      ] },
+      { title: 'In progress', count: 5, dot: 'var(--lime)', cards: [
+        { id: 'HH-28', title: 'Lab dips · 6 colours', sub: 'Waiting for 2 approvals', pri: 'Blocking', prog: 66, progL: 'Approved', progV: '4 / 6', progT: 'warning', due: '6 Nov', overdue: true, people: [{ name: 'Sana Mir' }], active: true },
+        { id: 'HH-31', title: 'Pre-production samples', sub: 'Bath robe · 3 sizes', prog: 40, progL: 'Made', progV: '12 / 30', due: '12 Nov', people: [{ name: 'Rashid Ali' }] }
+      ] },
+      { title: 'Review', count: 3, dot: 'var(--caution-fill)', cards: [
+        { id: 'HH-22', title: 'Costing sheet v3', sub: 'Margin 18.4% at PKR 281 / USD', due: '5 Nov', people: [{ name: 'Ayesha Raza' }, { name: 'Kamran Sheikh' }] },
+        { id: 'HH-24', title: 'Packing artwork', sub: 'Belly bands + carton marks', due: '8 Nov', people: [{ name: 'Sana Mir' }] }
+      ] },
+      { title: 'Done', count: 18, dot: 'var(--positive-fill)', cards: [
+        { id: 'HH-12', title: 'Signed purchase order', sub: 'USD 412,800 · FOB Karachi', due: '2 Oct' },
+        { id: 'HH-15', title: 'Yarn booked', sub: '30s combed · 62,000 kg', due: '14 Oct' }
+      ] }
+    ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

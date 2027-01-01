@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quotes and orders</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Quotes & orders',
+      head: { title: 'Quotes & orders', sub: 'October 2026 · 42 open quotes · 128 orders', actions: [{ l: 'Export', i: 'download' }, { l: 'New quote', i: 'file' }, { l: 'New order', v: 'primary', i: 'plus', key: 'N' }] },
+      rows: [
+        [{ type: 'table', bare: true, chips: [['Quotes', '42'], ['Orders', '128', true], ['To deliver', '23'], ['To invoice', '17'], ['Cancelled', '4']], tools: { search: 'Order no., customer, item…', filters: ['Date: Oct 2026', 'Owner: All', 'Warehouse: All'] },
+          cols: [{ l: 'Order', w: '150px' }, { l: 'Customer', w: 'minmax(200px, 1.6fr)' }, { l: 'Date', w: '100px', sort: true }, { l: 'Items', w: 'minmax(180px, 1.4fr)' }, { l: 'Delivery', w: '170px' }, { l: 'Amount', a: 'right', w: '160px' }, { l: 'Status', w: '140px' }],
+          rows: [
+            [{ m: 'SO-2026-0412' }, 'Faisal Fabrics', '29 Oct', 'Open-end yarn · 120 t', { pct: 25, l: '30 of 120 t' }, 'PKR 19,600,000', { p: 'Delivering', tone: 'caution' }],
+            [{ m: 'SO-2026-0411' }, 'Ravi Denim Exports', '29 Oct', 'Denim Ne 10/1 · 100 t', { pct: 0, l: 'Ships 4 Nov' }, 'PKR 9,800,000', { p: 'Confirmed', tone: 'neutral' }],
+            [{ m: 'SO-2026-0410' }, 'Northwind Traders', '28 Oct', 'Ring-spun 30s · 60 t', { pct: 100, l: 'Delivered' }, 'USD 18,600.00', { p: 'To invoice', tone: 'lime' }],
+            [{ m: 'SO-2026-0409' }, 'Sialkot Sports', '27 Oct', 'Sewing thread · 2,400 cones', { pct: 100, l: 'Delivered' }, 'PKR 1,920,000', { p: 'Invoiced', tone: 'positive' }],
+            [{ m: 'SO-2026-0408' }, 'Lahore Weaves', '26 Oct', 'Combed cotton 40s · 45 t', { pct: 60, l: '27 of 45 t' }, 'PKR 5,310,000', { p: 'Delivering', tone: 'caution' }],
+            [{ m: 'SO-2026-0407' }, 'Halcyon Home', '25 Oct', 'Towel yarn sample · 2 t', { pct: 0, l: 'Waiting for stock' }, 'PKR 236,000', { p: 'Backorder', tone: 'warning' }],
+            [{ m: 'SO-2026-0405' }, 'Karachi Knits', '24 Oct', 'PC blend 30s · 12 t', '—', '(PKR 120,000)', { p: 'Cancelled', tone: 'danger' }],
+            [{ m: 'SO-2026-0404' }, 'Lumen Labs', '23 Oct', 'Greige fabric · 18,000 m', { pct: 100, l: 'Delivered' }, 'USD 7,240.00', { p: 'Invoiced', tone: 'positive' }]
+          ], foot: 'Showing 1–25 of 128' }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

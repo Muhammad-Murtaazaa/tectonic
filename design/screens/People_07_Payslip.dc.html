@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payslip</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const P = { heat: 'P', tone: 'positive' }, L = { heat: 'L', tone: 'caution' }, A = { heat: 'A', tone: 'danger' }, O = { heat: '·', tone: 'none' }, T = { heat: 'Late', tone: 'warning' }, HD = { heat: '½', tone: 'tint' };
+    return { cfg: {
+  module: 'People', item: 'Payroll', crumb: 'Payslip · Rashid Ali', user: 'Ayesha Raza', maxW: '1040px',
+  head: { back: 'Payroll · November 2026', title: 'Payslip · Rashid Ali', sub: 'WV-0211 · weaving supervisor · November 2026 · paid 1 Dec to Meezan ****4410', actions: [{ l: 'Send on WhatsApp', i: 'send' }, { l: 'Download PDF', v: 'primary', i: 'download' }] },
+  rows: [
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'lines', title: 'Earnings', cols: [{ l: 'Item', w: 'minmax(140px, 2fr)' }, { l: 'PKR', a: 'right', w: '120px' }], rows: [
+        ['Basic salary', '92,000'], ['House rent allowance', '41,400'], ['Utilities', '9,200'], ['Conveyance', '9,400'], ['Overtime · 22.5 h at 2×', '17,250'], ['Attendance bonus', '3,000']
+      ], total: ['Gross earnings', 'PKR 172,250'] },
+      { type: 'lines', title: 'Deductions', cols: [{ l: 'Item', w: 'minmax(140px, 2fr)' }, { l: 'PKR', a: 'right', w: '120px' }], rows: [
+        ['Income tax (salary slab)', '6,970'], ['EOBI · employee 1%', '370'], ['Provident fund · 8.33%', '7,664'], ['Advance repayment', '5,000'], ['Canteen', '1,840'], [' ', ' ']
+      ], total: ['Total deductions', 'PKR 21,844'] }
+    ] },
+    [{ type: 'stat', statLabel: 'Net pay', value: 'PKR 150,406', statSub: 'One hundred fifty thousand four hundred six rupees only', tone: 'positive' }],
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'kv', title: 'Year to date · FY 2026–27', items: [['Gross', 'PKR 832,400'], ['Tax withheld', 'PKR 34,850'], ['Provident fund (yours + company)', 'PKR 76,640']] },
+      { type: 'kv', title: 'Attendance · November', items: [['Days worked', '25 of 26'], ['Leave', '1 casual'], ['Late', '0'], ['Overtime', '22.5 h']] }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

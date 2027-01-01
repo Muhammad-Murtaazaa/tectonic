@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attendance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const P = { heat: 'P', tone: 'positive' }, L = { heat: 'L', tone: 'caution' }, A = { heat: 'A', tone: 'danger' }, O = { heat: '·', tone: 'none' }, T = { heat: 'Late', tone: 'warning' }, HD = { heat: '½', tone: 'tint' };
+    return { cfg: {
+  module: 'People', item: 'Attendance', user: 'Nadia Khan',
+  head: { title: 'Attendance', sub: 'Weaving · shift B · week 45 · from biometric machines at 4 gates', tabs: ['Week', 'Month'], actions: [{ l: 'Export', i: 'download' }, { l: 'Fix punches', v: 'primary', i: 'edit' }] },
+  rows: [
+    [{ type: 'kpis', items: [
+      { label: 'Present now', value: '381 / 412', icon: 'check-circle', caption: 'shift B' },
+      { label: 'Late arrivals · week', value: '27', icon: 'clock', tone: 'warning', caption: '6.5%' },
+      { label: 'Missing punches', value: '9', icon: 'alert', caption: 'need fixing' },
+      { label: 'Overtime · week', value: '412 h', icon: 'wallet', caption: 'PKR 286,000' }
+    ] }],
+    [{ type: 'table', title: 'Week 45', sub: 'P present · L leave · A absent · ½ half day', chips: [['All', '412', true], ['Exceptions', '31']], cols: [{ l: 'Employee', w: 'minmax(190px, 1.6fr)' }, { l: 'Mon 2', a: 'center' }, { l: 'Tue 3', a: 'center' }, { l: 'Wed 4', a: 'center' }, { l: 'Thu 5', a: 'center' }, { l: 'Fri 6', a: 'center' }, { l: 'Sat 7', a: 'center' }, { l: 'Hours', a: 'right', w: '80px' }, { l: 'OT', a: 'right', w: '70px' }], rows: [
+      [{ who: 'Rashid Ali', s: 'WV-0211 · supervisor' }, P, P, O, O, O, O, '20.5', '4.5'],
+      [{ who: 'Imran Butt', s: 'MN-0093 · fitter' }, P, P, O, O, O, O, '22.0', '6.0'],
+      [{ who: 'Shahid Khan', s: 'MN-0101 · fitter' }, P, T, O, O, O, O, '15.2', '0'],
+      [{ who: 'Muhammad Asif', s: 'WV-0388 · weaver' }, A, P, O, O, O, O, '8.0', '0'],
+      [{ who: 'Ghulam Abbas', s: 'WV-0391 · weaver' }, L, L, O, O, O, O, '0', '0'],
+      [{ who: 'Naveed Iqbal', s: 'WV-0402 · weaver' }, P, HD, O, O, O, O, '12.0', '0'],
+      [{ who: 'Tariq Mehmood', s: 'WV-0415 · weaver' }, P, P, O, O, O, O, '16.0', '0'],
+      [{ who: 'Arshad Hussain', s: 'WV-0420 · weaver' }, T, P, O, O, O, O, '15.4', '0']
+    ], foot: 'Showing 1–25 of 412' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

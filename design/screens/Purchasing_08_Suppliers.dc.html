@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suppliers</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Purchasing', item: 'Suppliers', user: 'Bilal Ahmed',
+      head: { title: 'Suppliers', sub: '138 suppliers · scored on price, quality and delivery', actions: [{ l: 'Import', i: 'paperclip' }, { l: 'New supplier', v: 'primary', i: 'plus', key: 'N' }] },
+      rows: [
+        [{ type: 'table', bare: true, chips: [['All', '138', true], ['Raw material', '12'], ['Packing', '9'], ['Spares', '41'], ['Services', '76'], ['Blocked', '2']], tools: { search: 'Supplier, NTN, city…', filters: ['Rating: Any'] },
+          cols: [{ l: 'Supplier', w: 'minmax(220px, 2fr)', sort: true }, { l: 'Category', w: '120px' }, { l: 'Spend · YTD', a: 'right', w: '140px' }, { l: 'Payable', a: 'right', w: '140px' }, { l: 'On time', w: '150px' }, { l: 'Quality', w: '150px' }, { l: 'Status', w: '120px' }],
+          rows: [
+            [{ who: 'Multan Ginners', s: 'Multan · NTN 3740129-6' }, 'Raw cotton', 'PKR 214.8M', 'PKR 51.8M', { pct: 92 }, { pct: 96, l: 'Trash 3.1%' }, { p: 'Preferred', tone: 'lime' }],
+            [{ who: 'Hamza Cotton Co.', s: 'Rahim Yar Khan' }, 'Raw cotton', 'PKR 88.1M', 'PKR 0', { pct: 81 }, { pct: 82, l: 'Trash 4.4%' }, { p: 'Active', tone: 'positive' }],
+            [{ who: 'Saeed Textile Spares', s: 'Faisalabad' }, 'Spares', 'PKR 41.6M', 'PKR 216,000', { pct: 74, tone: 'warning' }, { pct: 90 }, { p: 'Watch', tone: 'caution' }],
+            [{ who: 'Fazal Packaging', s: 'Faisalabad' }, 'Packing', 'PKR 22.9M', 'PKR 760,000', { pct: 96 }, { pct: 94 }, { p: 'Preferred', tone: 'lime' }],
+            [{ who: 'Chenab Logistics', s: 'Lahore' }, 'Freight', 'PKR 9.4M', 'PKR 988,000', { pct: 89 }, { pct: 91 }, { p: 'Active', tone: 'positive' }],
+            [{ who: 'Sindh Agro Ginning', s: 'Sanghar' }, 'Raw cotton', 'PKR 12.2M', 'PKR 0', { pct: 68, tone: 'danger' }, { pct: 88 }, { p: 'Watch', tone: 'caution' }],
+            [{ who: 'Al-Noor Chemicals', s: 'Karachi' }, 'Dyes', 'PKR 0', '(PKR 64,000)', { pct: 0, l: '—' }, { pct: 0, l: '—' }, { p: 'Blocked', tone: 'danger' }]
+          ], foot: 'Showing 1–25 of 138' }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maintenance</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Manufacturing', item: 'Maintenance', user: 'Rashid Ali',
+  head: { title: 'Maintenance', sub: '312 machines · 4 breakdowns this week · 18 planned jobs', tabs: ['Jobs', 'Machines', 'Spares'], actions: [{ l: 'Report breakdown', i: 'alert', key: 'B' }, { l: 'New job', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'kpis', items: [
+      { label: 'Machines running', value: '304 / 312', icon: 'layers', caption: '97.4%' },
+      { label: 'Downtime · this week', value: '11.2 h', icon: 'clock', delta: '-3.1 h', tone: 'positive', dir: 'down', caption: 'vs last week' },
+      { label: 'Mean time to repair', value: '42 min', icon: 'wrench', caption: 'target 45 min' },
+      { label: 'Planned jobs done', value: '83%', icon: 'check-circle', caption: '15 of 18' }
+    ] }],
+    { cols: 'minmax(0, 3fr) minmax(0, 2fr)', blocks: [
+      { type: 'table', title: 'Open jobs', cols: [{ l: 'Job', w: '110px' }, { l: 'Machine', w: 'minmax(160px, 1.6fr)' }, { l: 'Type', w: '110px' }, { l: 'Assigned', w: '150px' }, { l: 'Down for', a: 'right', w: '90px' }, { l: 'Status', w: '120px' }], rows: [
+        [{ m: 'MJ-4418' }, { t: 'Rapier loom R-07', s: 'Warp breakage, let-off' }, 'Breakdown', { who: 'Imran Butt' }, '46 min', { p: 'Working', tone: 'danger' }],
+        [{ m: 'MJ-4419' }, { t: 'Rapier loom R-11', s: 'Gripper worn' }, 'Breakdown', { who: 'Imran Butt' }, '38 min', { p: 'Waiting spare', tone: 'warning' }],
+        [{ m: 'MJ-4410' }, { t: 'Card C-03', s: 'Flat change · 2,000 h' }, 'Planned', { who: 'Shahid Khan' }, '—', { p: 'Sun 8 Nov', tone: 'neutral' }],
+        [{ m: 'MJ-4407' }, { t: 'Compressor 2', s: 'Oil + filter · 4,000 h' }, 'Planned', { who: 'Shahid Khan' }, '—', { p: 'Today 18:00', tone: 'caution' }],
+        [{ m: 'MJ-4402' }, { t: 'Humidification plant', s: 'Nozzle replacement' }, 'Planned', { who: 'Rashid Ali' }, '—', { p: 'Parts ordered', tone: 'neutral' }]
+      ] },
+      [
+        { type: 'list', title: 'Predicted failures', sub: 'From vibration and motor current sensors', items: [
+          { i: 'spark', t: 'Ring frame RF-31 spindle bearing', s: 'Vibration up 38% in 10 days · likely within 2 weeks', p: 'High', tone: 'warning' },
+          { i: 'spark', t: 'Stenter chain', s: 'Motor current drifting · check at next stop', p: 'Medium', tone: 'caution' }
+        ] },
+        { type: 'kv', title: 'Spares low', link: 'Order', items: [['Rapier grippers', '2 left · min 6'], ['Bearings 6205-2RS', '11 left · PR raised'], ['Ring travellers 2/0', '0 · PO late']] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

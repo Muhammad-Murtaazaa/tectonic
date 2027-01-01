@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Work order record</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Manufacturing', item: 'Work orders', crumb: 'WO-2026-1186', user: 'Usman Tariq',
+  head: { back: 'Work orders', title: 'WO-2026-1186 · Denim 10 oz indigo', sub: 'For SO-2026-0412 · Ravi Denim Exports · 24,000 metres · ship by 6 Nov', actions: [{ l: 'Print job card', i: 'printer' }, { l: 'Pause', i: 'clock' }, { l: 'Record output', v: 'primary', i: 'plus', key: 'O' }] },
+  rows: [
+    [{ type: 'stages', steps: [{ label: 'Planned', caption: '28 Oct', status: 'done' }, { label: 'Materials issued', caption: '30 Oct', status: 'done' }, { label: 'Warping & sizing', caption: 'Done', status: 'done' }, { label: 'Weaving', caption: '46%', status: 'current' }, { label: 'Inspection', status: 'todo' }, { label: 'Packed', status: 'todo' }] }],
+    [{ type: 'alert', tone: 'agent', alertTitle: '9 hours behind plan', text: 'Two rapier looms are down. If 6 air-jet looms switch from towel (WO-1190) tonight, this order finishes on 5 Nov at 22:00 and the towel order still meets 7 Nov.' }],
+    { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+      [
+        { type: 'table', title: 'Operations', cols: [{ l: 'Step', w: 'minmax(160px, 1.6fr)' }, { l: 'Work centre', w: '150px' }, { l: 'Planned', a: 'right', w: '90px' }, { l: 'Actual', a: 'right', w: '90px' }, { l: 'Progress', w: '150px' }], rows: [
+          [{ t: '10 · Warping', s: '3,600 ends' }, 'Warping 1', '6 h', '5.5 h', { pct: 100 }],
+          [{ t: '20 · Sizing', s: 'Starch + PVA' }, 'Sizing 2', '8 h', '8.4 h', { pct: 100 }],
+          [{ t: '30 · Weaving', s: '24,000 m · 3/1 twill' }, 'Rapier looms', '62 h', '31 h', { pct: 46, tone: 'warning' }],
+          [{ t: '40 · Inspection', s: '4-point system' }, 'Folding', '10 h', '—', { pct: 0 }],
+          [{ t: '50 · Packing', s: 'Rolls of 100 m' }, 'Packing', '4 h', '—', { pct: 0 }]
+        ] },
+        { type: 'lines', title: 'Materials', cols: [{ l: 'Material', w: 'minmax(160px, 2fr)' }, { l: 'Required', a: 'right', w: '110px' }, { l: 'Issued', a: 'right', w: '110px' }, { l: 'Used', a: 'right', w: '110px' }, { l: 'Cost · PKR', a: 'right', w: '130px' }], rows: [
+          [{ t: 'Yarn 10s OE indigo (warp)', s: 'Lot Y-10I-2609' }, '6,840 kg', '6,840 kg', '3,150 kg', '4,240,800'],
+          [{ t: 'Yarn 12s OE ecru (weft)', s: 'Lot Y-12E-2610' }, '5,520 kg', '5,520 kg', '2,540 kg', '3,146,400'],
+          [{ t: 'Sizing chemicals', s: 'Starch, PVA, wax' }, '410 kg', '410 kg', '410 kg', '196,800']
+        ], totals: [['Labour and overhead to date', 'PKR 1,212,000']], total: ['Cost to date', 'PKR 8,796,000'] }
+      ],
+      [
+        { type: 'stat', statLabel: 'Woven so far', value: '11,040 m', statSub: 'of 24,000 m · 46%', tone: 'warning' },
+        { type: 'kv', title: 'Details', items: [['Customer', 'Ravi Denim Exports'], ['Sales order', 'SO-2026-0412'], ['BOM', 'BOM-DEN-10OZ · v3'], ['Supervisor', 'Rashid Ali'], ['Start', '28 Oct, 08:00'], ['Planned finish', '5 Nov, 14:00']] },
+        { type: 'feed', title: 'Shift log', items: [
+          { who: 'Rashid Ali', action: 'reported', target: 'R-07 warp breakage', time: 'Today, 13:05', icon: 'alert' },
+          { who: 'Usman Tariq', action: 'recorded output', target: '1,820 m', time: 'Today, 06:00', icon: 'plus' },
+          { who: 'Tectonic agent', action: 'moved finish date to', target: '5 Nov, 23:00', time: 'Today, 13:10', agent: true }
+        ] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

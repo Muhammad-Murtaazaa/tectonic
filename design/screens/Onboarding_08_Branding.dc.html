@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Branding</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const B = (step, pct) => ({ step: step, pct: pct, right: 'Save and finish later' });
+    return { cfg: {
+  shell: 'bare', bare: B('Step 5 of 5 · Your brand', 92), maxW: '960px',
+  rows: [
+    [{ type: 'hero', left: true, eyebrow: 'Step 5 of 5', heroTitle: 'Make it look like yours', text: 'Your logo and colours go on invoices, receipts and messages to customers.' }],
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      [
+        { type: 'fields', title: 'Logo', colsN: 1, items: [{ l: 'Upload your logo', v: 'indus-logo.svg · 18 KB', k: 'file' }] },
+        { type: 'palette', title: 'Colours from your logo', swatches: [{ n: 'Indus blue', hex: '#1F3A5F', fg: '#FFFFFF' }, { n: 'Cotton', hex: '#F4F1EA', fg: '#1F3A5F' }, { n: 'Indigo', hex: '#2E4A9E', fg: '#FFFFFF' }, { n: 'Thread gold', hex: '#C8A24A', fg: '#1A1A1A' }] }
+      ],
+      { type: 'kv', title: 'Preview · WhatsApp receipt', items: [['From', 'Indus Textiles · Susan Road outlet'], ['Receipt', 'R2-2026-11-0001'], ['Bath towel × 2', 'PKR 2,900'], ['Total', 'PKR 2,900'], ['FBR invoice', '1189-…-0001 · QR'], ['Footer', 'Shukriya! Exchange within 7 days.']] }
+    ] },
+    [{ type: 'actions', items: [{ l: 'Skip for now' }, { l: 'Finish', v: 'primary', i: 'check', key: '↵' }], justify: 'space-between' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

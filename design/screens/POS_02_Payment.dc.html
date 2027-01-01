@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const POS = { register: 'Register 2 · Indus Outlet', store: 'Susan Road, Faisalabad · shift opened 10:02', cashier: 'Hina Javed', chips: [{ t: 'Online · FBR synced', tone: 'positive', i: 'check-circle' }, { t: 'Shift PKR 186,420', tone: 'neutral', i: 'wallet' }] };
+const PRODUCTS = [
+  { name: 'Bath towel 500 gsm · white', price: 'PKR 1,450', icon: 'tag' }, { name: 'Bedsheet set · king · 144 TC', price: 'PKR 4,800', icon: 'tag' },
+  { name: 'Hand towel · 6 pack', price: 'PKR 1,950', icon: 'tag' }, { name: 'Denim 10 oz · per metre', price: 'PKR 720', icon: 'layers' },
+  { name: 'Lawn print · per metre', price: 'PKR 540', icon: 'layers' }, { name: 'Pillow cover pair', price: 'PKR 850', icon: 'tag' },
+  { name: 'Beach towel · striped', price: 'PKR 2,200', icon: 'tag' }, { name: 'Poplin white · per metre', price: 'PKR 390', icon: 'layers' },
+  { name: 'Kitchen towel · 4 pack', price: 'PKR 760', icon: 'tag' }, { name: 'Duvet cover · double', price: 'PKR 3,900', icon: 'tag' },
+  { name: 'Fitted sheet · single', price: 'PKR 1,650', icon: 'tag' }, { name: 'Gift bag', price: 'PKR 150', icon: 'bag' }
+];
+const CART = [
+  { name: 'Bedsheet set · king · 144 TC', price: 'PKR 4,800', qty: 2, total: 'PKR 9,600', icon: 'tag' },
+  { name: 'Bath towel 500 gsm · white', price: 'PKR 1,450', qty: 4, total: 'PKR 5,800', icon: 'tag' },
+  { name: 'Denim 10 oz · per metre', price: 'PKR 720', qty: 3, total: 'PKR 2,160', icon: 'layers' },
+  { name: 'Gift bag', price: 'PKR 150', qty: 1, total: 'PKR 150', icon: 'bag' }
+];
+const CARTB = { type: 'cart', title: 'Current sale', sub: 'Walk-in customer · 10 items', link: 'Add customer', items: CART, totals: [['Subtotal', 'PKR 17,710'], ['Loyalty discount 5%', '(PKR 886)'], ['Sales tax 18% (included)', 'PKR 2,566']], total: ['Total', 'PKR 16,824'] };
+    return { cfg: {
+  shell: 'pos', module: 'Point of sale', item: 'Register', pos: POS,
+  rows: [
+    { cols: 'minmax(0, 1fr) 420px', blocks: [
+      [
+        { type: 'tabs', items: ['All', 'Towels', 'Bedding', 'Fabric by metre', 'Gifts'], value: 'All' },
+        { type: 'products', bare: true, items: PRODUCTS }
+      ],
+      [CARTB]
+    ] }
+  ],
+  drawer: { title: 'Take payment · PKR 16,824', sub: 'Split between cash and card, or pay by Raast QR', w: 560,
+    blocks: [
+      { type: 'cards', bare: true, min: '140px', items: [
+        { i: 'wallet', t: 'Cash', s: 'PKR 10,000', sel: true, lime: true }, { i: 'card', t: 'Card', s: 'PKR 6,824', sel: true },
+        { i: 'scan', t: 'Raast QR', s: 'Instant bank' }, { i: 'phone', t: 'JazzCash / Easypaisa', s: 'Wallet' }
+      ] },
+      { type: 'stat', statLabel: 'Cash received', value: 'PKR 10,000', statSub: 'Quick: 5,000 · 10,000 · exact' },
+      { type: 'kv', items: [['Card (HBL terminal)', 'PKR 6,824 · tap to start'], ['Change due', 'PKR 0'], ['FBR invoice', 'Will be issued on completion']] },
+      { type: 'fields', bare: true, colsN: 1, items: [{ l: 'Send receipt', v: '+92 300 711 4420 · WhatsApp', k: 'text' }] }
+    ],
+    actions: [{ l: 'Back', key: 'Esc' }, { l: 'Charge card PKR 6,824', v: 'primary', i: 'card', key: '↵' }] }
+} };
+  }
+}
+</script>
+</body>
+</html>

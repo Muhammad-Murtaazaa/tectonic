@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inventory dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cfg: {
+      module: 'Inventory', item: 'Dashboard',
+      head: { title: 'Inventory overview', sub: '4 locations · 1,186 active items · valued at average cost', actions: [{ l: 'Stock count', i: 'clipboard-check' }, { l: 'New transfer', v: 'primary', i: 'truck', key: 'T' }], tip: { text: 'New transfer', key: 'T' } },
+      rows: [
+    [{ type: 'agent', who: "Tectonic agent · 06:00 briefing", agentTitle: "Raw cotton covers 9 days at this week’s spinning rate", text: "That’s under your 14-day target. A PO for 1,200 bales from Multan Ginners is drafted; sent today, it arrives in 9 days.", actions: [{ l: "Open draft PO", v: 'primary', i: 'file' }] }],
+        [{ type: 'kpis', items: [
+          { label: 'Stock value · PKR', value: '349.3M', icon: 'box', delta: '−2.1%', tone: 'positive', dir: 'down', caption: 'vs Sep', trend: [372, 368, 365, 360, 362, 357, 355, 352, 356, 353, 351, 349] },
+          { label: 'Below reorder point', value: '14', icon: 'alert', delta: '+5', tone: 'warning', dir: 'up', caption: 'items' },
+          { label: 'Stock turns · 12 months', value: '6.2×', icon: 'trend-up', delta: '+0.4', tone: 'positive', dir: 'up', caption: 'target 6×' },
+          { label: 'No movement 90 days · PKR', value: '8.4M', icon: 'clock', caption: '37 items' }
+        ] }],
+        { cols: 'minmax(0, 3fr) minmax(0, 2fr)', blocks: [
+          { type: 'bar', chartTitle: 'Stock in and out', chartSub: 'Tonnes per week · last 8 weeks', labels: ['W37', 'W38', 'W39', 'W40', 'W41', 'W42', 'W43', 'W44'], series: [{ name: 'Received', values: [410, 380, 455, 390, 420, 470, 398, 440] }, { name: 'Issued', values: [430, 402, 418, 436, 441, 452, 430, 462] }], fmt: { pre: '', suf: ' t' }, h: 230 },
+          { type: 'breakdown', chartTitle: 'Value by category', total: 'PKR 349.3M', items: [{ label: 'Raw cotton', value: 168.1 }, { label: 'Yarn & WIP', value: 81.2 }, { label: 'Finished yarn', value: 62.4 }, { label: 'Packing', value: 21.8 }, { label: 'Spares', value: 15.8 }], fmt: { pre: 'PKR ', suf: 'M' } }
+        ] },
+        { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+          { type: 'list', title: 'Running low', link: 'Reorder', items: [
+            { i: 'box', t: 'Raw cotton · Punjab grade 3', s: '6 days of cover · lead time 9 days', amt: '1,140 bales', p: 'Reorder now', tone: 'danger' },
+            { i: 'box', t: 'Paper cones 4°20′', s: '11 days of cover · lead time 7 days', amt: '38,000 pcs', p: 'Low', tone: 'warning' },
+            { i: 'wrench', t: 'Ring travellers 2/0', s: '14 days of cover · lead time 21 days', amt: '24 boxes', p: 'Low', tone: 'warning' },
+            { i: 'box', t: 'Polyester staple 1.4D', s: '19 days of cover', amt: '42 t', p: 'Watch', tone: 'caution' }
+          ] },
+          { type: 'table', title: 'Recent movements', link: 'All movements', cols: [{ l: 'Time', w: '90px' }, { l: 'Item', w: 'minmax(160px, 2fr)' }, { l: 'Type', w: '120px' }, { l: 'Qty', a: 'right', w: '100px' }], rows: [
+            ['10:42', { t: 'Denim yarn Ne 10/1', s: 'Main mill → Dispatch' }, { p: 'Sale', tone: 'neutral' }, '(40 t)'],
+            ['09:15', { t: 'Raw cotton grade 3', s: 'GRN-2026-0388' }, { p: 'Receipt', tone: 'positive' }, '+480 bales'],
+            ['08:30', { t: 'Ring-spun 30s', s: 'WO-2026-1187' }, { p: 'Production', tone: 'lime' }, '+12.4 t'],
+            ['Yesterday', { t: 'Paper cones', s: 'Count CNT-2026-0044' }, { p: 'Adjustment', tone: 'warning' }, '(1,200 pcs)']
+          ] }
+        ] }
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>

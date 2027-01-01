@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sales pipeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = (n) => n.split(',').map((x) => ({ name: x }));
+    return { cfg: {
+      module: 'Sales & CRM', item: 'Pipeline',
+      head: { title: 'Pipeline', sub: '64 open deals · PKR 342.8M weighted at PKR 141.6M', tabs: ['Board', 'List', 'Forecast'], actions: [{ l: 'Filter', i: 'sliders' }, { l: 'New deal', v: 'primary', i: 'plus', key: 'N' }] },
+      rows: [
+        [{ type: 'board', bare: true, columns: [
+          { title: 'Qualified', count: '18 · PKR 96.4M', dot: 'var(--chart-muted)', cards: [
+            { id: 'D-1061', title: 'Towel yarn trial', sub: 'Halcyon Home · PKR 6.8M', pri: 'low', due: '14 Nov', people: P('Usman Tariq') },
+            { id: 'D-1058', title: 'Polyester blend · sampling', sub: 'Karachi Knits · PKR 11.2M', pri: 'medium', due: '20 Nov', people: P('Bilal Ahmed') },
+            { id: 'D-1055', title: 'Export yarn · Bangladesh', sub: 'Dhaka Mills Ltd · USD 64,000', pri: 'medium', due: '28 Nov', people: P('Sana Mir') }
+          ] },
+          { title: 'Proposal', count: '14 · PKR 118.2M', dot: 'var(--chart-2)', cards: [
+            { id: 'D-1049', title: 'Ring-spun 30s · 400 t', sub: 'Northwind Traders · USD 182,000', pri: 'high', due: '8 Nov', people: P('Bilal Ahmed,Sana Mir'), prog: 40, progL: 'Quote viewed', progV: '2×' },
+            { id: 'D-1047', title: 'Combed cotton · annual', sub: 'Lahore Weaves · PKR 31.0M', pri: 'medium', due: '12 Nov', people: P('Sana Mir') }
+          ] },
+          { title: 'Negotiation', count: '9 · PKR 84.7M', dot: 'var(--chart-4)', cards: [
+            { id: 'D-1042', title: 'Denim yarn · FY27 contract', sub: 'Ravi Denim Exports · PKR 48.0M', pri: 'high', due: '6 Nov', people: P('Sana Mir'), active: true, prog: 70, progL: 'Probability', progV: '70%' },
+            { id: 'D-1038', title: 'Greige fabric · Q2', sub: 'Lumen Labs · PKR 14.1M', pri: 'medium', due: '5 Nov', overdue: true, people: P('Bilal Ahmed') }
+          ] },
+          { title: 'Verbal yes', count: '5 · PKR 43.5M', dot: 'var(--chart-1)', cards: [
+            { id: 'D-1033', title: 'Greige fabric · Q1', sub: 'Lumen Labs · PKR 22.5M', pri: 'medium', due: '3 Nov', people: P('Sana Mir'), prog: 90, progL: 'Contract out for signing', progV: '90%' },
+            { id: 'D-1031', title: 'Sewing thread · repeat', sub: 'Sialkot Sports · PKR 4.2M', pri: 'low', due: '4 Nov', people: P('Usman Tariq') }
+          ] },
+          { title: 'Won · Oct', count: '8 · PKR 61.9M', dot: 'var(--lime)', cards: [
+            { id: 'D-1027', title: 'Open-end yarn · 120 t', sub: 'Faisal Fabrics · PKR 19.6M', pri: 'low', due: 'Won 29 Oct', people: P('Bilal Ahmed'), prog: 100, progL: 'Order SO-2026-0412 created', progV: '✓' }
+          ] }
+        ] }]
+      ]
+    } };
+  }
+}
+</script>
+</body>
+</html>
