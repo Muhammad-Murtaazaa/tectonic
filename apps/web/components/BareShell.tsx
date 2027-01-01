@@ -15,7 +15,7 @@ export default function BareShell({ children, step, pct, title }: {
     <div style={{ minHeight: '100vh', background: 'var(--canvas)', color: 'var(--ink)', display: 'flex', flexDirection: 'column' }}>
       <header style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '16px 24px' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/app-icon.png" alt="" width={32} height={32} style={{ borderRadius: 8, display: 'block' }} />
+        <img src="/brand/app-icon.svg" alt="" width={32} height={32} style={{ borderRadius: 8, display: 'block' }} />
         <span style={{ fontSize: 16, fontWeight: 600, letterSpacing: '-0.01em' }}>Tectonic</span>
         {step && <span style={{ marginInlineStart: 'auto', color: 'var(--ink-muted)', fontSize: 13 }}>{step}</span>}
       </header>

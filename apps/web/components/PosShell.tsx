@@ -18,7 +18,7 @@ export default function PosShell({ children, tenant, tenantName, register, shift
         borderBottom: '1px solid var(--line)', background: 'var(--surface)', flexWrap: 'wrap',
       }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/app-icon.png" alt="" width={28} height={28} style={{ borderRadius: 7, display: 'block' }} />
+        <img src="/brand/app-icon.svg" alt="" width={28} height={28} style={{ borderRadius: 7, display: 'block' }} />
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 600 }}>
           <ShoppingCart size={18} strokeWidth={1.5} /> Point of sale
         </span>
