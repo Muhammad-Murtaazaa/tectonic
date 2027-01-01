@@ -1,0 +1,42 @@
+{
+  "name": "tectonic",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @tectonic/web",
+    "build": "npm run build -w @tectonic/web",
+    "start": "npm run start -w @tectonic/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "node scripts/lint.mjs",
+    "eval": "tsx packages/eval/src/cli.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:migrate": "node scripts/migrate-note.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "e2e": "node scripts/smoke.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "train:data": "tsx packages/training/src/cli.ts",
+    "train:eval-model": "tsx packages/training/src/eval-model.ts"
+  },
+  "dependencies": {
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.23.8",
+    "lucide-react": "^0.462.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "vitest": "^2.1.0",
+    "tsx": "^4.19.0"
+  }
+}

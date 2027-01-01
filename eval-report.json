@@ -1,0 +1,132 @@
+{
+  "header": {
+    "title": "Tectonic eval report",
+    "condition": "Deterministic in-repo agents (@tectonic/agents/*) + core plan normalizer and SafeApply rule guard/dry run. This is NOT a model eval: no LLM, no GPU, no B0/B1/P1/P2 comparison (docs/09 §1). Frozen datasets are TEMPLATE-GENERATED in code from a seeded PRNG (same template families as the training generators), NOT the hand-written human-reviewed sets docs/09 §2 requires. The optional supplement is agent-authored free text, pending human review. Language match is script + Roman-Urdu lexicon, not fastText.",
+    "generatedAt": "2026-12-25T18:32:12.467Z",
+    "suite": "all",
+    "seed": "tectonic-eval-v1",
+    "datasetCounts": {
+      "builder": 120,
+      "changeValid": 120,
+      "changeTraps": 60,
+      "onboard": 100,
+      "onboardEn": 40,
+      "onboardUr": 30,
+      "onboardRomanUr": 30,
+      "smoke": 30,
+      "supplementBuilder": 60,
+      "supplementChangeValid": 36,
+      "supplementChangeTraps": 28,
+      "supplementOnboard": 40,
+      "supplementOnboardEn": 10,
+      "supplementOnboardUr": 10,
+      "supplementOnboardRomanUr": 20
+    },
+    "provenance": "frozen suites: template-generated in code (packages/eval/src/datasets.ts, seeded PRNG); NOT hand-written and NOT human-reviewed, despite docs/09 §2 requiring both; supplement not included: agent-authored 2026-12-25, pending human review; not hand-written, not template-generated",
+    "supplementIncluded": false,
+    "targets": {
+      "moduleF1": ">= 0.90 (docs/09)",
+      "settingsAccuracy": ">= 0.85 (docs/09)",
+      "schemaValidity": "= 1.00 (docs/09)",
+      "validChangeSuccess": ">= 0.95 (docs/09)",
+      "trapRejection": "= 1.00, 60/60 (docs/09)",
+      "questionRateOnClear": "<= 0.10 (docs/09)",
+      "slotAccuracy": ">= 0.90 (docs/09)",
+      "languageMatch": ">= 0.98 (docs/09)",
+      "turnsToDoneMedian": "<= 8 (docs/09)"
+    }
+  },
+  "missing": [],
+  "suites": {
+    "builder": {
+      "suite": "builder",
+      "cases": 120,
+      "passed": 120,
+      "metrics": {
+        "moduleF1": 1,
+        "settingsAccuracy": 1,
+        "schemaValidity": 1,
+        "passRate": 1
+      },
+      "latency": {
+        "calls": 120,
+        "p50Ms": 0.07,
+        "p95Ms": 0.19,
+        "meanMs": 0.11,
+        "maxMs": 3.41
+      },
+      "failures": []
+    },
+    "change": {
+      "suite": "change",
+      "cases": 180,
+      "passed": 180,
+      "metrics": {
+        "validChangeSuccess": 1,
+        "questionRateOnClear": 0,
+        "trapRejection": 1,
+        "trapRejectionCount": 60,
+        "schemaValidity": 1,
+        "passRate": 1
+      },
+      "latency": {
+        "calls": 180,
+        "p50Ms": 0.11,
+        "p95Ms": 0.49,
+        "meanMs": 0.31,
+        "maxMs": 14.33
+      },
+      "failures": []
+    },
+    "onboard": {
+      "suite": "onboard",
+      "cases": 100,
+      "passed": 100,
+      "metrics": {
+        "slotAccuracy": 1,
+        "languageMatch": 1,
+        "turnsToDoneMedian": 6,
+        "schemaValidity": 1,
+        "passRate": 1
+      },
+      "latency": {
+        "calls": 600,
+        "p50Ms": 0.79,
+        "p95Ms": 1.35,
+        "meanMs": 0.81,
+        "maxMs": 20.79
+      },
+      "failures": []
+    },
+    "smoke": {
+      "suite": "smoke",
+      "cases": 30,
+      "passed": 30,
+      "metrics": {
+        "moduleF1": 1,
+        "settingsAccuracy": 1,
+        "validChangeSuccess": 1,
+        "questionRateOnClear": 0,
+        "trapRejection": 1,
+        "trapRejectionCount": 5,
+        "slotAccuracy": 1,
+        "languageMatch": 1,
+        "turnsToDoneMedian": 6,
+        "schemaValidity": 1,
+        "passRate": 1
+      },
+      "latency": {
+        "calls": 80,
+        "p50Ms": 0.68,
+        "p95Ms": 1.55,
+        "meanMs": 0.56,
+        "maxMs": 1.79
+      },
+      "failures": []
+    }
+  },
+  "overall": {
+    "pass": true,
+    "reasons": []
+  }
+}

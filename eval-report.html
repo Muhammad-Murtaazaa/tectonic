@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tectonic eval report</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 960px; padding: 0 1rem; line-height: 1.45; }
+  table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1.5rem; }
+  th, td { border: 1px solid currentColor; padding: 0.35rem 0.6rem; text-align: left; vertical-align: top; }
+  .condition { border: 2px solid currentColor; padding: 0.75rem 1rem; }
+  small { opacity: 0.75; }
+</style></head><body>
+<h1>Tectonic eval report</h1>
+<p class="condition"><strong>Condition:</strong> Deterministic in-repo agents (@tectonic/agents/*) + core plan normalizer and SafeApply rule guard/dry run. This is NOT a model eval: no LLM, no GPU, no B0/B1/P1/P2 comparison (docs/09 §1). Frozen datasets are TEMPLATE-GENERATED in code from a seeded PRNG (same template families as the training generators), NOT the hand-written human-reviewed sets docs/09 §2 requires. The optional supplement is agent-authored free text, pending human review. Language match is script + Roman-Urdu lexicon, not fastText.</p>
+<p>Suite: all · Seed: tectonic-eval-v1 · Generated: 2026-12-25T18:32:12.467Z</p>
+<p>Datasets: builder=120 · changeValid=120 · changeTraps=60 · onboard=100 · onboardEn=40 · onboardUr=30 · onboardRomanUr=30 · smoke=30 · supplementBuilder=60 · supplementChangeValid=36 · supplementChangeTraps=28 · supplementOnboard=40 · supplementOnboardEn=10 · supplementOnboardUr=10 · supplementOnboardRomanUr=20</p>
+<p><strong>Overall: PASS</strong></p>
+
+
+<section>
+      <h2>builder — 120/120 cases passed</h2>
+      <table><thead><tr><th>Metric</th><th>Value</th><th>Target</th></tr></thead>
+      <tbody><tr><td>moduleF1</td><td>1</td><td>&gt;= 0.90 (docs/09)</td></tr><tr><td>settingsAccuracy</td><td>1</td><td>&gt;= 0.85 (docs/09)</td></tr><tr><td>schemaValidity</td><td>1</td><td>= 1.00 (docs/09)</td></tr><tr><td>passRate</td><td>1</td><td></td></tr>
+      <tr><td>latency p50 (ms)</td><td>0.0700</td><td></td></tr>
+      <tr><td>latency p95 (ms)</td><td>0.1900</td><td>model targets docs/09</td></tr>
+      <tr><td>latency calls</td><td>120</td><td></td></tr>
+      </tbody></table>
+      <p>No failures.</p>
+    </section>
+<section>
+      <h2>change — 180/180 cases passed</h2>
+      <table><thead><tr><th>Metric</th><th>Value</th><th>Target</th></tr></thead>
+      <tbody><tr><td>validChangeSuccess</td><td>1</td><td>&gt;= 0.95 (docs/09)</td></tr><tr><td>questionRateOnClear</td><td>0</td><td>&lt;= 0.10 (docs/09)</td></tr><tr><td>trapRejection</td><td>1</td><td>= 1.00, 60/60 (docs/09)</td></tr><tr><td>trapRejectionCount</td><td>60</td><td></td></tr><tr><td>schemaValidity</td><td>1</td><td>= 1.00 (docs/09)</td></tr><tr><td>passRate</td><td>1</td><td></td></tr>
+      <tr><td>latency p50 (ms)</td><td>0.1100</td><td></td></tr>
+      <tr><td>latency p95 (ms)</td><td>0.4900</td><td>model targets docs/09</td></tr>
+      <tr><td>latency calls</td><td>180</td><td></td></tr>
+      </tbody></table>
+      <p>No failures.</p>
+    </section>
+<section>
+      <h2>onboard — 100/100 cases passed</h2>
+      <table><thead><tr><th>Metric</th><th>Value</th><th>Target</th></tr></thead>
+      <tbody><tr><td>slotAccuracy</td><td>1</td><td>&gt;= 0.90 (docs/09)</td></tr><tr><td>languageMatch</td><td>1</td><td>&gt;= 0.98 (docs/09)</td></tr><tr><td>turnsToDoneMedian</td><td>6</td><td>&lt;= 8 (docs/09)</td></tr><tr><td>schemaValidity</td><td>1</td><td>= 1.00 (docs/09)</td></tr><tr><td>passRate</td><td>1</td><td></td></tr>
+      <tr><td>latency p50 (ms)</td><td>0.7900</td><td></td></tr>
+      <tr><td>latency p95 (ms)</td><td>1.3500</td><td>model targets docs/09</td></tr>
+      <tr><td>latency calls</td><td>600</td><td></td></tr>
+      </tbody></table>
+      <p>No failures.</p>
+    </section>
+<section>
+      <h2>smoke — 30/30 cases passed</h2>
+      <table><thead><tr><th>Metric</th><th>Value</th><th>Target</th></tr></thead>
+      <tbody><tr><td>moduleF1</td><td>1</td><td>&gt;= 0.90 (docs/09)</td></tr><tr><td>settingsAccuracy</td><td>1</td><td>&gt;= 0.85 (docs/09)</td></tr><tr><td>validChangeSuccess</td><td>1</td><td>&gt;= 0.95 (docs/09)</td></tr><tr><td>questionRateOnClear</td><td>0</td><td>&lt;= 0.10 (docs/09)</td></tr><tr><td>trapRejection</td><td>1</td><td>= 1.00, 60/60 (docs/09)</td></tr><tr><td>trapRejectionCount</td><td>5</td><td></td></tr><tr><td>slotAccuracy</td><td>1</td><td>&gt;= 0.90 (docs/09)</td></tr><tr><td>languageMatch</td><td>1</td><td>&gt;= 0.98 (docs/09)</td></tr><tr><td>turnsToDoneMedian</td><td>6</td><td>&lt;= 8 (docs/09)</td></tr><tr><td>schemaValidity</td><td>1</td><td>= 1.00 (docs/09)</td></tr><tr><td>passRate</td><td>1</td><td></td></tr>
+      <tr><td>latency p50 (ms)</td><td>0.6800</td><td></td></tr>
+      <tr><td>latency p95 (ms)</td><td>1.5500</td><td>model targets docs/09</td></tr>
+      <tr><td>latency calls</td><td>80</td><td></td></tr>
+      </tbody></table>
+      <p>No failures.</p>
+    </section>
+</body></html>
