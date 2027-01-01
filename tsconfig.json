@@ -1,0 +1,95 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "node",
+      "vitest/globals"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@tectonic/schemas": [
+        "packages/schemas/src/index.ts"
+      ],
+      "@tectonic/db": [
+        "packages/db/src/index.ts"
+      ],
+      "@tectonic/core": [
+        "packages/core/src/index.ts"
+      ],
+      "@tectonic/modules": [
+        "packages/modules/src/index.ts"
+      ],
+      "@tectonic/ui": [
+        "packages/ui/src/index.ts"
+      ],
+      "@tectonic/renderer": [
+        "packages/renderer/src/index.ts"
+      ],
+      "@tectonic/model-gateway": [
+        "packages/model-gateway/src/index.ts"
+      ],
+      "@tectonic/agents": [
+        "packages/agents/src/index.ts"
+      ],
+      "@tectonic/eval": [
+        "packages/eval/src/index.ts"
+      ],
+      "@tectonic/schemas/*": [
+        "packages/schemas/src/*"
+      ],
+      "@tectonic/db/*": [
+        "packages/db/src/*"
+      ],
+      "@tectonic/core/*": [
+        "packages/core/src/*"
+      ],
+      "@tectonic/modules/*": [
+        "packages/modules/src/*"
+      ],
+      "@tectonic/ui/*": [
+        "packages/ui/src/*"
+      ],
+      "@tectonic/renderer/*": [
+        "packages/renderer/src/*"
+      ],
+      "@tectonic/model-gateway/*": [
+        "packages/model-gateway/src/*"
+      ],
+      "@tectonic/agents/*": [
+        "packages/agents/src/*"
+      ],
+      "@tectonic/eval/*": [
+        "packages/eval/src/*"
+      ]
+    }
+  },
+  "include": [
+    "apps/web/**/*.ts",
+    "apps/web/**/*.tsx",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "scripts/**/*.ts",
+    "vitest.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "apps/web/.next",
+    "design"
+  ]
+}
