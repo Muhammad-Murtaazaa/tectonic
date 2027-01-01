@@ -1,0 +1,860 @@
+{
+  "key": "projects",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "Projects",
+  "icon": "kanban",
+  "settings": {
+    "billable_by_default": true,
+    "timesheet_approval_required": true,
+    "default_hourly_rate": 0,
+    "budget_alert_percent": 80
+  },
+  "entities": [
+    {
+      "key": "project",
+      "label": "Project",
+      "plural": "Projects",
+      "table": "projects",
+      "id_prefix": "PRJ",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered PRJ-YYYY-NNNN"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer"
+        },
+        {
+          "key": "manager",
+          "label": "Manager",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "start_date",
+          "label": "Start date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "end_date",
+          "label": "End date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "billed",
+          "label": "Billed",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "actual_cost",
+          "label": "Actual cost",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "planned",
+            "active",
+            "on_hold",
+            "completed",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "planned"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "name",
+          "customer",
+          "manager",
+          "budget",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "customer"
+        ],
+        "search": [
+          "number",
+          "name"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "name",
+              "customer",
+              "manager",
+              "start_date",
+              "end_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "budget",
+              "billed",
+              "actual_cost",
+              "status",
+              "description"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "task",
+      "label": "Task",
+      "plural": "Tasks",
+      "table": "project_tasks",
+      "id_prefix": "TSK",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered TSK-YYYY-NNNN"
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "project",
+          "label": "Project",
+          "type": "ref",
+          "system": true,
+          "ref": "project",
+          "required": true
+        },
+        {
+          "key": "assignee",
+          "label": "Assignee",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "estimated_hours",
+          "label": "Estimated hours",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "logged_hours",
+          "label": "Logged hours",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "type": "select",
+          "system": true,
+          "options": [
+            "low",
+            "normal",
+            "high",
+            "urgent"
+          ],
+          "required": true,
+          "default": "normal"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "todo",
+            "in_progress",
+            "in_review",
+            "done",
+            "blocked"
+          ],
+          "required": true,
+          "default": "todo"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "title",
+          "project",
+          "assignee",
+          "due_date",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "project",
+          "priority"
+        ],
+        "search": [
+          "number",
+          "title"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "title",
+              "project",
+              "assignee",
+              "due_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "estimated_hours",
+              "logged_hours",
+              "priority",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "timesheet",
+      "label": "Timesheet",
+      "plural": "Timesheets",
+      "table": "timesheets",
+      "id_prefix": "TS",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered TS-YYYY-NNNN"
+        },
+        {
+          "key": "project",
+          "label": "Project",
+          "type": "ref",
+          "system": true,
+          "ref": "project",
+          "required": true
+        },
+        {
+          "key": "task",
+          "label": "Task",
+          "type": "ref",
+          "system": true,
+          "ref": "task"
+        },
+        {
+          "key": "employee",
+          "label": "Employee",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "hours",
+          "label": "Hours",
+          "type": "number",
+          "system": true,
+          "min": 0,
+          "max": 24
+        },
+        {
+          "key": "billable",
+          "label": "Billable",
+          "type": "bool",
+          "system": true,
+          "default": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "submitted",
+            "approved",
+            "rejected",
+            "invoiced"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "project",
+          "task",
+          "employee",
+          "date",
+          "hours"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "employee"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "project",
+              "task",
+              "employee",
+              "date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "hours",
+              "billable",
+              "status",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "billing_milestone",
+      "label": "Billing milestone",
+      "plural": "Billing milestones",
+      "table": "billing_milestones",
+      "id_prefix": "MS",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered MS-YYYY-NNNN"
+        },
+        {
+          "key": "project",
+          "label": "Project",
+          "type": "ref",
+          "system": true,
+          "ref": "project",
+          "required": true
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "pending",
+            "ready",
+            "invoiced",
+            "paid",
+            "overdue"
+          ],
+          "required": true,
+          "default": "pending"
+        },
+        {
+          "key": "invoice",
+          "label": "Invoice",
+          "type": "ref",
+          "system": true,
+          "ref": "invoice"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "project",
+          "title",
+          "due_date",
+          "amount",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "title"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "project",
+              "title",
+              "due_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "amount",
+              "status",
+              "invoice"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "resource_allocation",
+      "label": "Resource allocation",
+      "plural": "Resource allocations",
+      "table": "resource_allocations",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "project",
+          "label": "Project",
+          "type": "ref",
+          "system": true,
+          "ref": "project",
+          "required": true
+        },
+        {
+          "key": "employee",
+          "label": "Employee",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "role",
+          "label": "Role",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "from_date",
+          "label": "From",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "to_date",
+          "label": "To",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "allocation_percent",
+          "label": "Allocation %",
+          "type": "percent",
+          "system": true,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "planned",
+            "active",
+            "ended"
+          ],
+          "required": true,
+          "default": "planned"
+        }
+      ],
+      "list": {
+        "columns": [
+          "project",
+          "employee",
+          "role",
+          "from_date",
+          "to_date",
+          "allocation_percent"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "employee",
+          "role"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "project",
+              "employee",
+              "role",
+              "from_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "to_date",
+              "allocation_percent",
+              "status"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "project",
+      "states": [
+        "planned",
+        "active",
+        "on_hold",
+        "completed",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "planned",
+          "to": "active",
+          "action": "start",
+          "permission": "projects.project.edit"
+        },
+        {
+          "from": "active",
+          "to": "on_hold",
+          "action": "hold",
+          "permission": "projects.project.edit"
+        },
+        {
+          "from": "on_hold",
+          "to": "active",
+          "action": "resume",
+          "permission": "projects.project.edit"
+        },
+        {
+          "from": "active",
+          "to": "completed",
+          "action": "complete",
+          "permission": "projects.project.approve",
+          "guards": [
+            "tasks_done",
+            "milestones_billed"
+          ]
+        },
+        {
+          "from": "planned",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "projects.project.edit"
+        }
+      ]
+    },
+    {
+      "entity": "task",
+      "states": [
+        "todo",
+        "in_progress",
+        "in_review",
+        "done",
+        "blocked"
+      ],
+      "transitions": [
+        {
+          "from": "todo",
+          "to": "in_progress",
+          "action": "start",
+          "permission": "projects.task.edit"
+        },
+        {
+          "from": "in_progress",
+          "to": "in_review",
+          "action": "submit_review",
+          "permission": "projects.task.edit"
+        },
+        {
+          "from": "in_review",
+          "to": "done",
+          "action": "approve",
+          "permission": "projects.task.approve"
+        },
+        {
+          "from": "in_progress",
+          "to": "blocked",
+          "action": "block",
+          "permission": "projects.task.edit"
+        },
+        {
+          "from": "blocked",
+          "to": "in_progress",
+          "action": "unblock",
+          "permission": "projects.task.edit"
+        }
+      ]
+    },
+    {
+      "entity": "timesheet",
+      "states": [
+        "draft",
+        "submitted",
+        "approved",
+        "rejected",
+        "invoiced"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "submitted",
+          "action": "submit",
+          "permission": "projects.timesheet.edit"
+        },
+        {
+          "from": "submitted",
+          "to": "approved",
+          "action": "approve",
+          "permission": "projects.timesheet.approve"
+        },
+        {
+          "from": "submitted",
+          "to": "rejected",
+          "action": "reject",
+          "permission": "projects.timesheet.approve"
+        },
+        {
+          "from": "approved",
+          "to": "invoiced",
+          "action": "invoice",
+          "permission": "projects.billing_milestone.create"
+        }
+      ]
+    },
+    {
+      "entity": "billing_milestone",
+      "states": [
+        "pending",
+        "ready",
+        "invoiced",
+        "paid",
+        "overdue"
+      ],
+      "transitions": [
+        {
+          "from": "pending",
+          "to": "ready",
+          "action": "mark_ready",
+          "permission": "projects.billing_milestone.edit"
+        },
+        {
+          "from": "ready",
+          "to": "invoiced",
+          "action": "invoice",
+          "permission": "projects.billing_milestone.approve"
+        },
+        {
+          "from": "invoiced",
+          "to": "paid",
+          "action": "mark_paid",
+          "permission": "projects.billing_milestone.edit"
+        },
+        {
+          "from": "invoiced",
+          "to": "overdue",
+          "action": "mark_overdue",
+          "permission": "projects.billing_milestone.edit"
+        },
+        {
+          "from": "overdue",
+          "to": "paid",
+          "action": "record_payment",
+          "permission": "projects.billing_milestone.edit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "budget_alert",
+      "entity": "project",
+      "when": {
+        "field": "actual_cost",
+        "op": ">",
+        "value": "budget"
+      },
+      "then": {
+        "notify": "project_manager"
+      }
+    },
+    {
+      "key": "overdue_task_notify",
+      "entity": "task",
+      "when": {
+        "field": "status",
+        "op": "=",
+        "value": "blocked"
+      },
+      "then": {
+        "notify": "project_manager"
+      }
+    },
+    {
+      "key": "timesheet_hours_block",
+      "entity": "timesheet",
+      "when": {
+        "field": "hours",
+        "op": ">",
+        "value": 16
+      },
+      "then": {
+        "block_if": "more than 16 hours logged in one day"
+      }
+    }
+  ],
+  "permissions": [
+    "projects.view",
+    "projects.project.view",
+    "projects.project.create",
+    "projects.project.edit",
+    "projects.project.approve",
+    "projects.task.view",
+    "projects.task.create",
+    "projects.task.edit",
+    "projects.task.approve",
+    "projects.task.delete",
+    "projects.timesheet.view",
+    "projects.timesheet.create",
+    "projects.timesheet.edit",
+    "projects.timesheet.approve",
+    "projects.billing_milestone.view",
+    "projects.billing_milestone.create",
+    "projects.billing_milestone.edit",
+    "projects.billing_milestone.approve",
+    "projects.resource_allocation.view",
+    "projects.resource_allocation.create",
+    "projects.resource_allocation.edit"
+  ],
+  "screens": [
+    "Projects_01_Portfolio",
+    "Projects_02_Overview",
+    "Projects_03_Tasks",
+    "Projects_04_Timeline",
+    "Projects_05_Timesheets",
+    "Projects_06_Billing",
+    "Projects_07_Resources"
+  ],
+  "reports": [
+    "project_profitability",
+    "budget_vs_actual",
+    "timesheet_summary",
+    "resource_utilisation",
+    "milestone_billing",
+    "overdue_tasks"
+  ]
+}

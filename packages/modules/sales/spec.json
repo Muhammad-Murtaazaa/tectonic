@@ -1,0 +1,1665 @@
+{
+  "key": "sales",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "Sales",
+  "icon": "trend-up",
+  "settings": {
+    "credit_control": true,
+    "default_credit_limit": 0,
+    "default_payment_terms_days": 30,
+    "quote_validity_days": 15,
+    "sales_tax_rate": 18,
+    "allow_over_credit_with_approval": true,
+    "invoice_prefix": "INV"
+  },
+  "entities": [
+    {
+      "key": "customer",
+      "label": "Customer",
+      "plural": "Customers",
+      "table": "customers",
+      "id_prefix": "CUS",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "phone",
+          "label": "Phone",
+          "type": "phone",
+          "system": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "system": true
+        },
+        {
+          "key": "ntn",
+          "label": "NTN",
+          "type": "ntn",
+          "system": true
+        },
+        {
+          "key": "address",
+          "label": "Address",
+          "type": "longtext",
+          "system": true
+        },
+        {
+          "key": "credit_limit",
+          "label": "Credit limit",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "payment_terms_days",
+          "label": "Payment terms (days)",
+          "type": "number",
+          "system": true,
+          "min": 0,
+          "default": 30
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "on_hold",
+            "inactive"
+          ],
+          "required": true,
+          "default": "active"
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "name",
+          "phone",
+          "credit_limit",
+          "payment_terms_days",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "code",
+          "name",
+          "phone",
+          "email",
+          "ntn"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "name",
+              "phone",
+              "email",
+              "ntn"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "address",
+              "credit_limit",
+              "payment_terms_days",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "contact",
+      "label": "Contact",
+      "plural": "Contacts",
+      "table": "contacts",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer"
+        },
+        {
+          "key": "role",
+          "label": "Role",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "phone",
+          "label": "Phone",
+          "type": "phone",
+          "system": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "system": true
+        },
+        {
+          "key": "is_primary",
+          "label": "Primary contact",
+          "type": "bool",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "name",
+          "customer",
+          "role",
+          "phone",
+          "email",
+          "is_primary"
+        ],
+        "filters": [],
+        "search": [
+          "name",
+          "role",
+          "phone",
+          "email"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "name",
+              "customer",
+              "role"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "phone",
+              "email",
+              "is_primary"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "deal",
+      "label": "Deal",
+      "plural": "Deals",
+      "table": "deals",
+      "id_prefix": "DEAL",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered DEAL-YYYY-NNNN"
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "type": "select",
+          "system": true,
+          "options": [
+            "lead",
+            "qualified",
+            "quoted",
+            "negotiation",
+            "won",
+            "lost"
+          ],
+          "required": true,
+          "default": "lead"
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "probability",
+          "label": "Probability %",
+          "type": "percent",
+          "system": true,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "expected_close_on",
+          "label": "Expected close",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "owner",
+          "label": "Owner",
+          "type": "text",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "title",
+          "customer",
+          "stage",
+          "value",
+          "expected_close_on"
+        ],
+        "filters": [
+          "stage",
+          "customer"
+        ],
+        "search": [
+          "number",
+          "title"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "title",
+              "customer",
+              "stage"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "value",
+              "probability",
+              "expected_close_on",
+              "owner"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "quote",
+      "label": "Quote",
+      "plural": "Quotes",
+      "table": "quotes",
+      "id_prefix": "QT",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered QT-YYYY-NNNN"
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "deal",
+          "label": "Deal",
+          "type": "ref",
+          "system": true,
+          "ref": "deal"
+        },
+        {
+          "key": "issue_date",
+          "label": "Issue date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "valid_until",
+          "label": "Valid until",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "sent",
+            "accepted",
+            "rejected",
+            "expired",
+            "converted"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "subtotal",
+          "label": "Subtotal",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "tax",
+          "label": "Sales tax",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "customer",
+          "issue_date",
+          "valid_until",
+          "total",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "customer"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "customer",
+              "deal",
+              "issue_date",
+              "valid_until"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "status",
+              "subtotal",
+              "tax",
+              "total",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "quote_line",
+      "label": "Quote line",
+      "plural": "Quote lines",
+      "table": "quote_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "quote",
+          "label": "Quote",
+          "type": "ref",
+          "system": true,
+          "ref": "quote",
+          "required": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "qty",
+          "label": "Qty",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "unit_price",
+          "label": "Unit price",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "discount_percent",
+          "label": "Discount %",
+          "type": "percent",
+          "system": true,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "line_total",
+          "label": "Line total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "quote",
+          "product",
+          "description",
+          "qty",
+          "unit_price",
+          "discount_percent"
+        ],
+        "filters": [],
+        "search": [
+          "description"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "quote",
+              "product",
+              "description",
+              "qty"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "unit_price",
+              "discount_percent",
+              "line_total"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "sales_order",
+      "label": "Sales order",
+      "plural": "Sales orders",
+      "table": "sales_orders",
+      "id_prefix": "SO",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered SO-YYYY-NNNN"
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "quote",
+          "label": "Quote",
+          "type": "ref",
+          "system": true,
+          "ref": "quote"
+        },
+        {
+          "key": "order_date",
+          "label": "Order date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "delivery_date",
+          "label": "Delivery date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "confirmed",
+            "partially_delivered",
+            "delivered",
+            "invoiced",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "subtotal",
+          "label": "Subtotal",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "tax",
+          "label": "Sales tax",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "customer",
+          "order_date",
+          "delivery_date",
+          "total",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "customer"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "customer",
+              "quote",
+              "order_date",
+              "delivery_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "status",
+              "subtotal",
+              "tax",
+              "total"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "so_line",
+      "label": "Sales order line",
+      "plural": "Sales order lines",
+      "table": "so_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "sales_order",
+          "label": "Sales order",
+          "type": "ref",
+          "system": true,
+          "ref": "sales_order",
+          "required": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product"
+        },
+        {
+          "key": "qty_ordered",
+          "label": "Qty ordered",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "qty_delivered",
+          "label": "Qty delivered",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "unit_price",
+          "label": "Unit price",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "line_total",
+          "label": "Line total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "sales_order",
+          "product",
+          "qty_ordered",
+          "qty_delivered",
+          "unit_price",
+          "line_total"
+        ],
+        "filters": [],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "sales_order",
+              "product",
+              "qty_ordered"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "qty_delivered",
+              "unit_price",
+              "line_total"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "delivery",
+      "label": "Delivery",
+      "plural": "Deliveries",
+      "table": "deliveries",
+      "id_prefix": "DN",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered DN-YYYY-NNNN"
+        },
+        {
+          "key": "sales_order",
+          "label": "Sales order",
+          "type": "ref",
+          "system": true,
+          "ref": "sales_order"
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "delivery_date",
+          "label": "Delivery date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "dispatched",
+            "delivered",
+            "returned"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "sales_order",
+          "customer",
+          "delivery_date",
+          "status",
+          "notes"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "sales_order",
+              "customer"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "delivery_date",
+              "status",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "invoice",
+      "label": "Invoice",
+      "plural": "Invoices",
+      "table": "invoices",
+      "id_prefix": "INV",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered INV-YYYY-NNNN"
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "sales_order",
+          "label": "Sales order",
+          "type": "ref",
+          "system": true,
+          "ref": "sales_order"
+        },
+        {
+          "key": "issue_date",
+          "label": "Issue date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "issued",
+            "partially_paid",
+            "paid",
+            "overdue",
+            "cancelled",
+            "credited"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "subtotal",
+          "label": "Subtotal",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "tax",
+          "label": "Sales tax",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "paid",
+          "label": "Paid",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "balance_due",
+          "label": "Balance due",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "customer",
+          "issue_date",
+          "due_date",
+          "total",
+          "paid",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "customer"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "customer",
+              "sales_order",
+              "issue_date",
+              "due_date",
+              "status"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "subtotal",
+              "tax",
+              "total",
+              "paid",
+              "balance_due"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "invoice_line",
+      "label": "Invoice line",
+      "plural": "Invoice lines",
+      "table": "invoice_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "invoice",
+          "label": "Invoice",
+          "type": "ref",
+          "system": true,
+          "ref": "invoice",
+          "required": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "qty",
+          "label": "Qty",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "unit_price",
+          "label": "Unit price",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "tax_rate",
+          "label": "Tax rate %",
+          "type": "percent",
+          "system": true,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "line_total",
+          "label": "Line total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "invoice",
+          "product",
+          "description",
+          "qty",
+          "unit_price",
+          "tax_rate"
+        ],
+        "filters": [],
+        "search": [
+          "description"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "invoice",
+              "product",
+              "description",
+              "qty"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "unit_price",
+              "tax_rate",
+              "line_total"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "payment_in",
+      "label": "Payment received",
+      "plural": "Payments received",
+      "table": "payments_in",
+      "id_prefix": "RCPT",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered RCPT-YYYY-NNNN"
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "invoice",
+          "label": "Invoice",
+          "type": "ref",
+          "system": true,
+          "ref": "invoice"
+        },
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "money",
+          "system": true,
+          "min": 0,
+          "required": true
+        },
+        {
+          "key": "method",
+          "label": "Method",
+          "type": "select",
+          "system": true,
+          "options": [
+            "cash",
+            "bank_transfer",
+            "cheque",
+            "card",
+            "mobile_wallet"
+          ],
+          "required": true,
+          "default": "bank_transfer"
+        },
+        {
+          "key": "reference",
+          "label": "Reference",
+          "type": "text",
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "recorded",
+            "cleared",
+            "bounced",
+            "reversed"
+          ],
+          "required": true,
+          "default": "recorded"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "customer",
+          "invoice",
+          "date",
+          "amount",
+          "method"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "reference"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "customer",
+              "invoice",
+              "date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "amount",
+              "method",
+              "reference",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "credit_note",
+      "label": "Credit note",
+      "plural": "Credit notes",
+      "table": "credit_notes",
+      "id_prefix": "CN",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered CN-YYYY-NNNN"
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "invoice",
+          "label": "Invoice",
+          "type": "ref",
+          "system": true,
+          "ref": "invoice"
+        },
+        {
+          "key": "issue_date",
+          "label": "Issue date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "issued",
+            "applied",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "reason",
+          "label": "Reason",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "customer",
+          "invoice",
+          "issue_date",
+          "total",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "customer",
+              "invoice",
+              "issue_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "total",
+              "status",
+              "reason"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "deal",
+      "states": [
+        "lead",
+        "qualified",
+        "quoted",
+        "negotiation",
+        "won",
+        "lost"
+      ],
+      "transitions": [
+        {
+          "from": "lead",
+          "to": "qualified",
+          "action": "qualify",
+          "permission": "sales.deal.edit"
+        },
+        {
+          "from": "qualified",
+          "to": "quoted",
+          "action": "quote",
+          "permission": "sales.quote.create"
+        },
+        {
+          "from": "quoted",
+          "to": "negotiation",
+          "action": "negotiate",
+          "permission": "sales.deal.edit"
+        },
+        {
+          "from": "negotiation",
+          "to": "won",
+          "action": "win",
+          "permission": "sales.deal.edit"
+        },
+        {
+          "from": "lead",
+          "to": "lost",
+          "action": "lose",
+          "permission": "sales.deal.edit"
+        },
+        {
+          "from": "negotiation",
+          "to": "lost",
+          "action": "lose",
+          "permission": "sales.deal.edit"
+        }
+      ]
+    },
+    {
+      "entity": "quote",
+      "states": [
+        "draft",
+        "sent",
+        "accepted",
+        "rejected",
+        "expired",
+        "converted"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "sent",
+          "action": "send",
+          "permission": "sales.quote.edit"
+        },
+        {
+          "from": "sent",
+          "to": "accepted",
+          "action": "accept",
+          "permission": "sales.quote.edit"
+        },
+        {
+          "from": "sent",
+          "to": "rejected",
+          "action": "reject",
+          "permission": "sales.quote.edit"
+        },
+        {
+          "from": "sent",
+          "to": "expired",
+          "action": "expire",
+          "permission": "sales.quote.edit"
+        },
+        {
+          "from": "accepted",
+          "to": "converted",
+          "action": "convert_to_order",
+          "permission": "sales.sales_order.create",
+          "guards": [
+            "credit_limit_ok"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "sales_order",
+      "states": [
+        "draft",
+        "confirmed",
+        "partially_delivered",
+        "delivered",
+        "invoiced",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "confirmed",
+          "action": "confirm",
+          "permission": "sales.sales_order.approve",
+          "guards": [
+            "credit_limit_ok"
+          ]
+        },
+        {
+          "from": "confirmed",
+          "to": "partially_delivered",
+          "action": "deliver_part",
+          "permission": "sales.delivery.create"
+        },
+        {
+          "from": "partially_delivered",
+          "to": "delivered",
+          "action": "deliver_rest",
+          "permission": "sales.delivery.create"
+        },
+        {
+          "from": "delivered",
+          "to": "invoiced",
+          "action": "invoice",
+          "permission": "sales.invoice.create"
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "sales.sales_order.edit"
+        }
+      ]
+    },
+    {
+      "entity": "invoice",
+      "states": [
+        "draft",
+        "issued",
+        "partially_paid",
+        "paid",
+        "overdue",
+        "cancelled",
+        "credited"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "issued",
+          "action": "issue",
+          "permission": "sales.invoice.approve",
+          "guards": [
+            "credit_limit_ok",
+            "period_open"
+          ]
+        },
+        {
+          "from": "issued",
+          "to": "partially_paid",
+          "action": "record_payment",
+          "permission": "sales.payment_in.create"
+        },
+        {
+          "from": "partially_paid",
+          "to": "paid",
+          "action": "record_payment",
+          "permission": "sales.payment_in.create"
+        },
+        {
+          "from": "issued",
+          "to": "overdue",
+          "action": "mark_overdue",
+          "permission": "sales.invoice.edit"
+        },
+        {
+          "from": "issued",
+          "to": "credited",
+          "action": "credit",
+          "permission": "sales.credit_note.create"
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "sales.invoice.edit"
+        },
+        {
+          "from": "issued",
+          "to": "paid",
+          "action": "record_payment",
+          "permission": "sales.payment_in.create"
+        },
+        {
+          "from": "overdue",
+          "to": "partially_paid",
+          "action": "record_payment",
+          "permission": "sales.payment_in.create"
+        },
+        {
+          "from": "overdue",
+          "to": "paid",
+          "action": "record_payment",
+          "permission": "sales.payment_in.create"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "credit_limit_block",
+      "entity": "invoice",
+      "when": {
+        "field": "total",
+        "op": ">",
+        "value": "credit_limit"
+      },
+      "then": {
+        "block_if": "invoice total plus open balance exceeds the customer credit limit"
+      }
+    },
+    {
+      "key": "overdue_invoice_notify",
+      "entity": "invoice",
+      "when": {
+        "field": "status",
+        "op": "=",
+        "value": "overdue"
+      },
+      "then": {
+        "notify": "sales_manager"
+      }
+    },
+    {
+      "key": "large_discount_approval",
+      "entity": "quote_line",
+      "when": {
+        "field": "discount_percent",
+        "op": ">",
+        "value": 15
+      },
+      "then": {
+        "require_approval": "manager"
+      }
+    },
+    {
+      "key": "customer_on_hold_block",
+      "entity": "sales_order",
+      "when": {
+        "field": "customer",
+        "op": "not_empty",
+        "value": null
+      },
+      "then": {
+        "block_if": "customer is on hold"
+      }
+    }
+  ],
+  "permissions": [
+    "sales.view",
+    "sales.customer.view",
+    "sales.customer.create",
+    "sales.customer.edit",
+    "sales.contact.view",
+    "sales.contact.create",
+    "sales.contact.edit",
+    "sales.contact.delete",
+    "sales.deal.view",
+    "sales.deal.create",
+    "sales.deal.edit",
+    "sales.deal.delete",
+    "sales.quote.view",
+    "sales.quote.create",
+    "sales.quote.edit",
+    "sales.quote.approve",
+    "sales.quote.delete",
+    "sales.quote_line.view",
+    "sales.quote_line.create",
+    "sales.quote_line.edit",
+    "sales.sales_order.view",
+    "sales.sales_order.create",
+    "sales.sales_order.edit",
+    "sales.sales_order.approve",
+    "sales.so_line.view",
+    "sales.so_line.create",
+    "sales.so_line.edit",
+    "sales.delivery.view",
+    "sales.delivery.create",
+    "sales.delivery.edit",
+    "sales.invoice.view",
+    "sales.invoice.create",
+    "sales.invoice.edit",
+    "sales.invoice.approve",
+    "sales.invoice_line.view",
+    "sales.invoice_line.create",
+    "sales.invoice_line.edit",
+    "sales.payment_in.view",
+    "sales.payment_in.create",
+    "sales.payment_in.edit",
+    "sales.credit_note.view",
+    "sales.credit_note.create",
+    "sales.credit_note.edit",
+    "sales.credit_note.approve"
+  ],
+  "screens": [
+    "Sales_01_Dashboard",
+    "Sales_02_Pipeline",
+    "Sales_03_Deal",
+    "Sales_04_Customers",
+    "Sales_05_Customer",
+    "Sales_06_Orders",
+    "Sales_07_Quote",
+    "Sales_08_Invoices",
+    "Sales_09_NewInvoice"
+  ],
+  "reports": [
+    "sales_by_customer",
+    "sales_by_product",
+    "pipeline",
+    "receivables_ageing",
+    "overdue_invoices",
+    "quote_conversion",
+    "sales_tax_summary"
+  ]
+}

@@ -1,0 +1,778 @@
+{
+  "key": "service",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "Service desk",
+  "icon": "wrench",
+  "settings": {
+    "sla_enabled": true,
+    "default_priority": "normal",
+    "warranty_alert_days": 30,
+    "require_signature_on_visit": true,
+    "customer_notifications": true
+  },
+  "entities": [
+    {
+      "key": "ticket",
+      "label": "Ticket",
+      "plural": "Tickets",
+      "table": "tickets",
+      "id_prefix": "TKT",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered TKT-YYYY-NNNN"
+        },
+        {
+          "key": "subject",
+          "label": "Subject",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "asset",
+          "label": "Asset",
+          "type": "ref",
+          "system": true,
+          "ref": "asset"
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "type": "select",
+          "system": true,
+          "options": [
+            "low",
+            "normal",
+            "high",
+            "urgent"
+          ],
+          "required": true,
+          "default": "normal"
+        },
+        {
+          "key": "channel",
+          "label": "Channel",
+          "type": "select",
+          "system": true,
+          "options": [
+            "phone",
+            "email",
+            "walk_in",
+            "whatsapp",
+            "portal"
+          ],
+          "required": true,
+          "default": "phone"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "new",
+            "open",
+            "in_progress",
+            "waiting_customer",
+            "resolved",
+            "closed",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "new"
+        },
+        {
+          "key": "assignee",
+          "label": "Assignee",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "due_at",
+          "label": "Due at",
+          "type": "datetime",
+          "system": true
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "subject",
+          "customer",
+          "priority",
+          "assignee",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "priority",
+          "customer"
+        ],
+        "search": [
+          "number",
+          "subject"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "subject",
+              "customer",
+              "asset",
+              "priority"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "channel",
+              "status",
+              "assignee",
+              "due_at",
+              "description"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "field_visit",
+      "label": "Field visit",
+      "plural": "Field visits",
+      "table": "field_visits",
+      "id_prefix": "VISIT",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered VISIT-YYYY-NNNN"
+        },
+        {
+          "key": "ticket",
+          "label": "Ticket",
+          "type": "ref",
+          "system": true,
+          "ref": "ticket"
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer",
+          "required": true
+        },
+        {
+          "key": "technician",
+          "label": "Technician",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "scheduled_at",
+          "label": "Scheduled at",
+          "type": "datetime",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "completed_at",
+          "label": "Completed at",
+          "type": "datetime",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "scheduled",
+            "en_route",
+            "on_site",
+            "completed",
+            "cancelled",
+            "no_show"
+          ],
+          "required": true,
+          "default": "scheduled"
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        },
+        {
+          "key": "signature",
+          "label": "Signature",
+          "type": "file",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "ticket",
+          "customer",
+          "technician",
+          "scheduled_at",
+          "completed_at"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "technician"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "ticket",
+              "customer",
+              "technician",
+              "scheduled_at"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "completed_at",
+              "status",
+              "notes",
+              "signature"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "asset",
+      "label": "Asset",
+      "plural": "Assets",
+      "table": "assets",
+      "id_prefix": "AST",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer"
+        },
+        {
+          "key": "serial_no",
+          "label": "Serial no",
+          "type": "text",
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "installed_on",
+          "label": "Installed on",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "warranty_until",
+          "label": "Warranty until",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "under_repair",
+            "retired"
+          ],
+          "required": true,
+          "default": "active"
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "name",
+          "customer",
+          "serial_no",
+          "warranty_until",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "customer"
+        ],
+        "search": [
+          "code",
+          "name",
+          "serial_no"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "name",
+              "customer",
+              "serial_no"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "installed_on",
+              "warranty_until",
+              "status",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "sla_policy",
+      "label": "SLA policy",
+      "plural": "SLA policies",
+      "table": "sla_policies",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "priority",
+          "label": "Priority",
+          "type": "select",
+          "system": true,
+          "options": [
+            "low",
+            "normal",
+            "high",
+            "urgent"
+          ],
+          "required": true,
+          "default": "normal"
+        },
+        {
+          "key": "response_hours",
+          "label": "Response within (hours)",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "resolution_hours",
+          "label": "Resolve within (hours)",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "is_active",
+          "label": "Active",
+          "type": "bool",
+          "system": true,
+          "default": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "name",
+          "priority",
+          "response_hours",
+          "resolution_hours",
+          "is_active"
+        ],
+        "filters": [],
+        "search": [
+          "name"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "name",
+              "priority",
+              "response_hours"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "resolution_hours",
+              "is_active"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "knowledge_article",
+      "label": "Knowledge article",
+      "plural": "Knowledge base",
+      "table": "knowledge_articles",
+      "id_prefix": "KB",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered KB-YYYY-NNNN"
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "published",
+            "archived"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "body",
+          "label": "Body",
+          "type": "longtext",
+          "system": true
+        },
+        {
+          "key": "is_public",
+          "label": "Public",
+          "type": "bool",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "title",
+          "category",
+          "status",
+          "body",
+          "is_public"
+        ],
+        "filters": [
+          "status",
+          "category"
+        ],
+        "search": [
+          "number",
+          "title",
+          "category"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "title",
+              "category"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "status",
+              "body",
+              "is_public"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "ticket",
+      "states": [
+        "new",
+        "open",
+        "in_progress",
+        "waiting_customer",
+        "resolved",
+        "closed",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "new",
+          "to": "open",
+          "action": "triage",
+          "permission": "service.ticket.edit"
+        },
+        {
+          "from": "open",
+          "to": "in_progress",
+          "action": "start",
+          "permission": "service.ticket.edit"
+        },
+        {
+          "from": "in_progress",
+          "to": "waiting_customer",
+          "action": "wait",
+          "permission": "service.ticket.edit"
+        },
+        {
+          "from": "waiting_customer",
+          "to": "in_progress",
+          "action": "resume",
+          "permission": "service.ticket.edit"
+        },
+        {
+          "from": "in_progress",
+          "to": "resolved",
+          "action": "resolve",
+          "permission": "service.ticket.edit"
+        },
+        {
+          "from": "resolved",
+          "to": "closed",
+          "action": "close",
+          "permission": "service.ticket.approve"
+        },
+        {
+          "from": "new",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "service.ticket.edit"
+        }
+      ]
+    },
+    {
+      "entity": "field_visit",
+      "states": [
+        "scheduled",
+        "en_route",
+        "on_site",
+        "completed",
+        "cancelled",
+        "no_show"
+      ],
+      "transitions": [
+        {
+          "from": "scheduled",
+          "to": "en_route",
+          "action": "depart",
+          "permission": "service.field_visit.edit"
+        },
+        {
+          "from": "en_route",
+          "to": "on_site",
+          "action": "arrive",
+          "permission": "service.field_visit.edit"
+        },
+        {
+          "from": "on_site",
+          "to": "completed",
+          "action": "complete",
+          "permission": "service.field_visit.edit",
+          "guards": [
+            "signature_captured"
+          ]
+        },
+        {
+          "from": "scheduled",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "service.field_visit.edit"
+        },
+        {
+          "from": "scheduled",
+          "to": "no_show",
+          "action": "no_show",
+          "permission": "service.field_visit.edit"
+        }
+      ]
+    },
+    {
+      "entity": "knowledge_article",
+      "states": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "published",
+          "action": "publish",
+          "permission": "service.knowledge_article.approve"
+        },
+        {
+          "from": "published",
+          "to": "archived",
+          "action": "archive",
+          "permission": "service.knowledge_article.edit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "sla_breach_notify",
+      "entity": "ticket",
+      "when": {
+        "field": "priority",
+        "op": "=",
+        "value": "urgent"
+      },
+      "then": {
+        "notify": "service_manager"
+      }
+    },
+    {
+      "key": "warranty_expiring_notify",
+      "entity": "asset",
+      "when": {
+        "field": "status",
+        "op": "=",
+        "value": "active"
+      },
+      "then": {
+        "notify": "service_manager"
+      }
+    },
+    {
+      "key": "close_unresolved_block",
+      "entity": "ticket",
+      "when": {
+        "field": "status",
+        "op": "=",
+        "value": "in_progress"
+      },
+      "then": {
+        "block_if": "ticket must be resolved before it can be closed"
+      }
+    }
+  ],
+  "permissions": [
+    "service.view",
+    "service.ticket.view",
+    "service.ticket.create",
+    "service.ticket.edit",
+    "service.ticket.approve",
+    "service.field_visit.view",
+    "service.field_visit.create",
+    "service.field_visit.edit",
+    "service.asset.view",
+    "service.asset.create",
+    "service.asset.edit",
+    "service.sla_policy.view",
+    "service.sla_policy.create",
+    "service.sla_policy.edit",
+    "service.knowledge_article.view",
+    "service.knowledge_article.create",
+    "service.knowledge_article.edit",
+    "service.knowledge_article.approve",
+    "service.knowledge_article.delete"
+  ],
+  "screens": [
+    "Service_01_Dashboard",
+    "Service_02_Tickets",
+    "Service_03_Ticket",
+    "Service_04_FieldVisits",
+    "Service_05_Assets",
+    "Service_06_SLA",
+    "Service_07_Knowledge"
+  ],
+  "reports": [
+    "tickets_by_status",
+    "sla_compliance",
+    "resolution_time",
+    "technician_workload",
+    "warranty_expiring",
+    "repeat_issues"
+  ]
+}

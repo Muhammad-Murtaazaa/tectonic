@@ -1,0 +1,932 @@
+{
+  "key": "people",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "People",
+  "icon": "users",
+  "settings": {
+    "payroll_day": 1,
+    "work_week_days": 6,
+    "annual_leave_days": 14,
+    "sick_leave_days": 8,
+    "eobi_enabled": true,
+    "income_tax_enabled": true,
+    "overtime_multiplier": 1.5
+  },
+  "entities": [
+    {
+      "key": "employee",
+      "label": "Employee",
+      "plural": "Employees",
+      "table": "employees",
+      "id_prefix": "EMP",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "cnic",
+          "label": "CNIC",
+          "type": "cnic",
+          "system": true
+        },
+        {
+          "key": "phone",
+          "label": "Phone",
+          "type": "phone",
+          "system": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "system": true
+        },
+        {
+          "key": "department",
+          "label": "Department",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "designation",
+          "label": "Designation",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "joined_on",
+          "label": "Joined on",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "monthly_salary",
+          "label": "Monthly salary",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "on_leave",
+            "probation",
+            "resigned",
+            "terminated"
+          ],
+          "required": true,
+          "default": "active"
+        },
+        {
+          "key": "address",
+          "label": "Address",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "name",
+          "department",
+          "designation",
+          "monthly_salary",
+          "status"
+        ],
+        "filters": [
+          "department",
+          "status"
+        ],
+        "search": [
+          "code",
+          "name",
+          "phone",
+          "cnic"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "name",
+              "cnic",
+              "phone",
+              "email",
+              "department"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "designation",
+              "joined_on",
+              "monthly_salary",
+              "status",
+              "address"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "attendance",
+      "label": "Attendance",
+      "plural": "Attendance",
+      "table": "attendance",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "employee",
+          "label": "Employee",
+          "type": "ref",
+          "system": true,
+          "ref": "employee",
+          "required": true
+        },
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "present",
+            "absent",
+            "late",
+            "half_day",
+            "leave",
+            "holiday"
+          ],
+          "required": true,
+          "default": "present"
+        },
+        {
+          "key": "clock_in",
+          "label": "Clock in",
+          "type": "datetime",
+          "system": true
+        },
+        {
+          "key": "clock_out",
+          "label": "Clock out",
+          "type": "datetime",
+          "system": true
+        },
+        {
+          "key": "overtime_hours",
+          "label": "Overtime hours",
+          "type": "number",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "employee",
+          "date",
+          "status",
+          "clock_in",
+          "clock_out",
+          "overtime_hours"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "employee",
+              "date",
+              "status"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "clock_in",
+              "clock_out",
+              "overtime_hours"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "leave_request",
+      "label": "Leave request",
+      "plural": "Leave requests",
+      "table": "leave_requests",
+      "id_prefix": "LV",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered LV-YYYY-NNNN"
+        },
+        {
+          "key": "employee",
+          "label": "Employee",
+          "type": "ref",
+          "system": true,
+          "ref": "employee",
+          "required": true
+        },
+        {
+          "key": "leave_type",
+          "label": "Leave type",
+          "type": "select",
+          "system": true,
+          "options": [
+            "annual",
+            "sick",
+            "casual",
+            "unpaid",
+            "maternity",
+            "other"
+          ],
+          "required": true,
+          "default": "annual"
+        },
+        {
+          "key": "from_date",
+          "label": "From",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "to_date",
+          "label": "To",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "days",
+          "label": "Days",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "submitted",
+            "approved",
+            "rejected",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "reason",
+          "label": "Reason",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "employee",
+          "leave_type",
+          "from_date",
+          "to_date",
+          "days"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "employee",
+              "leave_type",
+              "from_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "to_date",
+              "days",
+              "status",
+              "reason"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "payroll_run",
+      "label": "Payroll run",
+      "plural": "Payroll runs",
+      "table": "payroll_runs",
+      "id_prefix": "PAYROLL",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered PAYROLL-YYYY-NNNN"
+        },
+        {
+          "key": "period_label",
+          "label": "Period",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "help": "e.g. 2026-12"
+        },
+        {
+          "key": "pay_date",
+          "label": "Pay date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "employee_count",
+          "label": "Employees",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "gross_total",
+          "label": "Gross total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "deductions_total",
+          "label": "Deductions",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "net_total",
+          "label": "Net total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "calculated",
+            "approved",
+            "paid",
+            "posted",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "period_label",
+          "pay_date",
+          "employee_count",
+          "gross_total",
+          "deductions_total"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "period_label"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "period_label",
+              "pay_date",
+              "employee_count"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "gross_total",
+              "deductions_total",
+              "net_total",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "payslip",
+      "label": "Payslip",
+      "plural": "Payslips",
+      "table": "payslips",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "payroll_run",
+          "label": "Payroll run",
+          "type": "ref",
+          "system": true,
+          "ref": "payroll_run",
+          "required": true
+        },
+        {
+          "key": "employee",
+          "label": "Employee",
+          "type": "ref",
+          "system": true,
+          "ref": "employee",
+          "required": true
+        },
+        {
+          "key": "basic",
+          "label": "Basic",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "allowances",
+          "label": "Allowances",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "overtime",
+          "label": "Overtime",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "deductions",
+          "label": "Deductions",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "income_tax",
+          "label": "Income tax",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "eobi",
+          "label": "EOBI",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "net_pay",
+          "label": "Net pay",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "issued",
+            "paid"
+          ],
+          "required": true,
+          "default": "draft"
+        }
+      ],
+      "list": {
+        "columns": [
+          "payroll_run",
+          "employee",
+          "basic",
+          "allowances",
+          "overtime",
+          "deductions"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "payroll_run",
+              "employee",
+              "basic",
+              "allowances",
+              "overtime"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "deductions",
+              "income_tax",
+              "eobi",
+              "net_pay",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "candidate",
+      "label": "Candidate",
+      "plural": "Candidates",
+      "table": "candidates",
+      "id_prefix": "CAND",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered CAND-YYYY-NNNN"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "applied_for",
+          "label": "Applied for",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "phone",
+          "label": "Phone",
+          "type": "phone",
+          "system": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "system": true
+        },
+        {
+          "key": "stage",
+          "label": "Stage",
+          "type": "select",
+          "system": true,
+          "options": [
+            "applied",
+            "screening",
+            "interview",
+            "offer",
+            "hired",
+            "rejected"
+          ],
+          "required": true,
+          "default": "applied"
+        },
+        {
+          "key": "resume",
+          "label": "Resume",
+          "type": "file",
+          "system": true
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "name",
+          "applied_for",
+          "stage",
+          "phone"
+        ],
+        "filters": [
+          "stage"
+        ],
+        "search": [
+          "number",
+          "name",
+          "applied_for"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "name",
+              "applied_for",
+              "phone"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "email",
+              "stage",
+              "resume",
+              "notes"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "leave_request",
+      "states": [
+        "draft",
+        "submitted",
+        "approved",
+        "rejected",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "submitted",
+          "action": "submit",
+          "permission": "people.leave_request.edit"
+        },
+        {
+          "from": "submitted",
+          "to": "approved",
+          "action": "approve",
+          "permission": "people.leave_request.approve",
+          "guards": [
+            "leave_balance_ok"
+          ]
+        },
+        {
+          "from": "submitted",
+          "to": "rejected",
+          "action": "reject",
+          "permission": "people.leave_request.approve"
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "people.leave_request.edit"
+        }
+      ]
+    },
+    {
+      "entity": "payroll_run",
+      "states": [
+        "draft",
+        "calculated",
+        "approved",
+        "paid",
+        "posted",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "calculated",
+          "action": "calculate",
+          "permission": "people.payroll_run.edit"
+        },
+        {
+          "from": "calculated",
+          "to": "approved",
+          "action": "approve",
+          "permission": "people.payroll_run.approve"
+        },
+        {
+          "from": "approved",
+          "to": "paid",
+          "action": "pay",
+          "permission": "people.payroll_run.approve"
+        },
+        {
+          "from": "paid",
+          "to": "posted",
+          "action": "post",
+          "permission": "people.payroll_run.approve",
+          "guards": [
+            "period_open"
+          ]
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "people.payroll_run.edit"
+        }
+      ]
+    },
+    {
+      "entity": "candidate",
+      "states": [
+        "applied",
+        "screening",
+        "interview",
+        "offer",
+        "hired",
+        "rejected"
+      ],
+      "transitions": [
+        {
+          "from": "applied",
+          "to": "screening",
+          "action": "screen",
+          "permission": "people.candidate.edit"
+        },
+        {
+          "from": "screening",
+          "to": "interview",
+          "action": "interview",
+          "permission": "people.candidate.edit"
+        },
+        {
+          "from": "interview",
+          "to": "offer",
+          "action": "offer",
+          "permission": "people.candidate.approve"
+        },
+        {
+          "from": "offer",
+          "to": "hired",
+          "action": "hire",
+          "permission": "people.employee.create"
+        },
+        {
+          "from": "applied",
+          "to": "rejected",
+          "action": "reject",
+          "permission": "people.candidate.edit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "leave_balance_block",
+      "entity": "leave_request",
+      "when": {
+        "field": "days",
+        "op": ">",
+        "value": "leave_balance"
+      },
+      "then": {
+        "block_if": "leave days exceed the employee leave balance"
+      }
+    },
+    {
+      "key": "payroll_variance_notify",
+      "entity": "payroll_run",
+      "when": {
+        "field": "net_total",
+        "op": ">",
+        "value": 0
+      },
+      "then": {
+        "notify": "owner"
+      }
+    },
+    {
+      "key": "absent_streak_notify",
+      "entity": "attendance",
+      "when": {
+        "field": "status",
+        "op": "=",
+        "value": "absent"
+      },
+      "then": {
+        "notify": "hr"
+      }
+    }
+  ],
+  "permissions": [
+    "people.view",
+    "people.employee.view",
+    "people.employee.create",
+    "people.employee.edit",
+    "people.attendance.view",
+    "people.attendance.create",
+    "people.attendance.edit",
+    "people.leave_request.view",
+    "people.leave_request.create",
+    "people.leave_request.edit",
+    "people.leave_request.approve",
+    "people.payroll_run.view",
+    "people.payroll_run.create",
+    "people.payroll_run.edit",
+    "people.payroll_run.approve",
+    "people.payslip.view",
+    "people.payslip.create",
+    "people.payslip.edit",
+    "people.candidate.view",
+    "people.candidate.create",
+    "people.candidate.edit",
+    "people.candidate.approve",
+    "people.candidate.delete"
+  ],
+  "screens": [
+    "People_01_Dashboard",
+    "People_02_Directory",
+    "People_03_Employee",
+    "People_04_Attendance",
+    "People_05_Leave",
+    "People_06_Payroll",
+    "People_07_Payslip",
+    "People_08_Recruiting"
+  ],
+  "reports": [
+    "headcount_by_department",
+    "attendance_summary",
+    "leave_balance",
+    "payroll_summary",
+    "salary_cost_by_department",
+    "recruiting_pipeline"
+  ]
+}

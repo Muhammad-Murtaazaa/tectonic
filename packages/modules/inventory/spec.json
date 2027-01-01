@@ -1,0 +1,1205 @@
+{
+  "key": "inventory",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "Inventory",
+  "icon": "box",
+  "settings": {
+    "track_lots": true,
+    "allow_negative": false,
+    "valuation_method": "moving_average",
+    "uoms": [
+      {
+        "name": "bale",
+        "base": "kg",
+        "factor": 170
+      }
+    ],
+    "low_stock_alerts": true,
+    "default_warehouse": null
+  },
+  "entities": [
+    {
+      "key": "product",
+      "label": "Product",
+      "plural": "Products",
+      "table": "products",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "sku",
+          "label": "SKU",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "category",
+          "label": "Category",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "barcode",
+          "label": "Barcode",
+          "type": "text",
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "base_uom",
+          "label": "Unit",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "help": "Base unit of measure, e.g. kg, pcs, litre"
+        },
+        {
+          "key": "sale_price",
+          "label": "Sale price",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "cost",
+          "label": "Cost",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "reorder_point",
+          "label": "Reorder at",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "reorder_qty",
+          "label": "Reorder qty",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "track_lots",
+          "label": "Track lots",
+          "type": "bool",
+          "system": true
+        },
+        {
+          "key": "tax_rate",
+          "label": "Tax rate %",
+          "type": "percent",
+          "system": true,
+          "min": 0,
+          "max": 100,
+          "default": 18
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "discontinued",
+            "inactive"
+          ],
+          "required": true,
+          "default": "active"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "name",
+          "sku",
+          "category",
+          "base_uom",
+          "sale_price",
+          "status"
+        ],
+        "filters": [
+          "category",
+          "status"
+        ],
+        "search": [
+          "name",
+          "sku",
+          "barcode"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "sku",
+              "name",
+              "category",
+              "barcode",
+              "base_uom",
+              "sale_price",
+              "cost"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "reorder_point",
+              "reorder_qty",
+              "track_lots",
+              "tax_rate",
+              "status",
+              "description"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "uom",
+      "label": "Unit of measure",
+      "plural": "Units of measure",
+      "table": "uoms",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "symbol",
+          "label": "Symbol",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true
+        },
+        {
+          "key": "base_uom",
+          "label": "Base unit",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "factor",
+          "label": "Factor to base",
+          "type": "number",
+          "system": true,
+          "min": 0,
+          "help": "e.g. bale = 170 kg"
+        },
+        {
+          "key": "is_active",
+          "label": "Active",
+          "type": "bool",
+          "system": true,
+          "default": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "name",
+          "symbol",
+          "base_uom",
+          "factor",
+          "is_active"
+        ],
+        "filters": [],
+        "search": [
+          "name",
+          "symbol",
+          "base_uom"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "name",
+              "symbol",
+              "base_uom"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "factor",
+              "is_active"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "warehouse",
+      "label": "Warehouse",
+      "plural": "Warehouses",
+      "table": "warehouses",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "kind",
+          "label": "Kind",
+          "type": "select",
+          "system": true,
+          "options": [
+            "warehouse",
+            "store",
+            "factory",
+            "branch"
+          ],
+          "required": true,
+          "default": "warehouse"
+        },
+        {
+          "key": "address",
+          "label": "Address",
+          "type": "longtext",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "inactive"
+          ],
+          "required": true,
+          "default": "active"
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "name",
+          "kind",
+          "address",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "code",
+          "name"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "name",
+              "kind"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "address",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "bin",
+      "label": "Bin",
+      "plural": "Bins",
+      "table": "bins",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "mono": true
+        },
+        {
+          "key": "warehouse",
+          "label": "Warehouse",
+          "type": "ref",
+          "system": true,
+          "ref": "warehouse",
+          "required": true
+        },
+        {
+          "key": "zone",
+          "label": "Zone",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "aisle",
+          "label": "Aisle",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "blocked",
+            "inactive"
+          ],
+          "required": true,
+          "default": "active"
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "warehouse",
+          "zone",
+          "aisle",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "code",
+          "zone",
+          "aisle"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "warehouse",
+              "zone"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "aisle",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "lot",
+      "label": "Lot",
+      "plural": "Lots",
+      "table": "lots",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "code",
+          "label": "Lot code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "mono": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "received_on",
+          "label": "Received on",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "expires_on",
+          "label": "Expires on",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "supplier",
+          "label": "Supplier",
+          "type": "ref",
+          "system": true,
+          "ref": "supplier"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "available",
+            "quarantine",
+            "expired",
+            "consumed"
+          ],
+          "required": true,
+          "default": "available"
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "product",
+          "received_on",
+          "expires_on",
+          "supplier",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "code"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "product",
+              "received_on"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "expires_on",
+              "supplier",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "stock_move",
+      "label": "Stock movement",
+      "plural": "Stock movements",
+      "table": "stock_moves",
+      "id_prefix": "SM",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered SM-YYYY-NNNN"
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "warehouse",
+          "label": "Warehouse",
+          "type": "ref",
+          "system": true,
+          "ref": "warehouse",
+          "required": true
+        },
+        {
+          "key": "lot",
+          "label": "Lot",
+          "type": "ref",
+          "system": true,
+          "ref": "lot"
+        },
+        {
+          "key": "kind",
+          "label": "Kind",
+          "type": "select",
+          "system": true,
+          "options": [
+            "receipt",
+            "issue",
+            "transfer_in",
+            "transfer_out",
+            "adjustment",
+            "return"
+          ],
+          "required": true
+        },
+        {
+          "key": "qty",
+          "label": "Qty",
+          "type": "qty",
+          "system": true
+        },
+        {
+          "key": "unit_cost",
+          "label": "Unit cost",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "moved_at",
+          "label": "Moved at",
+          "type": "datetime",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "source_type",
+          "label": "Source type",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "source_id",
+          "label": "Source id",
+          "type": "text",
+          "system": true,
+          "mono": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "product",
+          "warehouse",
+          "kind",
+          "qty",
+          "moved_at"
+        ],
+        "filters": [
+          "kind",
+          "warehouse",
+          "product"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "product",
+              "warehouse",
+              "lot",
+              "kind"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "qty",
+              "unit_cost",
+              "moved_at",
+              "source_type",
+              "source_id"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "stock_level",
+      "label": "Stock level",
+      "plural": "Stock levels",
+      "table": "stock_levels",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "warehouse",
+          "label": "Warehouse",
+          "type": "ref",
+          "system": true,
+          "ref": "warehouse",
+          "required": true
+        },
+        {
+          "key": "on_hand",
+          "label": "On hand",
+          "type": "qty",
+          "system": true
+        },
+        {
+          "key": "reserved",
+          "label": "Reserved",
+          "type": "qty",
+          "system": true
+        },
+        {
+          "key": "available",
+          "label": "Available",
+          "type": "qty",
+          "system": true
+        },
+        {
+          "key": "avg_cost",
+          "label": "Average cost",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "value",
+          "label": "Stock value",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "product",
+          "warehouse",
+          "on_hand",
+          "reserved",
+          "available",
+          "value"
+        ],
+        "filters": [
+          "warehouse",
+          "product"
+        ],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "product",
+              "warehouse",
+              "on_hand",
+              "reserved"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "available",
+              "avg_cost",
+              "value"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "stock_count",
+      "label": "Stock count",
+      "plural": "Stock counts",
+      "table": "stock_counts",
+      "id_prefix": "CNT",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered CNT-YYYY-NNNN"
+        },
+        {
+          "key": "warehouse",
+          "label": "Warehouse",
+          "type": "ref",
+          "system": true,
+          "ref": "warehouse",
+          "required": true
+        },
+        {
+          "key": "count_date",
+          "label": "Count date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "counting",
+            "review",
+            "posted",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "variance_lines",
+          "label": "Variance lines",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "warehouse",
+          "count_date",
+          "status",
+          "variance_lines",
+          "notes"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "warehouse",
+              "count_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "status",
+              "variance_lines",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "count_line",
+      "label": "Count line",
+      "plural": "Count lines",
+      "table": "count_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "stock_count",
+          "label": "Stock count",
+          "type": "ref",
+          "system": true,
+          "ref": "stock_count",
+          "required": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "system_qty",
+          "label": "System qty",
+          "type": "qty",
+          "system": true
+        },
+        {
+          "key": "counted_qty",
+          "label": "Counted qty",
+          "type": "qty",
+          "system": true
+        },
+        {
+          "key": "variance_qty",
+          "label": "Variance",
+          "type": "qty",
+          "system": true
+        },
+        {
+          "key": "variance_value",
+          "label": "Variance value",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "stock_count",
+          "product",
+          "system_qty",
+          "counted_qty",
+          "variance_qty",
+          "variance_value"
+        ],
+        "filters": [],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "stock_count",
+              "product",
+              "system_qty"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "counted_qty",
+              "variance_qty",
+              "variance_value"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "transfer",
+      "label": "Stock transfer",
+      "plural": "Stock transfers",
+      "table": "transfers",
+      "id_prefix": "TRF",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered TRF-YYYY-NNNN"
+        },
+        {
+          "key": "from_warehouse",
+          "label": "From",
+          "type": "ref",
+          "system": true,
+          "ref": "warehouse",
+          "required": true
+        },
+        {
+          "key": "to_warehouse",
+          "label": "To",
+          "type": "ref",
+          "system": true,
+          "ref": "warehouse",
+          "required": true
+        },
+        {
+          "key": "transfer_date",
+          "label": "Date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "dispatched",
+            "in_transit",
+            "received",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "from_warehouse",
+          "to_warehouse",
+          "transfer_date",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "from_warehouse",
+              "to_warehouse"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "transfer_date",
+              "status",
+              "notes"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "stock_count",
+      "states": [
+        "draft",
+        "counting",
+        "review",
+        "posted",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "counting",
+          "action": "start",
+          "permission": "inventory.stock_count.create"
+        },
+        {
+          "from": "counting",
+          "to": "review",
+          "action": "submit",
+          "permission": "inventory.stock_count.edit"
+        },
+        {
+          "from": "review",
+          "to": "posted",
+          "action": "post",
+          "permission": "inventory.stock_count.approve",
+          "guards": [
+            "variance_reviewed"
+          ]
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "inventory.stock_count.edit"
+        }
+      ]
+    },
+    {
+      "entity": "transfer",
+      "states": [
+        "draft",
+        "dispatched",
+        "in_transit",
+        "received",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "dispatched",
+          "action": "dispatch",
+          "permission": "inventory.transfer.edit",
+          "guards": [
+            "stock_available"
+          ]
+        },
+        {
+          "from": "dispatched",
+          "to": "in_transit",
+          "action": "ship",
+          "permission": "inventory.transfer.edit"
+        },
+        {
+          "from": "in_transit",
+          "to": "received",
+          "action": "receive",
+          "permission": "inventory.transfer.approve"
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "inventory.transfer.edit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "low_stock_alert",
+      "entity": "product",
+      "when": {
+        "field": "reorder_point",
+        "op": ">",
+        "value": 0
+      },
+      "then": {
+        "notify": "store_keeper"
+      }
+    },
+    {
+      "key": "negative_stock_block",
+      "entity": "stock_level",
+      "when": {
+        "field": "available",
+        "op": "<",
+        "value": 0
+      },
+      "then": {
+        "block_if": "stock would go negative and allow_negative is off"
+      }
+    },
+    {
+      "key": "count_variance_approval",
+      "entity": "stock_count",
+      "when": {
+        "field": "variance_lines",
+        "op": ">",
+        "value": 0
+      },
+      "then": {
+        "require_approval": "manager"
+      }
+    }
+  ],
+  "permissions": [
+    "inventory.view",
+    "inventory.product.view",
+    "inventory.product.create",
+    "inventory.product.edit",
+    "inventory.product.delete",
+    "inventory.uom.view",
+    "inventory.uom.create",
+    "inventory.uom.edit",
+    "inventory.warehouse.view",
+    "inventory.warehouse.create",
+    "inventory.warehouse.edit",
+    "inventory.bin.view",
+    "inventory.bin.create",
+    "inventory.bin.edit",
+    "inventory.bin.delete",
+    "inventory.lot.view",
+    "inventory.lot.create",
+    "inventory.lot.edit",
+    "inventory.stock_move.view",
+    "inventory.stock_move.create",
+    "inventory.stock_move.edit",
+    "inventory.stock_level.view",
+    "inventory.stock_level.create",
+    "inventory.stock_level.edit",
+    "inventory.stock_count.view",
+    "inventory.stock_count.create",
+    "inventory.stock_count.edit",
+    "inventory.stock_count.approve",
+    "inventory.count_line.view",
+    "inventory.count_line.create",
+    "inventory.count_line.edit",
+    "inventory.transfer.view",
+    "inventory.transfer.create",
+    "inventory.transfer.edit",
+    "inventory.transfer.approve"
+  ],
+  "screens": [
+    "Inventory_01_Dashboard",
+    "Inventory_02_Products",
+    "Inventory_03_Product",
+    "Inventory_04_StockLevels",
+    "Inventory_05_Movements",
+    "Inventory_06_Transfer",
+    "Inventory_07_StockCount",
+    "Inventory_08_Reorder"
+  ],
+  "reports": [
+    "stock_valuation",
+    "slow_movers",
+    "reorder",
+    "stock_ageing",
+    "movements_by_product",
+    "count_variances",
+    "lot_expiry"
+  ]
+}

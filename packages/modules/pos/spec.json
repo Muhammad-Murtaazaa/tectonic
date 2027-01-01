@@ -1,0 +1,845 @@
+{
+  "key": "pos",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "Point of sale",
+  "icon": "cart",
+  "settings": {
+    "fbr_pos": false,
+    "max_discount_percent": 10,
+    "require_customer_for_credit": true,
+    "receipt_footer": "Thank you for shopping with us.",
+    "allow_offline_sales": true,
+    "sales_tax_rate": 18
+  },
+  "entities": [
+    {
+      "key": "register",
+      "label": "Register",
+      "plural": "Registers",
+      "table": "registers",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "warehouse",
+          "label": "Location",
+          "type": "ref",
+          "system": true,
+          "ref": "warehouse"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "inactive"
+          ],
+          "required": true,
+          "default": "active"
+        },
+        {
+          "key": "fbr_connected",
+          "label": "FBR connected",
+          "type": "bool",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "name",
+          "warehouse",
+          "status",
+          "fbr_connected"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "code",
+          "name"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "name",
+              "warehouse"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "status",
+              "fbr_connected"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "shift",
+      "label": "Shift",
+      "plural": "Shifts",
+      "table": "shifts",
+      "id_prefix": "SHIFT",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered SHIFT-YYYY-NNNN"
+        },
+        {
+          "key": "register",
+          "label": "Register",
+          "type": "ref",
+          "system": true,
+          "ref": "register",
+          "required": true
+        },
+        {
+          "key": "cashier",
+          "label": "Cashier",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "opened_at",
+          "label": "Opened at",
+          "type": "datetime",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "closed_at",
+          "label": "Closed at",
+          "type": "datetime",
+          "system": true
+        },
+        {
+          "key": "opening_cash",
+          "label": "Opening cash",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "expected_cash",
+          "label": "Expected cash",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "counted_cash",
+          "label": "Counted cash",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "variance",
+          "label": "Variance",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "open",
+            "closing",
+            "closed",
+            "reconciled"
+          ],
+          "required": true,
+          "default": "open"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "register",
+          "cashier",
+          "opened_at",
+          "expected_cash",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "register"
+        ],
+        "search": [
+          "number",
+          "cashier"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "register",
+              "cashier",
+              "opened_at",
+              "closed_at"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "opening_cash",
+              "expected_cash",
+              "counted_cash",
+              "variance",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "pos_order",
+      "label": "POS order",
+      "plural": "POS orders",
+      "table": "pos_orders",
+      "id_prefix": "POS",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered POS-YYYY-NNNN"
+        },
+        {
+          "key": "shift",
+          "label": "Shift",
+          "type": "ref",
+          "system": true,
+          "ref": "shift",
+          "required": true
+        },
+        {
+          "key": "customer",
+          "label": "Customer",
+          "type": "ref",
+          "system": true,
+          "ref": "customer"
+        },
+        {
+          "key": "sold_at",
+          "label": "Sold at",
+          "type": "datetime",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "open",
+            "paid",
+            "held",
+            "voided",
+            "refunded"
+          ],
+          "required": true,
+          "default": "open"
+        },
+        {
+          "key": "subtotal",
+          "label": "Subtotal",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "discount",
+          "label": "Discount",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "tax",
+          "label": "Sales tax",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "client_uuid",
+          "label": "Client UUID",
+          "type": "text",
+          "system": true,
+          "unique": true,
+          "mono": true,
+          "help": "Offline idempotency key"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "shift",
+          "customer",
+          "sold_at",
+          "total",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "shift"
+        ],
+        "search": [
+          "number",
+          "client_uuid"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "shift",
+              "customer",
+              "sold_at",
+              "status"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "subtotal",
+              "discount",
+              "tax",
+              "total",
+              "client_uuid"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "pos_order_line",
+      "label": "POS order line",
+      "plural": "POS order lines",
+      "table": "pos_order_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "pos_order",
+          "label": "POS order",
+          "type": "ref",
+          "system": true,
+          "ref": "pos_order",
+          "required": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "qty",
+          "label": "Qty",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "unit_price",
+          "label": "Unit price",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "discount",
+          "label": "Discount",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "line_total",
+          "label": "Line total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "pos_order",
+          "product",
+          "qty",
+          "unit_price",
+          "discount",
+          "line_total"
+        ],
+        "filters": [],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "pos_order",
+              "product",
+              "qty"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "unit_price",
+              "discount",
+              "line_total"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "pos_payment",
+      "label": "POS payment",
+      "plural": "POS payments",
+      "table": "pos_payments",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "pos_order",
+          "label": "POS order",
+          "type": "ref",
+          "system": true,
+          "ref": "pos_order",
+          "required": true
+        },
+        {
+          "key": "method",
+          "label": "Method",
+          "type": "select",
+          "system": true,
+          "options": [
+            "cash",
+            "card",
+            "mobile_wallet",
+            "bank_transfer"
+          ],
+          "required": true,
+          "default": "cash"
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "money",
+          "system": true,
+          "min": 0,
+          "required": true
+        },
+        {
+          "key": "tendered",
+          "label": "Tendered",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "change_due",
+          "label": "Change due",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "reference",
+          "label": "Reference",
+          "type": "text",
+          "system": true,
+          "mono": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "pos_order",
+          "method",
+          "amount",
+          "tendered",
+          "change_due",
+          "reference"
+        ],
+        "filters": [],
+        "search": [
+          "reference"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "pos_order",
+              "method",
+              "amount"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "tendered",
+              "change_due",
+              "reference"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "day_end_posting",
+      "label": "Day-end posting",
+      "plural": "Day-end postings",
+      "table": "day_end_postings",
+      "id_prefix": "DE",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered DE-YYYY-NNNN"
+        },
+        {
+          "key": "register",
+          "label": "Register",
+          "type": "ref",
+          "system": true,
+          "ref": "register",
+          "required": true
+        },
+        {
+          "key": "business_date",
+          "label": "Business date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "order_count",
+          "label": "Orders",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "gross_sales",
+          "label": "Gross sales",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "tax",
+          "label": "Sales tax",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "net_sales",
+          "label": "Net sales",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "posted",
+            "reversed"
+          ],
+          "required": true,
+          "default": "draft"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "register",
+          "business_date",
+          "order_count",
+          "gross_sales",
+          "tax"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "register",
+              "business_date",
+              "order_count"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "gross_sales",
+              "tax",
+              "net_sales",
+              "status"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "shift",
+      "states": [
+        "open",
+        "closing",
+        "closed",
+        "reconciled"
+      ],
+      "transitions": [
+        {
+          "from": "open",
+          "to": "closing",
+          "action": "start_close",
+          "permission": "pos.shift.edit"
+        },
+        {
+          "from": "closing",
+          "to": "closed",
+          "action": "close",
+          "permission": "pos.shift.approve",
+          "guards": [
+            "cash_counted"
+          ]
+        },
+        {
+          "from": "closed",
+          "to": "reconciled",
+          "action": "reconcile",
+          "permission": "pos.shift.approve"
+        }
+      ]
+    },
+    {
+      "entity": "pos_order",
+      "states": [
+        "open",
+        "paid",
+        "held",
+        "voided",
+        "refunded"
+      ],
+      "transitions": [
+        {
+          "from": "open",
+          "to": "held",
+          "action": "hold",
+          "permission": "pos.pos_order.edit"
+        },
+        {
+          "from": "held",
+          "to": "open",
+          "action": "resume",
+          "permission": "pos.pos_order.edit"
+        },
+        {
+          "from": "open",
+          "to": "paid",
+          "action": "pay",
+          "permission": "pos.pos_payment.create",
+          "guards": [
+            "stock_available"
+          ]
+        },
+        {
+          "from": "paid",
+          "to": "refunded",
+          "action": "refund",
+          "permission": "pos.pos_order.approve"
+        },
+        {
+          "from": "open",
+          "to": "voided",
+          "action": "void",
+          "permission": "pos.pos_order.approve"
+        }
+      ]
+    },
+    {
+      "entity": "day_end_posting",
+      "states": [
+        "draft",
+        "posted",
+        "reversed"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "posted",
+          "action": "post",
+          "permission": "pos.day_end_posting.approve",
+          "guards": [
+            "shifts_closed",
+            "period_open"
+          ]
+        },
+        {
+          "from": "posted",
+          "to": "reversed",
+          "action": "reverse",
+          "permission": "pos.day_end_posting.approve"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "large_discount_approval",
+      "entity": "pos_order",
+      "when": {
+        "field": "discount",
+        "op": ">",
+        "value": 5000
+      },
+      "then": {
+        "require_approval": "manager"
+      }
+    },
+    {
+      "key": "cash_variance_notify",
+      "entity": "shift",
+      "when": {
+        "field": "variance",
+        "op": "!=",
+        "value": 0
+      },
+      "then": {
+        "notify": "manager"
+      }
+    },
+    {
+      "key": "void_paid_order_block",
+      "entity": "pos_order",
+      "when": {
+        "field": "status",
+        "op": "=",
+        "value": "paid"
+      },
+      "then": {
+        "block_if": "paid POS orders are refunded, never voided or edited"
+      }
+    }
+  ],
+  "permissions": [
+    "pos.view",
+    "pos.register.view",
+    "pos.register.create",
+    "pos.register.edit",
+    "pos.register.delete",
+    "pos.shift.view",
+    "pos.shift.create",
+    "pos.shift.edit",
+    "pos.shift.approve",
+    "pos.pos_order.view",
+    "pos.pos_order.create",
+    "pos.pos_order.edit",
+    "pos.pos_order.approve",
+    "pos.pos_order_line.view",
+    "pos.pos_order_line.create",
+    "pos.pos_order_line.edit",
+    "pos.pos_payment.view",
+    "pos.pos_payment.create",
+    "pos.pos_payment.edit",
+    "pos.day_end_posting.view",
+    "pos.day_end_posting.create",
+    "pos.day_end_posting.edit",
+    "pos.day_end_posting.approve"
+  ],
+  "screens": [
+    "POS_01_Register",
+    "POS_02_Payment",
+    "POS_03_Complete",
+    "POS_04_Customer",
+    "POS_05_Orders",
+    "POS_06_ShiftClose",
+    "POS_07_DayEnd"
+  ],
+  "reports": [
+    "day_end_summary",
+    "sales_by_register",
+    "sales_by_cashier",
+    "payment_method_mix",
+    "voids_and_refunds",
+    "top_products"
+  ]
+}

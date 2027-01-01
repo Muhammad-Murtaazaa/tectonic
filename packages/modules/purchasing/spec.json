@@ -1,0 +1,1434 @@
+{
+  "key": "purchasing",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "Purchasing",
+  "icon": "truck",
+  "settings": {
+    "approval_threshold": 500000,
+    "require_requisition": false,
+    "three_way_match": true,
+    "default_payment_terms_days": 30,
+    "sales_tax_rate": 18
+  },
+  "entities": [
+    {
+      "key": "supplier",
+      "label": "Supplier",
+      "plural": "Suppliers",
+      "table": "suppliers",
+      "id_prefix": "SUP",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "phone",
+          "label": "Phone",
+          "type": "phone",
+          "system": true
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email",
+          "system": true
+        },
+        {
+          "key": "ntn",
+          "label": "NTN",
+          "type": "ntn",
+          "system": true
+        },
+        {
+          "key": "address",
+          "label": "Address",
+          "type": "longtext",
+          "system": true
+        },
+        {
+          "key": "payment_terms_days",
+          "label": "Payment terms (days)",
+          "type": "number",
+          "system": true,
+          "min": 0,
+          "default": 30
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "on_hold",
+            "inactive"
+          ],
+          "required": true,
+          "default": "active"
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "name",
+          "phone",
+          "payment_terms_days",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "code",
+          "name",
+          "phone",
+          "email",
+          "ntn"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "name",
+              "phone",
+              "email"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "ntn",
+              "address",
+              "payment_terms_days",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "requisition",
+      "label": "Purchase requisition",
+      "plural": "Purchase requisitions",
+      "table": "requisitions",
+      "id_prefix": "PR",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered PR-YYYY-NNNN"
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "needed_by",
+          "label": "Needed by",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "submitted",
+            "approved",
+            "rejected",
+            "converted"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "estimated_total",
+          "label": "Estimated total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "title",
+          "needed_by",
+          "status",
+          "estimated_total",
+          "notes"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "title"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "title",
+              "needed_by"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "status",
+              "estimated_total",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "rfq",
+      "label": "Request for quotation",
+      "plural": "Requests for quotation",
+      "table": "rfqs",
+      "id_prefix": "RFQ",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered RFQ-YYYY-NNNN"
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "requisition",
+          "label": "Requisition",
+          "type": "ref",
+          "system": true,
+          "ref": "requisition"
+        },
+        {
+          "key": "issue_date",
+          "label": "Issue date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "deadline",
+          "label": "Deadline",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "sent",
+            "comparing",
+            "awarded",
+            "closed",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "title",
+          "requisition",
+          "issue_date",
+          "deadline",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "title"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "title",
+              "requisition"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "issue_date",
+              "deadline",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "rfq_quote",
+      "label": "Supplier quote",
+      "plural": "Supplier quotes",
+      "table": "rfq_quotes",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "rfq",
+          "label": "RFQ",
+          "type": "ref",
+          "system": true,
+          "ref": "rfq",
+          "required": true
+        },
+        {
+          "key": "supplier",
+          "label": "Supplier",
+          "type": "ref",
+          "system": true,
+          "ref": "supplier",
+          "required": true
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "lead_time_days",
+          "label": "Lead time (days)",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "valid_until",
+          "label": "Valid until",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "received",
+            "shortlisted",
+            "selected",
+            "rejected"
+          ],
+          "required": true,
+          "default": "received"
+        }
+      ],
+      "list": {
+        "columns": [
+          "rfq",
+          "supplier",
+          "total",
+          "lead_time_days",
+          "valid_until",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "rfq",
+              "supplier",
+              "total"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "lead_time_days",
+              "valid_until",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "purchase_order",
+      "label": "Purchase order",
+      "plural": "Purchase orders",
+      "table": "purchase_orders",
+      "id_prefix": "PO",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered PO-YYYY-NNNN"
+        },
+        {
+          "key": "supplier",
+          "label": "Supplier",
+          "type": "ref",
+          "system": true,
+          "ref": "supplier",
+          "required": true
+        },
+        {
+          "key": "requisition",
+          "label": "Requisition",
+          "type": "ref",
+          "system": true,
+          "ref": "requisition"
+        },
+        {
+          "key": "order_date",
+          "label": "Order date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "expected_date",
+          "label": "Expected date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "pending_approval",
+            "approved",
+            "partially_received",
+            "received",
+            "billed",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "subtotal",
+          "label": "Subtotal",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "tax",
+          "label": "Sales tax",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "supplier",
+          "order_date",
+          "expected_date",
+          "total",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "supplier"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "supplier",
+              "requisition",
+              "order_date",
+              "expected_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "status",
+              "subtotal",
+              "tax",
+              "total",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "po_line",
+      "label": "Purchase order line",
+      "plural": "Purchase order lines",
+      "table": "po_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "purchase_order",
+          "label": "Purchase order",
+          "type": "ref",
+          "system": true,
+          "ref": "purchase_order",
+          "required": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "qty_ordered",
+          "label": "Qty ordered",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "qty_received",
+          "label": "Qty received",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "unit_price",
+          "label": "Unit price",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "line_total",
+          "label": "Line total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "purchase_order",
+          "product",
+          "description",
+          "qty_ordered",
+          "qty_received",
+          "unit_price"
+        ],
+        "filters": [],
+        "search": [
+          "description"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "purchase_order",
+              "product",
+              "description",
+              "qty_ordered"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "qty_received",
+              "unit_price",
+              "line_total"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "goods_receipt",
+      "label": "Goods receipt",
+      "plural": "Goods receipts",
+      "table": "goods_receipts",
+      "id_prefix": "GRN",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered GRN-YYYY-NNNN"
+        },
+        {
+          "key": "purchase_order",
+          "label": "Purchase order",
+          "type": "ref",
+          "system": true,
+          "ref": "purchase_order",
+          "required": true
+        },
+        {
+          "key": "supplier",
+          "label": "Supplier",
+          "type": "ref",
+          "system": true,
+          "ref": "supplier",
+          "required": true
+        },
+        {
+          "key": "warehouse",
+          "label": "Warehouse",
+          "type": "ref",
+          "system": true,
+          "ref": "warehouse"
+        },
+        {
+          "key": "received_date",
+          "label": "Received date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "posted",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "purchase_order",
+          "supplier",
+          "warehouse",
+          "received_date",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "purchase_order",
+              "supplier",
+              "warehouse"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "received_date",
+              "status",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "grn_line",
+      "label": "Goods receipt line",
+      "plural": "Goods receipt lines",
+      "table": "grn_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "goods_receipt",
+          "label": "Goods receipt",
+          "type": "ref",
+          "system": true,
+          "ref": "goods_receipt",
+          "required": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product"
+        },
+        {
+          "key": "qty_received",
+          "label": "Qty received",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "qty_rejected",
+          "label": "Qty rejected",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "unit_cost",
+          "label": "Unit cost",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "lot_code",
+          "label": "Lot code",
+          "type": "text",
+          "system": true,
+          "mono": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "goods_receipt",
+          "product",
+          "qty_received",
+          "qty_rejected",
+          "unit_cost",
+          "lot_code"
+        ],
+        "filters": [],
+        "search": [
+          "lot_code"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "goods_receipt",
+              "product",
+              "qty_received"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "qty_rejected",
+              "unit_cost",
+              "lot_code"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "supplier_bill",
+      "label": "Supplier bill",
+      "plural": "Supplier bills",
+      "table": "supplier_bills",
+      "id_prefix": "BILL",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered BILL-YYYY-NNNN"
+        },
+        {
+          "key": "supplier",
+          "label": "Supplier",
+          "type": "ref",
+          "system": true,
+          "ref": "supplier",
+          "required": true
+        },
+        {
+          "key": "purchase_order",
+          "label": "Purchase order",
+          "type": "ref",
+          "system": true,
+          "ref": "purchase_order"
+        },
+        {
+          "key": "supplier_invoice_no",
+          "label": "Supplier invoice no",
+          "type": "text",
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "bill_date",
+          "label": "Bill date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "matched",
+            "approved",
+            "partially_paid",
+            "paid",
+            "disputed",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "subtotal",
+          "label": "Subtotal",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "tax",
+          "label": "Sales tax",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "paid",
+          "label": "Paid",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "supplier",
+          "bill_date",
+          "due_date",
+          "total",
+          "paid",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "supplier"
+        ],
+        "search": [
+          "number",
+          "supplier_invoice_no"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "supplier",
+              "purchase_order",
+              "supplier_invoice_no",
+              "bill_date",
+              "due_date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "status",
+              "subtotal",
+              "tax",
+              "total",
+              "paid"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "bill_line",
+      "label": "Bill line",
+      "plural": "Bill lines",
+      "table": "bill_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "supplier_bill",
+          "label": "Supplier bill",
+          "type": "ref",
+          "system": true,
+          "ref": "supplier_bill",
+          "required": true
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "qty",
+          "label": "Qty",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "unit_price",
+          "label": "Unit price",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "line_total",
+          "label": "Line total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "supplier_bill",
+          "product",
+          "description",
+          "qty",
+          "unit_price",
+          "line_total"
+        ],
+        "filters": [],
+        "search": [
+          "description"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "supplier_bill",
+              "product",
+              "description"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "qty",
+              "unit_price",
+              "line_total"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "payment_out",
+      "label": "Payment made",
+      "plural": "Payments made",
+      "table": "payments_out",
+      "id_prefix": "PAY",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered PAY-YYYY-NNNN"
+        },
+        {
+          "key": "supplier",
+          "label": "Supplier",
+          "type": "ref",
+          "system": true,
+          "ref": "supplier",
+          "required": true
+        },
+        {
+          "key": "supplier_bill",
+          "label": "Supplier bill",
+          "type": "ref",
+          "system": true,
+          "ref": "supplier_bill"
+        },
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "amount",
+          "label": "Amount",
+          "type": "money",
+          "system": true,
+          "min": 0,
+          "required": true
+        },
+        {
+          "key": "method",
+          "label": "Method",
+          "type": "select",
+          "system": true,
+          "options": [
+            "cash",
+            "bank_transfer",
+            "cheque",
+            "card",
+            "mobile_wallet"
+          ],
+          "required": true,
+          "default": "bank_transfer"
+        },
+        {
+          "key": "reference",
+          "label": "Reference",
+          "type": "text",
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "recorded",
+            "cleared",
+            "bounced",
+            "reversed"
+          ],
+          "required": true,
+          "default": "recorded"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "supplier",
+          "supplier_bill",
+          "date",
+          "amount",
+          "method"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "reference"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "supplier",
+              "supplier_bill",
+              "date"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "amount",
+              "method",
+              "reference",
+              "status"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "requisition",
+      "states": [
+        "draft",
+        "submitted",
+        "approved",
+        "rejected",
+        "converted"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "submitted",
+          "action": "submit",
+          "permission": "purchasing.requisition.edit"
+        },
+        {
+          "from": "submitted",
+          "to": "approved",
+          "action": "approve",
+          "permission": "purchasing.requisition.approve"
+        },
+        {
+          "from": "submitted",
+          "to": "rejected",
+          "action": "reject",
+          "permission": "purchasing.requisition.approve"
+        },
+        {
+          "from": "approved",
+          "to": "converted",
+          "action": "convert_to_po",
+          "permission": "purchasing.purchase_order.create"
+        }
+      ]
+    },
+    {
+      "entity": "purchase_order",
+      "states": [
+        "draft",
+        "pending_approval",
+        "approved",
+        "partially_received",
+        "received",
+        "billed",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "pending_approval",
+          "action": "submit",
+          "permission": "purchasing.purchase_order.edit"
+        },
+        {
+          "from": "pending_approval",
+          "to": "approved",
+          "action": "approve",
+          "permission": "purchasing.purchase_order.approve"
+        },
+        {
+          "from": "approved",
+          "to": "partially_received",
+          "action": "receive_part",
+          "permission": "purchasing.goods_receipt.create"
+        },
+        {
+          "from": "partially_received",
+          "to": "received",
+          "action": "receive_rest",
+          "permission": "purchasing.goods_receipt.create"
+        },
+        {
+          "from": "received",
+          "to": "billed",
+          "action": "bill",
+          "permission": "purchasing.supplier_bill.create"
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "purchasing.purchase_order.edit"
+        }
+      ]
+    },
+    {
+      "entity": "supplier_bill",
+      "states": [
+        "draft",
+        "matched",
+        "approved",
+        "partially_paid",
+        "paid",
+        "disputed",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "matched",
+          "action": "match",
+          "permission": "purchasing.supplier_bill.edit",
+          "guards": [
+            "three_way_match"
+          ]
+        },
+        {
+          "from": "matched",
+          "to": "approved",
+          "action": "approve",
+          "permission": "purchasing.supplier_bill.approve"
+        },
+        {
+          "from": "approved",
+          "to": "partially_paid",
+          "action": "pay_part",
+          "permission": "purchasing.payment_out.create"
+        },
+        {
+          "from": "partially_paid",
+          "to": "paid",
+          "action": "pay_rest",
+          "permission": "purchasing.payment_out.create"
+        },
+        {
+          "from": "draft",
+          "to": "disputed",
+          "action": "dispute",
+          "permission": "purchasing.supplier_bill.edit"
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "purchasing.supplier_bill.edit"
+        },
+        {
+          "from": "approved",
+          "to": "paid",
+          "action": "pay_full",
+          "permission": "purchasing.payment_out.create"
+        },
+        {
+          "from": "disputed",
+          "to": "draft",
+          "action": "resolve_dispute",
+          "permission": "purchasing.supplier_bill.edit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "po_approval",
+      "entity": "purchase_order",
+      "when": {
+        "field": "total",
+        "op": ">",
+        "value": 500000
+      },
+      "then": {
+        "require_approval": "owner"
+      }
+    },
+    {
+      "key": "bill_over_po_block",
+      "entity": "supplier_bill",
+      "when": {
+        "field": "total",
+        "op": ">",
+        "value": "purchase_order_total"
+      },
+      "then": {
+        "block_if": "bill total exceeds the purchase order total"
+      }
+    },
+    {
+      "key": "supplier_on_hold_block",
+      "entity": "purchase_order",
+      "when": {
+        "field": "supplier",
+        "op": "not_empty",
+        "value": null
+      },
+      "then": {
+        "block_if": "supplier is on hold"
+      }
+    }
+  ],
+  "permissions": [
+    "purchasing.view",
+    "purchasing.supplier.view",
+    "purchasing.supplier.create",
+    "purchasing.supplier.edit",
+    "purchasing.supplier.delete",
+    "purchasing.requisition.view",
+    "purchasing.requisition.create",
+    "purchasing.requisition.edit",
+    "purchasing.requisition.approve",
+    "purchasing.requisition.delete",
+    "purchasing.rfq.view",
+    "purchasing.rfq.create",
+    "purchasing.rfq.edit",
+    "purchasing.rfq_quote.view",
+    "purchasing.rfq_quote.create",
+    "purchasing.rfq_quote.edit",
+    "purchasing.purchase_order.view",
+    "purchasing.purchase_order.create",
+    "purchasing.purchase_order.edit",
+    "purchasing.purchase_order.approve",
+    "purchasing.po_line.view",
+    "purchasing.po_line.create",
+    "purchasing.po_line.edit",
+    "purchasing.goods_receipt.view",
+    "purchasing.goods_receipt.create",
+    "purchasing.goods_receipt.edit",
+    "purchasing.grn_line.view",
+    "purchasing.grn_line.create",
+    "purchasing.grn_line.edit",
+    "purchasing.supplier_bill.view",
+    "purchasing.supplier_bill.create",
+    "purchasing.supplier_bill.edit",
+    "purchasing.supplier_bill.approve",
+    "purchasing.bill_line.view",
+    "purchasing.bill_line.create",
+    "purchasing.bill_line.edit",
+    "purchasing.payment_out.view",
+    "purchasing.payment_out.create",
+    "purchasing.payment_out.edit"
+  ],
+  "screens": [
+    "Purchasing_01_Dashboard",
+    "Purchasing_02_Requisitions",
+    "Purchasing_03_RFQ",
+    "Purchasing_04_Orders",
+    "Purchasing_05_PO",
+    "Purchasing_06_Receive",
+    "Purchasing_07_Bills",
+    "Purchasing_08_Suppliers"
+  ],
+  "reports": [
+    "purchases_by_supplier",
+    "payables_ageing",
+    "open_purchase_orders",
+    "price_variance",
+    "goods_received_not_invoiced",
+    "supplier_performance"
+  ]
+}

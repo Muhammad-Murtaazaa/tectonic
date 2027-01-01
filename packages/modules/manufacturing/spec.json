@@ -1,0 +1,858 @@
+{
+  "key": "manufacturing",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "Manufacturing",
+  "icon": "factory",
+  "settings": {
+    "track_scrap": true,
+    "quality_check_required": true,
+    "costing_method": "actual",
+    "allow_partial_completion": true,
+    "default_work_center": null
+  },
+  "entities": [
+    {
+      "key": "work_center",
+      "label": "Work center",
+      "plural": "Work centers",
+      "table": "work_centers",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "capacity_per_day",
+          "label": "Capacity per day",
+          "type": "number",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "hourly_rate",
+          "label": "Hourly rate",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "maintenance",
+            "inactive"
+          ],
+          "required": true,
+          "default": "active"
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "name",
+          "capacity_per_day",
+          "hourly_rate",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "code",
+          "name"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "name",
+              "capacity_per_day"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "hourly_rate",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "bom",
+      "label": "Bill of materials",
+      "plural": "Bills of materials",
+      "table": "boms",
+      "id_prefix": "BOM",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered BOM-YYYY-NNNN"
+        },
+        {
+          "key": "product",
+          "label": "Finished product",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "version",
+          "label": "Version",
+          "type": "number",
+          "system": true,
+          "min": 1,
+          "default": 1
+        },
+        {
+          "key": "output_qty",
+          "label": "Output qty",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "active",
+            "obsolete"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "product",
+          "version",
+          "output_qty",
+          "status",
+          "notes"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "product",
+              "version"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "output_qty",
+              "status",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "bom_line",
+      "label": "BOM line",
+      "plural": "BOM lines",
+      "table": "bom_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "bom",
+          "label": "BOM",
+          "type": "ref",
+          "system": true,
+          "ref": "bom",
+          "required": true
+        },
+        {
+          "key": "component",
+          "label": "Component",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "qty_per",
+          "label": "Qty per unit",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "scrap_percent",
+          "label": "Scrap %",
+          "type": "percent",
+          "system": true,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "key": "unit_cost",
+          "label": "Unit cost",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "bom",
+          "component",
+          "qty_per",
+          "scrap_percent",
+          "unit_cost"
+        ],
+        "filters": [],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "bom",
+              "component",
+              "qty_per"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "scrap_percent",
+              "unit_cost"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "work_order",
+      "label": "Work order",
+      "plural": "Work orders",
+      "table": "work_orders",
+      "id_prefix": "WO",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered WO-YYYY-NNNN"
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "bom",
+          "label": "BOM",
+          "type": "ref",
+          "system": true,
+          "ref": "bom"
+        },
+        {
+          "key": "work_center",
+          "label": "Work center",
+          "type": "ref",
+          "system": true,
+          "ref": "work_center"
+        },
+        {
+          "key": "qty_planned",
+          "label": "Qty planned",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "qty_produced",
+          "label": "Qty produced",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "qty_scrapped",
+          "label": "Qty scrapped",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "start_date",
+          "label": "Start date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "planned",
+            "in_progress",
+            "on_hold",
+            "completed",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "actual_cost",
+          "label": "Actual cost",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "product",
+          "qty_planned",
+          "qty_produced",
+          "due_date",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "work_center"
+        ],
+        "search": [
+          "number"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "product",
+              "bom",
+              "work_center",
+              "qty_planned",
+              "qty_produced"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "qty_scrapped",
+              "start_date",
+              "due_date",
+              "status",
+              "actual_cost"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "quality_inspection",
+      "label": "Quality inspection",
+      "plural": "Quality inspections",
+      "table": "quality_inspections",
+      "id_prefix": "QI",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered QI-YYYY-NNNN"
+        },
+        {
+          "key": "work_order",
+          "label": "Work order",
+          "type": "ref",
+          "system": true,
+          "ref": "work_order"
+        },
+        {
+          "key": "product",
+          "label": "Product",
+          "type": "ref",
+          "system": true,
+          "ref": "product",
+          "required": true
+        },
+        {
+          "key": "inspection_date",
+          "label": "Date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "inspector",
+          "label": "Inspector",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "result",
+          "label": "Result",
+          "type": "select",
+          "system": true,
+          "options": [
+            "pending",
+            "pass",
+            "fail",
+            "conditional"
+          ],
+          "required": true,
+          "default": "pending"
+        },
+        {
+          "key": "qty_checked",
+          "label": "Qty checked",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "qty_rejected",
+          "label": "Qty rejected",
+          "type": "qty",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "work_order",
+          "product",
+          "inspection_date",
+          "inspector",
+          "result"
+        ],
+        "filters": [],
+        "search": [
+          "number",
+          "inspector"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "work_order",
+              "product",
+              "inspection_date",
+              "inspector"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "result",
+              "qty_checked",
+              "qty_rejected",
+              "notes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "maintenance_task",
+      "label": "Maintenance task",
+      "plural": "Maintenance tasks",
+      "table": "maintenance_tasks",
+      "id_prefix": "MT",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered MT-YYYY-NNNN"
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "work_center",
+          "label": "Work center",
+          "type": "ref",
+          "system": true,
+          "ref": "work_center"
+        },
+        {
+          "key": "kind",
+          "label": "Kind",
+          "type": "select",
+          "system": true,
+          "options": [
+            "preventive",
+            "breakdown",
+            "calibration"
+          ],
+          "required": true,
+          "default": "preventive"
+        },
+        {
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "scheduled",
+            "in_progress",
+            "done",
+            "overdue",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "scheduled"
+        },
+        {
+          "key": "cost",
+          "label": "Cost",
+          "type": "money",
+          "system": true,
+          "min": 0
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "title",
+          "work_center",
+          "kind",
+          "due_date",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "title"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "title",
+              "work_center",
+              "kind"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "due_date",
+              "status",
+              "cost"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "bom",
+      "states": [
+        "draft",
+        "active",
+        "obsolete"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "active",
+          "action": "activate",
+          "permission": "manufacturing.bom.approve"
+        },
+        {
+          "from": "active",
+          "to": "obsolete",
+          "action": "obsolete",
+          "permission": "manufacturing.bom.edit"
+        }
+      ]
+    },
+    {
+      "entity": "work_order",
+      "states": [
+        "draft",
+        "planned",
+        "in_progress",
+        "on_hold",
+        "completed",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "planned",
+          "action": "plan",
+          "permission": "manufacturing.work_order.edit",
+          "guards": [
+            "bom_active"
+          ]
+        },
+        {
+          "from": "planned",
+          "to": "in_progress",
+          "action": "start",
+          "permission": "manufacturing.work_order.edit",
+          "guards": [
+            "components_available"
+          ]
+        },
+        {
+          "from": "in_progress",
+          "to": "on_hold",
+          "action": "hold",
+          "permission": "manufacturing.work_order.edit"
+        },
+        {
+          "from": "on_hold",
+          "to": "in_progress",
+          "action": "resume",
+          "permission": "manufacturing.work_order.edit"
+        },
+        {
+          "from": "in_progress",
+          "to": "completed",
+          "action": "complete",
+          "permission": "manufacturing.work_order.approve",
+          "guards": [
+            "quality_passed"
+          ]
+        },
+        {
+          "from": "draft",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "manufacturing.work_order.edit"
+        }
+      ]
+    },
+    {
+      "entity": "maintenance_task",
+      "states": [
+        "scheduled",
+        "in_progress",
+        "done",
+        "overdue",
+        "cancelled"
+      ],
+      "transitions": [
+        {
+          "from": "scheduled",
+          "to": "in_progress",
+          "action": "start",
+          "permission": "manufacturing.maintenance_task.edit"
+        },
+        {
+          "from": "in_progress",
+          "to": "done",
+          "action": "complete",
+          "permission": "manufacturing.maintenance_task.edit"
+        },
+        {
+          "from": "scheduled",
+          "to": "overdue",
+          "action": "mark_overdue",
+          "permission": "manufacturing.maintenance_task.edit"
+        },
+        {
+          "from": "scheduled",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "manufacturing.maintenance_task.edit"
+        },
+        {
+          "from": "overdue",
+          "to": "in_progress",
+          "action": "start",
+          "permission": "manufacturing.maintenance_task.edit"
+        },
+        {
+          "from": "overdue",
+          "to": "cancelled",
+          "action": "cancel",
+          "permission": "manufacturing.maintenance_task.edit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "component_shortage_block",
+      "entity": "work_order",
+      "when": {
+        "field": "qty_planned",
+        "op": ">",
+        "value": 0
+      },
+      "then": {
+        "block_if": "components are short for the planned quantity"
+      }
+    },
+    {
+      "key": "quality_fail_notify",
+      "entity": "quality_inspection",
+      "when": {
+        "field": "result",
+        "op": "=",
+        "value": "fail"
+      },
+      "then": {
+        "notify": "production_manager"
+      }
+    },
+    {
+      "key": "scrap_spike_notify",
+      "entity": "work_order",
+      "when": {
+        "field": "qty_scrapped",
+        "op": ">",
+        "value": 0
+      },
+      "then": {
+        "notify": "production_manager"
+      }
+    }
+  ],
+  "permissions": [
+    "manufacturing.view",
+    "manufacturing.work_center.view",
+    "manufacturing.work_center.create",
+    "manufacturing.work_center.edit",
+    "manufacturing.work_center.delete",
+    "manufacturing.bom.view",
+    "manufacturing.bom.create",
+    "manufacturing.bom.edit",
+    "manufacturing.bom.approve",
+    "manufacturing.bom_line.view",
+    "manufacturing.bom_line.create",
+    "manufacturing.bom_line.edit",
+    "manufacturing.work_order.view",
+    "manufacturing.work_order.create",
+    "manufacturing.work_order.edit",
+    "manufacturing.work_order.approve",
+    "manufacturing.quality_inspection.view",
+    "manufacturing.quality_inspection.create",
+    "manufacturing.quality_inspection.edit",
+    "manufacturing.quality_inspection.approve",
+    "manufacturing.maintenance_task.view",
+    "manufacturing.maintenance_task.create",
+    "manufacturing.maintenance_task.edit"
+  ],
+  "screens": [
+    "Manufacturing_01_Dashboard",
+    "Manufacturing_02_WorkOrders",
+    "Manufacturing_03_WorkOrder",
+    "Manufacturing_04_BOM",
+    "Manufacturing_05_Planning",
+    "Manufacturing_06_Quality",
+    "Manufacturing_07_Inspection",
+    "Manufacturing_08_Maintenance"
+  ],
+  "reports": [
+    "production_by_product",
+    "work_order_costing",
+    "scrap_and_yield",
+    "quality_rejection_rate",
+    "capacity_utilisation",
+    "maintenance_due"
+  ]
+}

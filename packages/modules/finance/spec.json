@@ -1,0 +1,863 @@
+{
+  "key": "finance",
+  "version": 1,
+  "library_version": "1.0.0",
+  "name": "Finance",
+  "icon": "wallet",
+  "settings": {
+    "chart_template": "pk_sme_trading",
+    "currency": "PKR",
+    "fiscal_year_start_month": 7,
+    "sales_tax_rate": 18,
+    "allow_backdated_posting": false,
+    "require_journal_approval_above": 500000,
+    "period_lock_after_close": true
+  },
+  "entities": [
+    {
+      "key": "account",
+      "label": "Account",
+      "plural": "Accounts",
+      "table": "accounts",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "code",
+          "label": "Code",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "type",
+          "label": "Type",
+          "type": "select",
+          "system": true,
+          "options": [
+            "asset",
+            "liability",
+            "equity",
+            "income",
+            "expense"
+          ],
+          "required": true
+        },
+        {
+          "key": "subtype",
+          "label": "Subtype",
+          "type": "text",
+          "system": true,
+          "help": "e.g. cash, bank, ar, ap, inventory, sales, cogs"
+        },
+        {
+          "key": "parent_code",
+          "label": "Parent code",
+          "type": "text",
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "is_postable",
+          "label": "Postable",
+          "type": "bool",
+          "system": true,
+          "default": true
+        },
+        {
+          "key": "is_active",
+          "label": "Active",
+          "type": "bool",
+          "system": true,
+          "default": true
+        },
+        {
+          "key": "currency",
+          "label": "Currency",
+          "type": "text",
+          "system": true,
+          "default": "PKR"
+        }
+      ],
+      "list": {
+        "columns": [
+          "code",
+          "name",
+          "type",
+          "subtype",
+          "is_postable",
+          "is_active"
+        ],
+        "filters": [
+          "type",
+          "is_active"
+        ],
+        "search": [
+          "code",
+          "name",
+          "subtype"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "code",
+              "name",
+              "type",
+              "subtype"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "parent_code",
+              "is_postable",
+              "is_active",
+              "currency"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "fiscal_period",
+      "label": "Fiscal period",
+      "plural": "Fiscal periods",
+      "table": "fiscal_periods",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "year",
+          "label": "Year",
+          "type": "number",
+          "system": true,
+          "required": true,
+          "min": 2000
+        },
+        {
+          "key": "period",
+          "label": "Period",
+          "type": "number",
+          "system": true,
+          "required": true,
+          "min": 1,
+          "max": 12
+        },
+        {
+          "key": "starts_on",
+          "label": "Starts on",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "ends_on",
+          "label": "Ends on",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "open",
+            "closing",
+            "closed",
+            "locked"
+          ],
+          "required": true,
+          "default": "open"
+        }
+      ],
+      "list": {
+        "columns": [
+          "year",
+          "period",
+          "starts_on",
+          "ends_on",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": []
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "year",
+              "period",
+              "starts_on"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "ends_on",
+              "status"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "journal_entry",
+      "label": "Journal entry",
+      "plural": "Journal entries",
+      "table": "journal_entries",
+      "id_prefix": "JE",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered JE-YYYY-NNNN"
+        },
+        {
+          "key": "date",
+          "label": "Date",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "memo",
+          "label": "Memo",
+          "type": "longtext",
+          "system": true
+        },
+        {
+          "key": "journal",
+          "label": "Journal",
+          "type": "select",
+          "system": true,
+          "options": [
+            "GJ",
+            "PAY",
+            "AR",
+            "AP",
+            "BANK",
+            "POS"
+          ],
+          "required": true,
+          "default": "GJ"
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "draft",
+            "pending_approval",
+            "posted",
+            "reversed"
+          ],
+          "required": true,
+          "default": "draft"
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "source_type",
+          "label": "Source type",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "source_id",
+          "label": "Source id",
+          "type": "text",
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "reverses",
+          "label": "Reverses",
+          "type": "ref",
+          "system": true,
+          "ref": "journal_entry"
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "date",
+          "journal",
+          "memo",
+          "total",
+          "status"
+        ],
+        "filters": [
+          "status",
+          "journal"
+        ],
+        "search": [
+          "number",
+          "memo"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "date",
+              "memo",
+              "journal",
+              "status"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "total",
+              "source_type",
+              "source_id",
+              "reverses"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "journal_line",
+      "label": "Journal line",
+      "plural": "Journal lines",
+      "table": "journal_lines",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "journal_entry",
+          "label": "Journal entry",
+          "type": "ref",
+          "system": true,
+          "ref": "journal_entry",
+          "required": true
+        },
+        {
+          "key": "account",
+          "label": "Account",
+          "type": "ref",
+          "system": true,
+          "ref": "account",
+          "required": true
+        },
+        {
+          "key": "debit",
+          "label": "Debit",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "credit",
+          "label": "Credit",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "partner_type",
+          "label": "Partner type",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "partner_id",
+          "label": "Partner id",
+          "type": "text",
+          "system": true,
+          "mono": true
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "text",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "account",
+          "debit",
+          "credit",
+          "partner_type",
+          "description"
+        ],
+        "filters": [
+          "account"
+        ],
+        "search": [
+          "description"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "journal_entry",
+              "account",
+              "debit",
+              "credit"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "partner_type",
+              "partner_id",
+              "description"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "recurring_entry",
+      "label": "Recurring entry",
+      "plural": "Recurring entries",
+      "table": "recurring_entries",
+      "id_prefix": "REC",
+      "fields": [
+        {
+          "key": "number",
+          "label": "Number",
+          "type": "text",
+          "system": true,
+          "required": true,
+          "unique": true,
+          "mono": true,
+          "help": "Auto-numbered REC-YYYY-NNNN"
+        },
+        {
+          "key": "name",
+          "label": "Name",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "frequency",
+          "label": "Frequency",
+          "type": "select",
+          "system": true,
+          "options": [
+            "daily",
+            "weekly",
+            "monthly",
+            "quarterly",
+            "yearly"
+          ],
+          "required": true,
+          "default": "monthly"
+        },
+        {
+          "key": "next_run_on",
+          "label": "Next run on",
+          "type": "date",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "total",
+          "label": "Total",
+          "type": "money",
+          "system": true,
+          "min": 0
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "active",
+            "paused",
+            "ended"
+          ],
+          "required": true,
+          "default": "active"
+        },
+        {
+          "key": "memo",
+          "label": "Memo",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "number",
+          "name",
+          "frequency",
+          "next_run_on",
+          "total",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "number",
+          "name"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "number",
+              "name",
+              "frequency",
+              "next_run_on"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "total",
+              "status",
+              "memo"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "close_task",
+      "label": "Close task",
+      "plural": "Close tasks",
+      "table": "close_tasks",
+      "id_prefix": null,
+      "fields": [
+        {
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "system": true,
+          "required": true
+        },
+        {
+          "key": "fiscal_period",
+          "label": "Fiscal period",
+          "type": "ref",
+          "system": true,
+          "ref": "fiscal_period",
+          "required": true
+        },
+        {
+          "key": "status",
+          "label": "Status",
+          "type": "select",
+          "system": true,
+          "options": [
+            "todo",
+            "in_progress",
+            "done",
+            "blocked"
+          ],
+          "required": true,
+          "default": "todo"
+        },
+        {
+          "key": "due_on",
+          "label": "Due on",
+          "type": "date",
+          "system": true
+        },
+        {
+          "key": "assignee",
+          "label": "Assignee",
+          "type": "text",
+          "system": true
+        },
+        {
+          "key": "notes",
+          "label": "Notes",
+          "type": "longtext",
+          "system": true
+        }
+      ],
+      "list": {
+        "columns": [
+          "title",
+          "fiscal_period",
+          "status",
+          "due_on",
+          "assignee",
+          "notes"
+        ],
+        "filters": [
+          "status"
+        ],
+        "search": [
+          "title",
+          "assignee"
+        ]
+      },
+      "form": {
+        "sections": [
+          {
+            "title": "Basics",
+            "fields": [
+              "title",
+              "fiscal_period",
+              "status"
+            ]
+          },
+          {
+            "title": "Details",
+            "fields": [
+              "due_on",
+              "assignee",
+              "notes"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "entity": "journal_entry",
+      "states": [
+        "draft",
+        "pending_approval",
+        "posted",
+        "reversed"
+      ],
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "pending_approval",
+          "action": "submit",
+          "permission": "finance.journal_entry.edit"
+        },
+        {
+          "from": "pending_approval",
+          "to": "posted",
+          "action": "approve_and_post",
+          "permission": "finance.journal_entry.approve",
+          "guards": [
+            "balanced",
+            "period_open"
+          ]
+        },
+        {
+          "from": "draft",
+          "to": "posted",
+          "action": "post",
+          "permission": "finance.journal_entry.approve",
+          "guards": [
+            "balanced",
+            "period_open"
+          ]
+        },
+        {
+          "from": "posted",
+          "to": "reversed",
+          "action": "reverse",
+          "permission": "finance.journal_entry.approve",
+          "guards": [
+            "period_open"
+          ]
+        }
+      ]
+    },
+    {
+      "entity": "fiscal_period",
+      "states": [
+        "open",
+        "closing",
+        "closed",
+        "locked"
+      ],
+      "transitions": [
+        {
+          "from": "open",
+          "to": "closing",
+          "action": "start_close",
+          "permission": "finance.fiscal_period.edit"
+        },
+        {
+          "from": "closing",
+          "to": "closed",
+          "action": "close",
+          "permission": "finance.fiscal_period.approve",
+          "guards": [
+            "close_tasks_done",
+            "trial_balance_balanced"
+          ]
+        },
+        {
+          "from": "closed",
+          "to": "locked",
+          "action": "lock",
+          "permission": "finance.fiscal_period.approve"
+        },
+        {
+          "from": "closed",
+          "to": "open",
+          "action": "reopen",
+          "permission": "finance.fiscal_period.approve"
+        }
+      ]
+    },
+    {
+      "entity": "close_task",
+      "states": [
+        "todo",
+        "in_progress",
+        "done",
+        "blocked"
+      ],
+      "transitions": [
+        {
+          "from": "todo",
+          "to": "in_progress",
+          "action": "start",
+          "permission": "finance.close_task.edit"
+        },
+        {
+          "from": "in_progress",
+          "to": "done",
+          "action": "complete",
+          "permission": "finance.close_task.edit"
+        },
+        {
+          "from": "in_progress",
+          "to": "blocked",
+          "action": "block",
+          "permission": "finance.close_task.edit"
+        },
+        {
+          "from": "blocked",
+          "to": "in_progress",
+          "action": "unblock",
+          "permission": "finance.close_task.edit"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "key": "large_journal_approval",
+      "entity": "journal_entry",
+      "when": {
+        "field": "total",
+        "op": ">",
+        "value": 500000
+      },
+      "then": {
+        "require_approval": "owner"
+      }
+    },
+    {
+      "key": "unbalanced_journal_block",
+      "entity": "journal_entry",
+      "when": {
+        "field": "total",
+        "op": "=",
+        "value": 0
+      },
+      "then": {
+        "block_if": "journal entry has no lines or debits do not equal credits"
+      }
+    },
+    {
+      "key": "inactive_account_block",
+      "entity": "account",
+      "when": {
+        "field": "is_active",
+        "op": "=",
+        "value": false
+      },
+      "then": {
+        "notify": "accountant"
+      }
+    }
+  ],
+  "permissions": [
+    "finance.view",
+    "finance.account.view",
+    "finance.account.create",
+    "finance.account.edit",
+    "finance.account.delete",
+    "finance.fiscal_period.view",
+    "finance.fiscal_period.create",
+    "finance.fiscal_period.edit",
+    "finance.fiscal_period.approve",
+    "finance.journal_entry.view",
+    "finance.journal_entry.create",
+    "finance.journal_entry.edit",
+    "finance.journal_entry.approve",
+    "finance.journal_line.view",
+    "finance.journal_line.create",
+    "finance.journal_line.edit",
+    "finance.recurring_entry.view",
+    "finance.recurring_entry.create",
+    "finance.recurring_entry.edit",
+    "finance.recurring_entry.approve",
+    "finance.recurring_entry.delete",
+    "finance.close_task.view",
+    "finance.close_task.create",
+    "finance.close_task.edit",
+    "finance.close_task.delete"
+  ],
+  "screens": [
+    "finance/GL_Dashboard",
+    "finance/GL_Accounts",
+    "finance/GL_AccountDrawer",
+    "finance/GL_Journals",
+    "finance/GL_JEDrawer",
+    "finance/GL_TrialBalance",
+    "finance/GL_LedgerDrawer",
+    "finance/GL_PeriodClose",
+    "finance/GL_TaskDrawer",
+    "Reports_01_Catalogue",
+    "Reports_02_PnL",
+    "Reports_03_Ask",
+    "Reports_04_Builder",
+    "Reports_05_Scheduled",
+    "Reports_06_Dashboard"
+  ],
+  "reports": [
+    "profit_and_loss",
+    "balance_sheet",
+    "trial_balance",
+    "general_ledger",
+    "cash_flow",
+    "receivables_ageing",
+    "payables_ageing",
+    "sales_tax_summary",
+    "bank_reconciliation"
+  ]
+}
