@@ -15,7 +15,6 @@
 .blobby-fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .blobby-fx span{position:absolute;top:10%;font:700 calc(var(--s) * .1)/1 var(--font-mono);color:var(--lime);animation:blobby-rise 1.6s ease-out forwards}
 @keyframes blobby-rise{from{opacity:1;transform:translate(0,0) scale(.8)}to{opacity:0;transform:translate(var(--dx),calc(var(--s) * -.5)) scale(1.2)}}
-.blobby-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* body motions */
 .blobby-m-breathe .blobby-body{animation:blobby-breathe 3.2s ease-in-out infinite}
 .blobby-m-bounce .blobby-body{animation:blobby-bounce .55s ease-in-out infinite}

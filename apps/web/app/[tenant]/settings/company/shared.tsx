@@ -17,7 +17,7 @@ export const btnOn:CSSProperties={...btn,background:'var(--inverse)',borderColor
 export const btnPrimary:CSSProperties={...btn,border:'1px solid transparent',background:'var(--lime)',color:'var(--on-lime)',fontWeight:600};
 export const btnDanger:CSSProperties={...btn,color:'var(--danger-text)',background:'var(--danger-fill)',borderColor:'transparent'};
 export const grid2:CSSProperties={display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:16};
-export const srOnly:CSSProperties={position:'absolute',width:1,height:1,padding:0,margin:-1,overflow:'hidden',clip:'rect(0 0 0 0)',whiteSpace:'nowrap',border:0};
+export const srOnly:CSSProperties={position:'absolute',top:0,insetInlineStart:0,width:1,height:1,padding:0,margin:-1,overflow:'hidden',clip:'rect(0 0 0 0)',whiteSpace:'nowrap',border:0};
 export const th:CSSProperties={textAlign:'left',fontSize:13,fontWeight:500,color:'var(--ink)',background:'var(--surface-strong)',padding:'12px 14px',borderBottom:'1px solid var(--line)',whiteSpace:'nowrap'};
 export const td:CSSProperties={padding:'12px 14px',borderBottom:'1px solid var(--line)',fontSize:14,lineHeight:'20px',verticalAlign:'middle'};
 

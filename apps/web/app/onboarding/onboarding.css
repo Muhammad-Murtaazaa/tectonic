@@ -11,7 +11,7 @@
 .ob-progress{display:inline-block;width:160px;flex:none}
 .ob-progress-track{display:block;height:4px;border-radius:var(--radius-full);background:var(--surface-strong);overflow:hidden}
 .ob-progress-fill{display:block;height:100%;background:var(--lime);border-radius:var(--radius-full);transition:width .3s ease}
-.ob-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ob-sr{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ob :focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ob h1[tabindex="-1"]:focus{outline:none;box-shadow:none}
 [dir="rtl"] .ob-arrow{transform:scaleX(-1)}

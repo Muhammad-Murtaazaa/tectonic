@@ -6,6 +6,10 @@ button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .mono{font-family:var(--font-mono);font-size:13px}
 .tt-num{font-variant-numeric:tabular-nums}
+/* Document numbers and codes never wrap inside tables (PO-2026-0001 stays on one line); tables scroll sideways instead. */
+td .mono,td.mono,td:first-child>a,td:first-child>button{white-space:nowrap}
+/* Phones: rows stay one line tall and the table scrolls sideways, instead of squeezing every column into a six-line row. */
+@media (max-width:640px){.sx-table td,.inv-table td,.pur-table td,.fin-table td,.rpt table td,.pos-table td{white-space:nowrap}}
 ::selection{background:var(--lime);color:var(--on-lime)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.no-print{display:none!important}body{background:#fff;color:#000}}
