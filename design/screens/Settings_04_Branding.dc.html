@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Branding</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const Y = { sw: true }, N = { sw: false };
+    return { cfg: {
+  module: 'Settings', item: 'Branding', user: 'Ayesha Raza',
+  head: { title: 'Branding', sub: 'Your logo and colours on invoices, receipts, the customer portal and emails', actions: [{ l: 'Reset', i: 'arrow-left' }, { l: 'Save', v: 'primary', i: 'check', key: '⌘S' }] },
+  rows: [
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      [
+        { type: 'fields', title: 'Logo', colsN: 1, items: [{ l: 'Logo (SVG or PNG)', v: 'indus-logo.svg · 18 KB', k: 'file' }, { l: 'Small mark (receipts, favicon)', v: 'indus-mark.png · 4 KB', k: 'file' }] },
+        { type: 'palette', title: 'Colours', sub: 'Picked from your logo · contrast checked', swatches: [{ n: 'Indus blue', hex: '#1F3A5F', fg: '#FFFFFF' }, { n: 'Cotton', hex: '#F4F1EA', fg: '#1F3A5F' }, { n: 'Indigo', hex: '#2E4A9E', fg: '#FFFFFF' }, { n: 'Thread gold', hex: '#C8A24A', fg: '#1A1A1A' }] },
+        { type: 'fields', title: 'Documents', colsN: 2, items: [{ l: 'Invoice footer', v: 'Thank you for your business. Bank: Meezan, IBAN PK36 MEZN 0001 0201 0441 0099', k: 'area', span: 2 }, { l: 'Font', v: 'Instrument Sans', k: 'combo' }, { l: 'Paper', v: 'A4', k: 'combo' }] }
+      ],
+      [
+        { type: 'kv', title: 'Preview · tax invoice', sub: 'Live', items: [['From', 'Indus Textiles (Pvt) Ltd · NTN 3410922-8'], ['To', 'Ravi Denim Exports'], ['Invoice', 'INV-2026-0412 · 3 Nov 2026'], ['Denim 10 oz · 24,000 m', 'PKR 14,640,000'], ['Sales tax 18%', 'PKR 2,635,200'], ['Total', 'PKR 17,275,200'], ['FBR invoice no.', '1189-2611-0412 · QR on PDF']] },
+        { type: 'note', text: 'Customers see these colours on the portal and in WhatsApp receipts. The app itself keeps the Tectonic look so it stays readable.' }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

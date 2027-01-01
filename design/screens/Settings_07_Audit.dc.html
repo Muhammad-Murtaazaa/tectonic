@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audit log</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const Y = { sw: true }, N = { sw: false };
+    return { cfg: {
+  module: 'Settings', item: 'Audit log', user: 'Ayesha Raza',
+  head: { title: 'Audit log', sub: 'Every change, by people and by the agent · kept 7 years', actions: [{ l: 'Export', i: 'download' }] },
+  rows: [
+    [{ type: 'table', bare: true, chips: [['All', '18,422', true], ['People', '12,110'], ['Agent', '5,840'], ['Sign-ins', '2,412'], ['Settings', '60']], tools: { search: 'User, record, action…', filters: ['Date: Last 7 days', 'Module: All'] },
+      cols: [{ l: 'When', w: '140px' }, { l: 'Who', w: '180px' }, { l: 'Action', w: 'minmax(260px, 2.4fr)' }, { l: 'Record', w: '150px' }, { l: 'From', w: '150px' }],
+      rows: [
+        [{ m: '3 Nov 14:36:12' }, { who: 'Hina Javed' }, 'Completed sale PKR 16,824', { m: 'R2-2026-11-0412' }, 'Register 2'],
+        [{ m: '3 Nov 13:10:04' }, { who: 'Tectonic agent', agent: true }, { t: 'Moved planned finish to 5 Nov 23:00', s: 'Asked by Usman Tariq · “re-plan WO-1186”' }, { m: 'WO-2026-1186' }, 'Agent'],
+        [{ m: '3 Nov 11:02:47' }, { who: 'Ayesha Raza' }, { t: 'Changed approval limit for Buyer', s: 'PKR 1,500,000 → 2,000,000' }, { m: 'Role · Buyer' }, 'Lahore · Chrome'],
+        [{ m: '3 Nov 09:15:30' }, { who: 'Usman Tariq' }, 'Confirmed receipt of 480 bales', { m: 'GRN-2026-0388' }, 'Mill · Android'],
+        [{ m: '3 Nov 08:20:11' }, { who: 'Tectonic agent', agent: true }, { t: 'Drafted reply to customer (not sent)', s: 'Waiting for Faisal Anwar' }, { m: 'TK-8841' }, 'Agent'],
+        [{ m: '3 Nov 02:14:55' }, { who: 'Unknown' }, { t: 'Failed sign-in, 5 attempts', s: 'Account locked for 30 min', c: 'var(--danger-text)' }, { m: 'bilal@…' }, 'Moscow · blocked'],
+        [{ m: '2 Nov 18:40:09' }, { who: 'Kamran Sheikh' }, 'Approved payroll draft for review', { m: 'PAY-2026-11' }, 'Lahore · Safari']
+      ], foot: 'Showing 1–50 of 18,422 this week' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

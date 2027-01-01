@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assets and warranty</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Service desk', item: 'Assets', user: 'Faisal Anwar',
+  head: { title: 'Assets', sub: '1,904 tracked · machines, IT and outlet equipment', actions: [{ l: 'Scan asset tag', i: 'scan' }, { l: 'Add asset', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'table', bare: true, chips: [['All', '1,904', true], ['Machines', '312'], ['IT', '486'], ['Outlet', '72'], ['Warranty ending', '18']], tools: { search: 'Tag, serial, model…', filters: ['Location: All'] },
+      cols: [{ l: 'Asset', w: 'minmax(220px, 2fr)' }, { l: 'Tag', w: '110px' }, { l: 'Location', w: 'minmax(140px, 1.2fr)' }, { l: 'Warranty', w: '170px' }, { l: 'Tickets · 12m', a: 'right', w: '110px' }, { l: 'Status', w: '120px' }],
+      rows: [
+        [{ i: 'factory', t: 'Picanol OptiMax-i rapier loom', c: 'R-11 · serial 7741902' }, { m: 'AS-M-0211' }, 'Weaving shed · line 2', { pct: 18, l: 'Ends 14 Jan 2027', tone: 'warning' }, '6', { p: 'Down', tone: 'danger' }],
+        [{ i: 'factory', t: 'Toyota RX300 ring frame', c: 'RF-31 · 1,632 spindles' }, { m: 'AS-M-0031' }, 'Spinning unit 2', { pct: 0, l: 'Expired 2023' }, '3', { p: 'Watch', tone: 'caution' }],
+        [{ i: 'card', t: 'HBL card terminal · Verifone V200c', c: 'Register 1' }, { m: 'AS-O-0044' }, 'Liberty outlet, Lahore', { pct: 70, l: 'Bank-owned' }, '4', { p: 'Replacing', tone: 'caution' }],
+        [{ i: 'grid', t: 'Huawei SUN2000 150 kW inverter', c: '8 of 16 installed' }, { m: 'AS-S-0101' }, 'Solar · unit 2 roof', { pct: 100, l: '10 yrs from handover' }, '0', { p: 'Installing', tone: 'neutral' }],
+        [{ i: 'printer', t: 'Epson TM-T88VI receipt printer', c: 'Register 2' }, { m: 'AS-O-0039' }, 'Susan Road outlet', { pct: 40, l: 'Ends Jun 2027' }, '1', { p: 'OK', tone: 'positive' }],
+        [{ i: 'building', t: 'Atlas Copco GA 75 compressor', c: 'Compressor 2' }, { m: 'AS-M-0290' }, 'Utilities', { pct: 64, l: 'Ends Feb 2028' }, '2', { p: 'Service due', tone: 'caution' }]
+      ], foot: 'Showing 1–25 of 1,904' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

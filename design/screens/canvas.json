@@ -1,0 +1,1780 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-03T06:32:05Z"
+ },
+ "title": "Tectonic · All modules",
+ "launch": {
+  "view": "canvas",
+  "page": "index"
+ },
+ "pages": [
+  {
+   "id": "index",
+   "name": "Index"
+  },
+  {
+   "id": "sales",
+   "name": "Sales & CRM"
+  },
+  {
+   "id": "inventory",
+   "name": "Inventory"
+  },
+  {
+   "id": "purchasing",
+   "name": "Purchasing"
+  },
+  {
+   "id": "manufacturing",
+   "name": "Manufacturing"
+  },
+  {
+   "id": "pos",
+   "name": "Point of sale"
+  },
+  {
+   "id": "people",
+   "name": "People (HR & payroll)"
+  },
+  {
+   "id": "projects",
+   "name": "Projects"
+  },
+  {
+   "id": "service",
+   "name": "Service desk"
+  },
+  {
+   "id": "reports",
+   "name": "Reports"
+  },
+  {
+   "id": "settings",
+   "name": "Settings"
+  },
+  {
+   "id": "onboarding",
+   "name": "Onboarding & AI builder"
+  },
+  {
+   "id": "system",
+   "name": "System · page kit"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Index",
+   "page": "index"
+  },
+  "Sales_01_Dashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1182,
+   "title": "01 · Sales dashboard",
+   "page": "sales"
+  },
+  "Sales_02_Pipeline.dc.html": {
+   "x": 0,
+   "y": 1302,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Sales pipeline",
+   "page": "sales"
+  },
+  "Sales_03_Deal.dc.html": {
+   "x": 0,
+   "y": 2422,
+   "w": 2960,
+   "h": 1301,
+   "title": "03 · Deal record",
+   "page": "sales"
+  },
+  "Sales_04_Customers.dc.html": {
+   "x": 0,
+   "y": 3843,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Customers",
+   "page": "sales"
+  },
+  "Sales_05_Customer.dc.html": {
+   "x": 0,
+   "y": 4963,
+   "w": 2960,
+   "h": 1103,
+   "title": "05 · Customer record",
+   "page": "sales"
+  },
+  "Sales_06_Orders.dc.html": {
+   "x": 0,
+   "y": 6186,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · Quotes and orders",
+   "page": "sales"
+  },
+  "Sales_07_Quote.dc.html": {
+   "x": 0,
+   "y": 7306,
+   "w": 2960,
+   "h": 1034,
+   "title": "07 · Quote editor",
+   "page": "sales"
+  },
+  "Sales_08_Invoices.dc.html": {
+   "x": 0,
+   "y": 8460,
+   "w": 2960,
+   "h": 1000,
+   "title": "08 · Invoices",
+   "page": "sales"
+  },
+  "Sales_09_NewInvoice.dc.html": {
+   "x": 0,
+   "y": 9580,
+   "w": 2960,
+   "h": 1000,
+   "title": "09 · New invoice drawer",
+   "page": "sales"
+  },
+  "Inventory_01_Dashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1154,
+   "title": "01 · Inventory dashboard",
+   "page": "inventory"
+  },
+  "Inventory_02_Products.dc.html": {
+   "x": 0,
+   "y": 1274,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Products",
+   "page": "inventory"
+  },
+  "Inventory_03_Product.dc.html": {
+   "x": 0,
+   "y": 2394,
+   "w": 2960,
+   "h": 1016,
+   "title": "03 · Product record",
+   "page": "inventory"
+  },
+  "Inventory_04_StockLevels.dc.html": {
+   "x": 0,
+   "y": 3530,
+   "w": 2960,
+   "h": 1005,
+   "title": "04 · Stock levels by location",
+   "page": "inventory"
+  },
+  "Inventory_05_Movements.dc.html": {
+   "x": 0,
+   "y": 4655,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Stock movements",
+   "page": "inventory"
+  },
+  "Inventory_06_Transfer.dc.html": {
+   "x": 0,
+   "y": 5775,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · New stock transfer drawer",
+   "page": "inventory"
+  },
+  "Inventory_07_StockCount.dc.html": {
+   "x": 0,
+   "y": 6895,
+   "w": 2960,
+   "h": 1000,
+   "title": "07 · Stock count",
+   "page": "inventory"
+  },
+  "Inventory_08_Reorder.dc.html": {
+   "x": 0,
+   "y": 8015,
+   "w": 2960,
+   "h": 1000,
+   "title": "08 · Reorder suggestions",
+   "page": "inventory"
+  },
+  "Purchasing_01_Dashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1144,
+   "title": "01 · Purchasing dashboard",
+   "page": "purchasing"
+  },
+  "Purchasing_02_Requisitions.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Purchase requisitions",
+   "page": "purchasing"
+  },
+  "Purchasing_03_RFQ.dc.html": {
+   "x": 0,
+   "y": 2384,
+   "w": 2960,
+   "h": 1171,
+   "title": "03 · RFQ comparison",
+   "page": "purchasing"
+  },
+  "Purchasing_04_Orders.dc.html": {
+   "x": 0,
+   "y": 3675,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Purchase orders",
+   "page": "purchasing"
+  },
+  "Purchasing_05_PO.dc.html": {
+   "x": 0,
+   "y": 4795,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Purchase order record",
+   "page": "purchasing"
+  },
+  "Purchasing_06_Receive.dc.html": {
+   "x": 0,
+   "y": 5915,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · Receive goods",
+   "page": "purchasing"
+  },
+  "Purchasing_07_Bills.dc.html": {
+   "x": 0,
+   "y": 7035,
+   "w": 2960,
+   "h": 1000,
+   "title": "07 · Supplier bills",
+   "page": "purchasing"
+  },
+  "Purchasing_08_Suppliers.dc.html": {
+   "x": 0,
+   "y": 8155,
+   "w": 2960,
+   "h": 1000,
+   "title": "08 · Suppliers",
+   "page": "purchasing"
+  },
+  "Manufacturing_01_Dashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1130,
+   "title": "01 · Production dashboard",
+   "page": "manufacturing"
+  },
+  "Manufacturing_02_WorkOrders.dc.html": {
+   "x": 0,
+   "y": 1250,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Work orders board",
+   "page": "manufacturing"
+  },
+  "Manufacturing_03_WorkOrder.dc.html": {
+   "x": 0,
+   "y": 2370,
+   "w": 2960,
+   "h": 1142,
+   "title": "03 · Work order record",
+   "page": "manufacturing"
+  },
+  "Manufacturing_04_BOM.dc.html": {
+   "x": 0,
+   "y": 3632,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Bill of materials",
+   "page": "manufacturing"
+  },
+  "Manufacturing_05_Planning.dc.html": {
+   "x": 0,
+   "y": 4752,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Production planning",
+   "page": "manufacturing"
+  },
+  "Manufacturing_06_Quality.dc.html": {
+   "x": 0,
+   "y": 5872,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · Quality inspections",
+   "page": "manufacturing"
+  },
+  "Manufacturing_07_Inspection.dc.html": {
+   "x": 0,
+   "y": 6992,
+   "w": 2960,
+   "h": 1000,
+   "title": "07 · Inspection drawer",
+   "page": "manufacturing"
+  },
+  "Manufacturing_08_Maintenance.dc.html": {
+   "x": 0,
+   "y": 8112,
+   "w": 2960,
+   "h": 1000,
+   "title": "08 · Maintenance",
+   "page": "manufacturing"
+  },
+  "POS_01_Register.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1000,
+   "title": "01 · Register",
+   "page": "pos"
+  },
+  "POS_02_Payment.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Payment",
+   "page": "pos"
+  },
+  "POS_03_Complete.dc.html": {
+   "x": 0,
+   "y": 2240,
+   "w": 2960,
+   "h": 1000,
+   "title": "03 · Sale complete",
+   "page": "pos"
+  },
+  "POS_04_Customer.dc.html": {
+   "x": 0,
+   "y": 3360,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Customer lookup",
+   "page": "pos"
+  },
+  "POS_05_Orders.dc.html": {
+   "x": 0,
+   "y": 4480,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Orders history",
+   "page": "pos"
+  },
+  "POS_06_ShiftClose.dc.html": {
+   "x": 0,
+   "y": 5600,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · Close shift",
+   "page": "pos"
+  },
+  "POS_07_DayEnd.dc.html": {
+   "x": 0,
+   "y": 6720,
+   "w": 2960,
+   "h": 1154,
+   "title": "07 · Day-end report",
+   "page": "pos"
+  },
+  "People_01_Dashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1133,
+   "title": "01 · People dashboard",
+   "page": "people"
+  },
+  "People_02_Directory.dc.html": {
+   "x": 0,
+   "y": 1253,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Directory",
+   "page": "people"
+  },
+  "People_03_Employee.dc.html": {
+   "x": 0,
+   "y": 2373,
+   "w": 2960,
+   "h": 1000,
+   "title": "03 · Employee profile",
+   "page": "people"
+  },
+  "People_04_Attendance.dc.html": {
+   "x": 0,
+   "y": 3493,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Attendance",
+   "page": "people"
+  },
+  "People_05_Leave.dc.html": {
+   "x": 0,
+   "y": 4613,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Leave approval",
+   "page": "people"
+  },
+  "People_06_Payroll.dc.html": {
+   "x": 0,
+   "y": 5733,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · Payroll run",
+   "page": "people"
+  },
+  "People_07_Payslip.dc.html": {
+   "x": 0,
+   "y": 6853,
+   "w": 2960,
+   "h": 1002,
+   "title": "07 · Payslip",
+   "page": "people"
+  },
+  "People_08_Recruiting.dc.html": {
+   "x": 0,
+   "y": 7975,
+   "w": 2960,
+   "h": 1000,
+   "title": "08 · Recruiting",
+   "page": "people"
+  },
+  "Projects_01_Portfolio.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1000,
+   "title": "01 · Project portfolio",
+   "page": "projects"
+  },
+  "Projects_02_Overview.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Project overview",
+   "page": "projects"
+  },
+  "Projects_03_Tasks.dc.html": {
+   "x": 0,
+   "y": 2240,
+   "w": 2960,
+   "h": 1000,
+   "title": "03 · Tasks board",
+   "page": "projects"
+  },
+  "Projects_04_Timeline.dc.html": {
+   "x": 0,
+   "y": 3360,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Project timeline",
+   "page": "projects"
+  },
+  "Projects_05_Timesheets.dc.html": {
+   "x": 0,
+   "y": 4480,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Timesheets",
+   "page": "projects"
+  },
+  "Projects_06_Billing.dc.html": {
+   "x": 0,
+   "y": 5600,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · Project billing",
+   "page": "projects"
+  },
+  "Projects_07_Resources.dc.html": {
+   "x": 0,
+   "y": 6720,
+   "w": 2960,
+   "h": 1000,
+   "title": "07 · Resource planning",
+   "page": "projects"
+  },
+  "Service_01_Dashboard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1136,
+   "title": "01 · Service desk dashboard",
+   "page": "service"
+  },
+  "Service_02_Tickets.dc.html": {
+   "x": 0,
+   "y": 1256,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Ticket inbox",
+   "page": "service"
+  },
+  "Service_03_Ticket.dc.html": {
+   "x": 0,
+   "y": 2376,
+   "w": 2960,
+   "h": 1000,
+   "title": "03 · Ticket record",
+   "page": "service"
+  },
+  "Service_04_FieldVisits.dc.html": {
+   "x": 0,
+   "y": 3496,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Field visits",
+   "page": "service"
+  },
+  "Service_05_Assets.dc.html": {
+   "x": 0,
+   "y": 4616,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Assets and warranty",
+   "page": "service"
+  },
+  "Service_06_SLA.dc.html": {
+   "x": 0,
+   "y": 5736,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · SLA policies",
+   "page": "service"
+  },
+  "Service_07_Knowledge.dc.html": {
+   "x": 0,
+   "y": 6856,
+   "w": 2960,
+   "h": 1040,
+   "title": "07 · Knowledge base",
+   "page": "service"
+  },
+  "Reports_01_Catalogue.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1000,
+   "title": "01 · Report catalogue",
+   "page": "reports"
+  },
+  "Reports_02_PnL.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 2960,
+   "h": 1065,
+   "title": "02 · Profit and loss report",
+   "page": "reports"
+  },
+  "Reports_03_Ask.dc.html": {
+   "x": 0,
+   "y": 2305,
+   "w": 2960,
+   "h": 1000,
+   "title": "03 · Ask a question",
+   "page": "reports"
+  },
+  "Reports_04_Builder.dc.html": {
+   "x": 0,
+   "y": 3425,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Report builder",
+   "page": "reports"
+  },
+  "Reports_05_Scheduled.dc.html": {
+   "x": 0,
+   "y": 4545,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Scheduled reports",
+   "page": "reports"
+  },
+  "Reports_06_Dashboard.dc.html": {
+   "x": 0,
+   "y": 5665,
+   "w": 2960,
+   "h": 1179,
+   "title": "06 · Dashboard builder",
+   "page": "reports"
+  },
+  "Settings_01_Company.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1000,
+   "title": "01 · Company profile",
+   "page": "settings"
+  },
+  "Settings_02_Users.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Users and roles",
+   "page": "settings"
+  },
+  "Settings_03_Permissions.dc.html": {
+   "x": 0,
+   "y": 2240,
+   "w": 2960,
+   "h": 1000,
+   "title": "03 · Role permissions",
+   "page": "settings"
+  },
+  "Settings_04_Branding.dc.html": {
+   "x": 0,
+   "y": 3360,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Branding",
+   "page": "settings"
+  },
+  "Settings_05_Modules.dc.html": {
+   "x": 0,
+   "y": 4480,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Modules",
+   "page": "settings"
+  },
+  "Settings_06_Integrations.dc.html": {
+   "x": 0,
+   "y": 5600,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · Integrations",
+   "page": "settings"
+  },
+  "Settings_07_Audit.dc.html": {
+   "x": 0,
+   "y": 6720,
+   "w": 2960,
+   "h": 1000,
+   "title": "07 · Audit log",
+   "page": "settings"
+  },
+  "Settings_08_Billing.dc.html": {
+   "x": 0,
+   "y": 7840,
+   "w": 2960,
+   "h": 1000,
+   "title": "08 · Billing and plan",
+   "page": "settings"
+  },
+  "Onboarding_01_Welcome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2960,
+   "h": 1000,
+   "title": "01 · Welcome",
+   "page": "onboarding"
+  },
+  "Onboarding_02_BusinessType.dc.html": {
+   "x": 0,
+   "y": 1120,
+   "w": 2960,
+   "h": 1000,
+   "title": "02 · Business type",
+   "page": "onboarding"
+  },
+  "Onboarding_03_Questions.dc.html": {
+   "x": 0,
+   "y": 2240,
+   "w": 2960,
+   "h": 1000,
+   "title": "03 · Quick questions",
+   "page": "onboarding"
+  },
+  "Onboarding_04_Modules.dc.html": {
+   "x": 0,
+   "y": 3360,
+   "w": 2960,
+   "h": 1000,
+   "title": "04 · Recommended modules",
+   "page": "onboarding"
+  },
+  "Onboarding_05_Describe.dc.html": {
+   "x": 0,
+   "y": 4480,
+   "w": 2960,
+   "h": 1000,
+   "title": "05 · Describe your business",
+   "page": "onboarding"
+  },
+  "Onboarding_06_FollowUp.dc.html": {
+   "x": 0,
+   "y": 5600,
+   "w": 2960,
+   "h": 1000,
+   "title": "06 · Follow-up questions",
+   "page": "onboarding"
+  },
+  "Onboarding_07_Building.dc.html": {
+   "x": 0,
+   "y": 6720,
+   "w": 2960,
+   "h": 1000,
+   "title": "07 · Building your system",
+   "page": "onboarding"
+  },
+  "Onboarding_08_Branding.dc.html": {
+   "x": 0,
+   "y": 7840,
+   "w": 2960,
+   "h": 1000,
+   "title": "08 · Branding",
+   "page": "onboarding"
+  },
+  "Onboarding_09_Live.dc.html": {
+   "x": 0,
+   "y": 8960,
+   "w": 2960,
+   "h": 1000,
+   "title": "09 · Your system is live",
+   "page": "onboarding"
+  },
+  "Onboarding_10_ModuleBuilder.dc.html": {
+   "x": 0,
+   "y": 10080,
+   "w": 2960,
+   "h": 1000,
+   "title": "10 · AI module builder",
+   "page": "onboarding"
+  },
+  "P_Page.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "P_Page · page shell (app / bare / pos)",
+   "page": "system"
+  },
+  "App_Sidebar.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 248,
+   "h": 1000,
+   "title": "App_Sidebar",
+   "page": "system"
+  },
+  "P_Block.dc.html": {
+   "x": 1848,
+   "y": 0,
+   "w": 640,
+   "h": 400,
+   "title": "P_Block · universal block",
+   "page": "system"
+  },
+  "App_Topbar.dc.html": {
+   "x": 2568,
+   "y": 0,
+   "w": 1192,
+   "h": 64,
+   "title": "App_Topbar",
+   "page": "system"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Sales_01_Dashboard.dc.html",
+  "Sales_02_Pipeline.dc.html",
+  "Sales_03_Deal.dc.html",
+  "Sales_04_Customers.dc.html",
+  "Sales_05_Customer.dc.html",
+  "Sales_06_Orders.dc.html",
+  "Sales_07_Quote.dc.html",
+  "Sales_08_Invoices.dc.html",
+  "Sales_09_NewInvoice.dc.html",
+  "Inventory_01_Dashboard.dc.html",
+  "Inventory_02_Products.dc.html",
+  "Inventory_03_Product.dc.html",
+  "Inventory_04_StockLevels.dc.html",
+  "Inventory_05_Movements.dc.html",
+  "Inventory_06_Transfer.dc.html",
+  "Inventory_07_StockCount.dc.html",
+  "Inventory_08_Reorder.dc.html",
+  "Purchasing_01_Dashboard.dc.html",
+  "Purchasing_02_Requisitions.dc.html",
+  "Purchasing_03_RFQ.dc.html",
+  "Purchasing_04_Orders.dc.html",
+  "Purchasing_05_PO.dc.html",
+  "Purchasing_06_Receive.dc.html",
+  "Purchasing_07_Bills.dc.html",
+  "Purchasing_08_Suppliers.dc.html",
+  "Manufacturing_01_Dashboard.dc.html",
+  "Manufacturing_02_WorkOrders.dc.html",
+  "Manufacturing_03_WorkOrder.dc.html",
+  "Manufacturing_04_BOM.dc.html",
+  "Manufacturing_05_Planning.dc.html",
+  "Manufacturing_06_Quality.dc.html",
+  "Manufacturing_07_Inspection.dc.html",
+  "Manufacturing_08_Maintenance.dc.html",
+  "POS_01_Register.dc.html",
+  "POS_02_Payment.dc.html",
+  "POS_03_Complete.dc.html",
+  "POS_04_Customer.dc.html",
+  "POS_05_Orders.dc.html",
+  "POS_06_ShiftClose.dc.html",
+  "POS_07_DayEnd.dc.html",
+  "People_01_Dashboard.dc.html",
+  "People_02_Directory.dc.html",
+  "People_03_Employee.dc.html",
+  "People_04_Attendance.dc.html",
+  "People_05_Leave.dc.html",
+  "People_06_Payroll.dc.html",
+  "People_07_Payslip.dc.html",
+  "People_08_Recruiting.dc.html",
+  "Projects_01_Portfolio.dc.html",
+  "Projects_02_Overview.dc.html",
+  "Projects_03_Tasks.dc.html",
+  "Projects_04_Timeline.dc.html",
+  "Projects_05_Timesheets.dc.html",
+  "Projects_06_Billing.dc.html",
+  "Projects_07_Resources.dc.html",
+  "Service_01_Dashboard.dc.html",
+  "Service_02_Tickets.dc.html",
+  "Service_03_Ticket.dc.html",
+  "Service_04_FieldVisits.dc.html",
+  "Service_05_Assets.dc.html",
+  "Service_06_SLA.dc.html",
+  "Service_07_Knowledge.dc.html",
+  "Reports_01_Catalogue.dc.html",
+  "Reports_02_PnL.dc.html",
+  "Reports_03_Ask.dc.html",
+  "Reports_04_Builder.dc.html",
+  "Reports_05_Scheduled.dc.html",
+  "Reports_06_Dashboard.dc.html",
+  "Settings_01_Company.dc.html",
+  "Settings_02_Users.dc.html",
+  "Settings_03_Permissions.dc.html",
+  "Settings_04_Branding.dc.html",
+  "Settings_05_Modules.dc.html",
+  "Settings_06_Integrations.dc.html",
+  "Settings_07_Audit.dc.html",
+  "Settings_08_Billing.dc.html",
+  "Onboarding_01_Welcome.dc.html",
+  "Onboarding_02_BusinessType.dc.html",
+  "Onboarding_03_Questions.dc.html",
+  "Onboarding_04_Modules.dc.html",
+  "Onboarding_05_Describe.dc.html",
+  "Onboarding_06_FollowUp.dc.html",
+  "Onboarding_07_Building.dc.html",
+  "Onboarding_08_Branding.dc.html",
+  "Onboarding_09_Live.dc.html",
+  "Onboarding_10_ModuleBuilder.dc.html",
+  "P_Page.dc.html",
+  "App_Sidebar.dc.html",
+  "P_Block.dc.html",
+  "App_Topbar.dc.html"
+ ],
+ "notes": {
+  "t_sales": {
+   "x": 0,
+   "y": -300,
+   "text": "Sales & CRM · 9 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "sales"
+  },
+  "m_sales": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "sales",
+   "fill": "blue",
+   "text": "SALES & CRM\n\nPipeline to cash: leads, deals, customers, quotes, orders and invoices, in PKR and USD.\n\nPRIMARY USERS  Sales manager, sales reps, finance (invoicing).\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Sales01Dashboard": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  Month at a glance for sales: revenue, pipeline, win rate, top customers.\nPRIMARY USER  Sales manager\n\nSHORTCUTS  N new deal\n\nINTERACTIONS\n• Tabs change the period; KPIs and charts recompute.\n• KPI card opens the report behind it.\n• Agent item opens the drafted follow-ups for review."
+  },
+  "n_Sales02Pipeline": {
+   "x": -620,
+   "y": 1302,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  Deals as a board by stage, with value per column.\nPRIMARY USER  Sales reps\n\nSHORTCUTS  N new deal · F filter · B / L board / list\n\nINTERACTIONS\n• Drag a card to move stage; probability and forecast update.\n• Card click opens the deal record.\n• Overdue follow-ups show red dates."
+  },
+  "n_Sales03Deal": {
+   "x": -620,
+   "y": 2422,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  One deal: stage, value, contacts, quote lines, activity.\nPRIMARY USER  Deal owner\n\nSHORTCUTS  Q create quote · E edit · ⌘↵ mark won\n\nINTERACTIONS\n• Stage tracker click moves the deal (asks for reason when lost).\n• Create quote copies the lines into a quote.\n• Activity feed shows calls, WhatsApp and agent notes."
+  },
+  "n_Sales04Customers": {
+   "x": -620,
+   "y": 3843,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  All customers with balance, credit and last order.\nPRIMARY USER  Sales and finance\n\nSHORTCUTS  N new customer · / search\n\nINTERACTIONS\n• Chips filter by segment; search covers NTN and phone.\n• Row click opens the customer.\n• Over-limit balances in red."
+  },
+  "n_Sales05Customer": {
+   "x": -620,
+   "y": 4963,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  Customer 360: orders, invoices, balance, contacts, notes.\nPRIMARY USER  Account owner\n\nSHORTCUTS  I new invoice · O new order\n\nINTERACTIONS\n• Tabs switch orders, invoices, statement.\n• Statement can be sent on WhatsApp or email.\n• Credit limit edits need finance approval."
+  },
+  "n_Sales06Orders": {
+   "x": -620,
+   "y": 6186,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  Quotes and sales orders with delivery and invoicing progress.\nPRIMARY USER  Sales coordinator\n\nSHORTCUTS  N new order\n\nINTERACTIONS\n• Progress shows delivered vs ordered.\n• Bulk actions convert quotes to orders.\n• Row opens the order."
+  },
+  "n_Sales07Quote": {
+   "x": -620,
+   "y": 7306,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  Quote editor with lines, tax and export terms.\nPRIMARY USER  Sales rep\n\nSHORTCUTS  ⌘S save · ⌘↵ send\n\nINTERACTIONS\n• Lines recalc totals live; currency switch PKR/USD.\n• Send creates a PDF and shares on WhatsApp/email.\n• Accepted quote converts to an order."
+  },
+  "n_Sales08Invoices": {
+   "x": -620,
+   "y": 8460,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  Invoices with due status and FBR sync state.\nPRIMARY USER  Finance\n\nSHORTCUTS  N new invoice\n\nINTERACTIONS\n• Chips filter overdue/paid/draft.\n• Reminder sends the statement with overdue lines.\n• FBR column shows invoice number once synced."
+  },
+  "n_Sales09NewInvoice": {
+   "x": -620,
+   "y": 9580,
+   "w": 540,
+   "page": "sales",
+   "fill": "green",
+   "text": "PURPOSE  New invoice drawer over the list.\nPRIMARY USER  Finance\n\nSHORTCUTS  Esc close · ⌘S save draft · ⌘↵ post\n\nINTERACTIONS\n• Customer pick fills terms, tax and currency.\n• Lines can be pulled from a delivered order.\n• Post issues the FBR invoice and posts to the ledger."
+  },
+  "t_inventory": {
+   "x": 0,
+   "y": -300,
+   "text": "Inventory · 8 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "inventory"
+  },
+  "m_inventory": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "inventory",
+   "fill": "blue",
+   "text": "INVENTORY\n\nStock of cotton, yarn, fabric, spares and finished goods across 4 warehouses and 3 shops.\n\nPRIMARY USERS  Store keepers, production planners, buyers.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Inventory01Dashboard": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "inventory",
+   "fill": "green",
+   "text": "PURPOSE  Stock value, low stock, slow movers and today’s movements.\nPRIMARY USER  Store manager\n\nSHORTCUTS  T new transfer\n\nINTERACTIONS\n• KPI cards open the filtered stock list.\n• Low-stock items link to reorder.\n• Agent suggestions open as draft POs."
+  },
+  "n_Inventory02Products": {
+   "x": -620,
+   "y": 1274,
+   "w": 540,
+   "page": "inventory",
+   "fill": "green",
+   "text": "PURPOSE  Product catalogue with stock, cost and price.\nPRIMARY USER  Store, sales, purchasing\n\nSHORTCUTS  N new product · / search\n\nINTERACTIONS\n• Chips filter by category.\n• Row opens the product.\n• Import from Excel with column matching."
+  },
+  "n_Inventory03Product": {
+   "x": -620,
+   "y": 2394,
+   "w": 540,
+   "page": "inventory",
+   "fill": "green",
+   "text": "PURPOSE  One product: stock by warehouse and lot, cost history, movements.\nPRIMARY USER  Store manager\n\nSHORTCUTS  A adjust · T transfer\n\nINTERACTIONS\n• Lot rows open the lot trace (supplier → work order → customer).\n• Adjust stock needs a reason and posts to the ledger.\n• Reorder point editable inline."
+  },
+  "n_Inventory04StockLevels": {
+   "x": -620,
+   "y": 3530,
+   "w": 540,
+   "page": "inventory",
+   "fill": "green",
+   "text": "PURPOSE  Heat grid of stock cover by item and warehouse.\nPRIMARY USER  Planner\n\nSHORTCUTS  T transfer selected\n\nINTERACTIONS\n• Cell colour = days of cover.\n• Cell click shows lots in that warehouse.\n• Select cells to create a transfer."
+  },
+  "n_Inventory05Movements": {
+   "x": -620,
+   "y": 4655,
+   "w": 540,
+   "page": "inventory",
+   "fill": "green",
+   "text": "PURPOSE  Ledger of every stock movement.\nPRIMARY USER  Store, audit\n\nSHORTCUTS  / search\n\nINTERACTIONS\n• Filters by type, warehouse, date.\n• Each row links to the source document.\n• Export to Excel."
+  },
+  "n_Inventory06Transfer": {
+   "x": -620,
+   "y": 5775,
+   "w": 540,
+   "page": "inventory",
+   "fill": "green",
+   "text": "PURPOSE  Transfer drawer between warehouses.\nPRIMARY USER  Store keeper\n\nSHORTCUTS  Esc close · ⌘↵ confirm\n\nINTERACTIONS\n• From/to and lines with available qty.\n• Confirm creates the movement pair in transit.\n• Receiving side confirms arrival."
+  },
+  "n_Inventory07StockCount": {
+   "x": -620,
+   "y": 6895,
+   "w": 540,
+   "page": "inventory",
+   "fill": "green",
+   "text": "PURPOSE  Cycle count with expected vs counted and variance.\nPRIMARY USER  Store keeper, auditor\n\nSHORTCUTS  ⌘↵ post count\n\nINTERACTIONS\n• Counts entered on phone or scanner.\n• Variance over threshold needs approval.\n• Post adjusts stock and the ledger."
+  },
+  "n_Inventory08Reorder": {
+   "x": -620,
+   "y": 8015,
+   "w": 540,
+   "page": "inventory",
+   "fill": "green",
+   "text": "PURPOSE  Reorder suggestions from usage and lead time.\nPRIMARY USER  Buyer\n\nSHORTCUTS  P create POs\n\nINTERACTIONS\n• Select lines and create POs grouped by supplier.\n• Quantities editable.\n• Agent explains each suggestion."
+  },
+  "t_purchasing": {
+   "x": 0,
+   "y": -300,
+   "text": "Purchasing · 8 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "purchasing"
+  },
+  "m_purchasing": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "blue",
+   "text": "PURCHASING\n\nRequisition to payment: approvals, RFQs, purchase orders, goods receipt and 3-way-matched bills.\n\nPRIMARY USERS  Purchase manager (Bilal Ahmed), store keepers, finance.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Purchasing01Dashboard": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "green",
+   "text": "PURPOSE  Spend vs budget, open POs, on-time delivery and what needs attention.\nPRIMARY USER  Purchase manager\n\nSHORTCUTS  N new PO\n\nINTERACTIONS\n• Tabs change the period.\n• Needs-attention rows open the record that fixes them.\n• Top suppliers open the supplier scorecard."
+  },
+  "n_Purchasing02Requisitions": {
+   "x": -620,
+   "y": 1264,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "green",
+   "text": "PURPOSE  Requests from departments waiting for approval.\nPRIMARY USER  Approvers\n\nSHORTCUTS  A approve · R reject · N new\n\nINTERACTIONS\n• Select and approve/reject in bulk; over-limit rows route to the CFO.\n• Approved requisitions become RFQs or POs.\n• Agent-raised requisitions are marked."
+  },
+  "n_Purchasing03RFQ": {
+   "x": -620,
+   "y": 2384,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "green",
+   "text": "PURPOSE  Side-by-side supplier quotes with landed cost and recommendation.\nPRIMARY USER  Buyer\n\nSHORTCUTS  ⌘↵ award\n\nINTERACTIONS\n• Green cell = best in the row.\n• Award creates the PO from the chosen quote.\n• Ask for revised prices messages all suppliers."
+  },
+  "n_Purchasing04Orders": {
+   "x": -620,
+   "y": 3675,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "green",
+   "text": "PURPOSE  Purchase orders with receiving progress and status.\nPRIMARY USER  Buyer\n\nSHORTCUTS  N new PO · / search\n\nINTERACTIONS\n• Chips filter drafts/late/open.\n• Row opens the PO.\n• Hover shows the tooltip of the N shortcut."
+  },
+  "n_Purchasing05PO": {
+   "x": -620,
+   "y": 4795,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "green",
+   "text": "PURPOSE  One PO: items, received vs ordered, receipts, bills and history.\nPRIMARY USER  Buyer, finance\n\nSHORTCUTS  R receive · P print\n\nINTERACTIONS\n• Stage tracker shows where it is.\n• Receive goods opens the receipt drawer.\n• Mismatch alert links to the bill."
+  },
+  "n_Purchasing06Receive": {
+   "x": -620,
+   "y": 5915,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "green",
+   "text": "PURPOSE  Goods receipt drawer at the gate.\nPRIMARY USER  Store keeper\n\nSHORTCUTS  Esc close · ⌘S save · ⌘↵ confirm\n\nINTERACTIONS\n• Weighbridge and delivery-note photo captured.\n• Rejected qty raises a debit note.\n• Confirm updates stock and the ledger."
+  },
+  "n_Purchasing07Bills": {
+   "x": -620,
+   "y": 7035,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "green",
+   "text": "PURPOSE  Supplier bills with 3-way match status.\nPRIMARY USER  Finance\n\nSHORTCUTS  U upload · P pay selected\n\nINTERACTIONS\n• Cells show PO / receipt / price match.\n• Issues listed first; matched bills can be paid in bulk.\n• Agent reads bills from email and WhatsApp."
+  },
+  "n_Purchasing08Suppliers": {
+   "x": -620,
+   "y": 8155,
+   "w": 540,
+   "page": "purchasing",
+   "fill": "green",
+   "text": "PURPOSE  Supplier list with spend, payable and scores.\nPRIMARY USER  Purchase manager\n\nSHORTCUTS  N new supplier\n\nINTERACTIONS\n• On-time and quality bars come from receipts and lab tests.\n• Blocked suppliers can’t get new POs.\n• Row opens the supplier."
+  },
+  "t_manufacturing": {
+   "x": 0,
+   "y": -300,
+   "text": "Manufacturing · 8 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "manufacturing"
+  },
+  "m_manufacturing": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "blue",
+   "text": "MANUFACTURING\n\nPlan and run production: work orders, BOMs, capacity planning, quality and maintenance.\n\nPRIMARY USERS  Production manager, supervisors, quality lead, maintenance.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Manufacturing01Dashboard": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "green",
+   "text": "PURPOSE  Today’s output, OEE by line and what is happening on the floor.\nPRIMARY USER  Production manager\n\nSHORTCUTS  N new work order\n\nINTERACTIONS\n• Highlighted bar = the hour under plan.\n• Floor items open the work order or machine.\n• Agent suggestion opens the re-plan."
+  },
+  "n_Manufacturing02WorkOrders": {
+   "x": -620,
+   "y": 1250,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "green",
+   "text": "PURPOSE  Work orders as a board by stage.\nPRIMARY USER  Production planner\n\nSHORTCUTS  N new · B / L / C views\n\nINTERACTIONS\n• Drag to move stage (checks materials before In production).\n• Card shows progress and due date; red = late.\n• List and calendar views."
+  },
+  "n_Manufacturing03WorkOrder": {
+   "x": -620,
+   "y": 2370,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "green",
+   "text": "PURPOSE  One work order: operations, materials, cost to date, shift log.\nPRIMARY USER  Supervisor\n\nSHORTCUTS  O record output · P pause\n\nINTERACTIONS\n• Record output adds metres/kg per shift.\n• Agent alert explains delay and proposes a fix.\n• Materials table shows issued vs used."
+  },
+  "n_Manufacturing04BOM": {
+   "x": -620,
+   "y": 3632,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "green",
+   "text": "PURPOSE  Bill of materials tree with standard cost.\nPRIMARY USER  Costing, planner\n\nSHORTCUTS  → / ← expand / collapse\n\nINTERACTIONS\n• Expand rows to see sub-assemblies.\n• Versions tab compares v2/v3.\n• Re-cost uses today’s prices."
+  },
+  "n_Manufacturing05Planning": {
+   "x": -620,
+   "y": 4752,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "green",
+   "text": "PURPOSE  Week schedule by work centre (gantt).\nPRIMARY USER  Planner\n\nSHORTCUTS  ⌘↵ publish plan\n\nINTERACTIONS\n• Drag bars to move work; capacity updates.\n• Red line = now.\n• Re-plan with agent proposes a schedule to accept."
+  },
+  "n_Manufacturing06Quality": {
+   "x": -620,
+   "y": 5872,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "green",
+   "text": "PURPOSE  Inspection queue and lab tests.\nPRIMARY USER  Quality lead\n\nSHORTCUTS  N new inspection\n\nINTERACTIONS\n• Row opens the inspection drawer.\n• Chips filter waiting/passed/hold/rejected.\n• Results flow to customer certificates."
+  },
+  "n_Manufacturing07Inspection": {
+   "x": -620,
+   "y": 6992,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "green",
+   "text": "PURPOSE  Inspection drawer with checks against spec.\nPRIMARY USER  Inspector\n\nSHORTCUTS  Esc close · ⌘↵ submit\n\nINTERACTIONS\n• Fail on any check suggests hold or rework.\n• Rework creates a work order.\n• Photos attach from phone."
+  },
+  "n_Manufacturing08Maintenance": {
+   "x": -620,
+   "y": 8112,
+   "w": 540,
+   "page": "manufacturing",
+   "fill": "green",
+   "text": "PURPOSE  Breakdowns, planned jobs, predicted failures and spares.\nPRIMARY USER  Maintenance head\n\nSHORTCUTS  B report breakdown\n\nINTERACTIONS\n• Report breakdown starts the downtime clock.\n• Predicted failures come from sensors.\n• Spares low links to purchasing."
+  },
+  "t_pos": {
+   "x": 0,
+   "y": -300,
+   "text": "Point of sale · 7 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "pos"
+  },
+  "m_pos": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "pos",
+   "fill": "blue",
+   "text": "POINT OF SALE\n\nTouch-first register for the factory outlets, plus shift close and day-end reporting.\n\nPRIMARY USERS  Cashiers at outlets, outlet managers, owner.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_POS01Register": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "pos",
+   "fill": "green",
+   "text": "PURPOSE  Register: product grid and cart, touch-first.\nPRIMARY USER  Cashier\n\nSHORTCUTS  / search or scan · F2 pay · F4 hold\n\nINTERACTIONS\n• Tap a tile to add; scan barcode anywhere.\n• Cart steppers change qty; swipe to remove.\n• Pay opens the payment sheet."
+  },
+  "n_POS02Payment": {
+   "x": -620,
+   "y": 1120,
+   "w": 540,
+   "page": "pos",
+   "fill": "green",
+   "text": "PURPOSE  Payment sheet with split tenders.\nPRIMARY USER  Cashier\n\nSHORTCUTS  Esc back · ↵ charge\n\nINTERACTIONS\n• Pick one or more methods; amounts split automatically.\n• Card starts the bank terminal.\n• Receipt goes to WhatsApp if a number is given."
+  },
+  "n_POS03Complete": {
+   "x": -620,
+   "y": 2240,
+   "w": 540,
+   "page": "pos",
+   "fill": "green",
+   "text": "PURPOSE  Sale complete with receipt and FBR number.\nPRIMARY USER  Cashier\n\nSHORTCUTS  ↵ new sale\n\nINTERACTIONS\n• New sale clears the cart.\n• Print or email the receipt.\n• Agent stock note when an item runs low."
+  },
+  "n_POS04Customer": {
+   "x": -620,
+   "y": 3360,
+   "w": 540,
+   "page": "pos",
+   "fill": "green",
+   "text": "PURPOSE  Customer lookup by phone for loyalty and credit.\nPRIMARY USER  Cashier\n\nSHORTCUTS  ⌘N new customer · ↵ add\n\nINTERACTIONS\n• Typing filters by phone, name or card.\n• Gold members get discount applied.\n• Trade customers can buy on credit."
+  },
+  "n_POS05Orders": {
+   "x": -620,
+   "y": 4480,
+   "w": 540,
+   "page": "pos",
+   "fill": "green",
+   "text": "PURPOSE  All outlet sales, returns and holds.\nPRIMARY USER  Outlet manager\n\nSHORTCUTS  / search\n\nINTERACTIONS\n• Chips for today/returns/holds/credit.\n• Row opens the receipt; returns from there.\n• Filter by outlet and payment."
+  },
+  "n_POS06ShiftClose": {
+   "x": -620,
+   "y": 5600,
+   "w": 540,
+   "page": "pos",
+   "fill": "green",
+   "text": "PURPOSE  Close a shift with cash count.\nPRIMARY USER  Cashier, outlet manager\n\nSHORTCUTS  ⌘↵ close shift\n\nINTERACTIONS\n• Count by note; expected is calculated.\n• Difference over PKR 500 needs a reason and approval.\n• Card and wallet totals reconcile automatically."
+  },
+  "n_POS07DayEnd": {
+   "x": -620,
+   "y": 6720,
+   "w": 540,
+   "page": "pos",
+   "fill": "green",
+   "text": "PURPOSE  Day-end across outlets: sales, tenders, best sellers.\nPRIMARY USER  Owner\n\nSHORTCUTS  D download\n\nINTERACTIONS\n• Send to WhatsApp group posts a summary.\n• Outlet rows open that outlet.\n• Tabs for week and month."
+  },
+  "t_people": {
+   "x": 0,
+   "y": -300,
+   "text": "People (HR & payroll) · 8 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "people"
+  },
+  "m_people": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "people",
+   "fill": "blue",
+   "text": "PEOPLE (HR & PAYROLL)\n\nEmployees, biometric attendance, leave, payroll with EOBI / PESSI / tax, and recruiting.\n\nPRIMARY USERS  HR manager (Nadia Khan), supervisors, finance for payroll.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_People01Dashboard": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "people",
+   "fill": "green",
+   "text": "PURPOSE  Headcount, attendance, payroll and HR tasks.\nPRIMARY USER  HR manager\n\nSHORTCUTS  N add employee\n\nINTERACTIONS\n• Waiting-for-you items open the queue.\n• Charts by unit.\n• Agent flags unusual overtime."
+  },
+  "n_People02Directory": {
+   "x": -620,
+   "y": 1253,
+   "w": 540,
+   "page": "people",
+   "fill": "green",
+   "text": "PURPOSE  All employees with role, unit, shift, status.\nPRIMARY USER  HR, managers\n\nSHORTCUTS  N add · / search\n\nINTERACTIONS\n• Search by name, badge or CNIC.\n• Org chart tab.\n• Row opens the profile."
+  },
+  "n_People03Employee": {
+   "x": -620,
+   "y": 2373,
+   "w": 540,
+   "page": "people",
+   "fill": "green",
+   "text": "PURPOSE  Employee profile: personal, job, pay, hours, leave, documents.\nPRIMARY USER  HR\n\nSHORTCUTS  E edit\n\nINTERACTIONS\n• Tabs for job & pay, attendance, leave, documents.\n• Expired documents flagged.\n• Pay visible only to HR/finance roles."
+  },
+  "n_People04Attendance": {
+   "x": -620,
+   "y": 3493,
+   "w": 540,
+   "page": "people",
+   "fill": "green",
+   "text": "PURPOSE  Week grid from biometric machines.\nPRIMARY USER  HR, supervisors\n\nSHORTCUTS  F fix punches\n\nINTERACTIONS\n• Cell shows P/L/A/½/Late.\n• Click to fix a punch (logged in audit).\n• Exceptions chip shows only problems."
+  },
+  "n_People05Leave": {
+   "x": -620,
+   "y": 4613,
+   "w": 540,
+   "page": "people",
+   "fill": "green",
+   "text": "PURPOSE  Leave approval drawer with clash warning and cover suggestion.\nPRIMARY USER  Supervisor\n\nSHORTCUTS  Esc close · ⌘↵ approve\n\nINTERACTIONS\n• Clash alert from the shift roster.\n• Agent suggests cover; switch notifies them.\n• Approve updates the balance."
+  },
+  "n_People06Payroll": {
+   "x": -620,
+   "y": 5733,
+   "w": 540,
+   "page": "people",
+   "fill": "green",
+   "text": "PURPOSE  Payroll run: stages, totals by unit, changes, filings.\nPRIMARY USER  Finance manager\n\nSHORTCUTS  ⌘↵ approve\n\nINTERACTIONS\n• Stages lock attendance, review, calculate, approve, pay.\n• Approve and pay creates bank files.\n• Filings due show tax, EOBI, PESSI."
+  },
+  "n_People07Payslip": {
+   "x": -620,
+   "y": 6853,
+   "w": 540,
+   "page": "people",
+   "fill": "green",
+   "text": "PURPOSE  One payslip: earnings, deductions, net, YTD.\nPRIMARY USER  Employee, HR\n\nSHORTCUTS  D download\n\nINTERACTIONS\n• Send on WhatsApp in English or Urdu.\n• Download PDF.\n• Amount in words."
+  },
+  "n_People08Recruiting": {
+   "x": -620,
+   "y": 7975,
+   "w": 540,
+   "page": "people",
+   "fill": "green",
+   "text": "PURPOSE  Candidates by stage for an opening.\nPRIMARY USER  HR\n\nSHORTCUTS  N add candidate\n\nINTERACTIONS\n• Drag to move stage.\n• Agent screens applications and marks top matches.\n• Offer creates the employee on hire."
+  },
+  "t_projects": {
+   "x": 0,
+   "y": -300,
+   "text": "Projects · 7 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "projects"
+  },
+  "m_projects": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "projects",
+   "fill": "blue",
+   "text": "PROJECTS\n\nCapex, compliance and customer-range projects: tasks, timeline, timesheets, billing and resourcing.\n\nPRIMARY USERS  Owner/CFO, project owners, team members.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Projects01Portfolio": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "projects",
+   "fill": "green",
+   "text": "PURPOSE  All projects with progress, budget and health.\nPRIMARY USER  Owner/CFO\n\nSHORTCUTS  N new project\n\nINTERACTIONS\n• Chips filter active/planning/done.\n• Budget bar turns red when over.\n• Row opens the project."
+  },
+  "n_Projects02Overview": {
+   "x": -620,
+   "y": 1120,
+   "w": 540,
+   "page": "projects",
+   "fill": "green",
+   "text": "PURPOSE  One project: stages, KPIs, spend vs plan, issues.\nPRIMARY USER  Project owner\n\nSHORTCUTS  T add task\n\nINTERACTIONS\n• Tabs for tasks, timeline, budget, files.\n• Blocking issues at the top.\n• Share update sends the agent-drafted summary."
+  },
+  "n_Projects03Tasks": {
+   "x": -620,
+   "y": 2240,
+   "w": 540,
+   "page": "projects",
+   "fill": "green",
+   "text": "PURPOSE  Task board for a project.\nPRIMARY USER  Team\n\nSHORTCUTS  T add task · F filter\n\nINTERACTIONS\n• Drag between columns.\n• Blocking tasks marked.\n• Mine view filters to you."
+  },
+  "n_Projects04Timeline": {
+   "x": -620,
+   "y": 3360,
+   "w": 540,
+   "page": "projects",
+   "fill": "green",
+   "text": "PURPOSE  Gantt across all projects with milestones and dependencies.\nPRIMARY USER  Owner, PMO\n\nSHORTCUTS  M add milestone\n\nINTERACTIONS\n• Drag bars to reschedule.\n• Red line = today.\n• Agent flags overloaded people."
+  },
+  "n_Projects05Timesheets": {
+   "x": -620,
+   "y": 4480,
+   "w": 540,
+   "page": "projects",
+   "fill": "green",
+   "text": "PURPOSE  Weekly timesheet, pre-filled from calendar and tasks.\nPRIMARY USER  Team member\n\nSHORTCUTS  ⌘↵ submit\n\nINTERACTIONS\n• Cells editable; billable switch per row.\n• Submit locks the week for approval.\n• Copy last week."
+  },
+  "n_Projects06Billing": {
+   "x": -620,
+   "y": 5600,
+   "w": 540,
+   "page": "projects",
+   "fill": "green",
+   "text": "PURPOSE  Milestones and time ready to invoice.\nPRIMARY USER  Finance\n\nSHORTCUTS  I create invoices\n\nINTERACTIONS\n• Select ready rows and create invoices.\n• Upcoming milestones show expected dates.\n• Links to Sales invoices."
+  },
+  "n_Projects07Resources": {
+   "x": -620,
+   "y": 6720,
+   "w": 540,
+   "page": "projects",
+   "fill": "green",
+   "text": "PURPOSE  Planned load per person per week.\nPRIMARY USER  Owner\n\nSHORTCUTS  B balance\n\nINTERACTIONS\n• Cells over 100% red.\n• Cell click shows the assignments.\n• Balance with agent proposes moves."
+  },
+  "t_service": {
+   "x": 0,
+   "y": -300,
+   "text": "Service desk · 7 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "service"
+  },
+  "m_service": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "service",
+   "fill": "blue",
+   "text": "SERVICE DESK\n\nCustomer quality claims, outlet support and internal IT, with SLAs and an agent that drafts replies.\n\nPRIMARY USERS  Service lead (Faisal Anwar), support agents, quality.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Service01Dashboard": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "service",
+   "fill": "green",
+   "text": "PURPOSE  Open tickets, reply times, SLA, satisfaction.\nPRIMARY USER  Service lead\n\nSHORTCUTS  N new ticket\n\nINTERACTIONS\n• Close-to-breach list opens the ticket.\n• Charts by day and channel.\n• Team table shows load."
+  },
+  "n_Service02Tickets": {
+   "x": -620,
+   "y": 1256,
+   "w": 540,
+   "page": "service",
+   "fill": "green",
+   "text": "PURPOSE  Ticket inbox sorted by SLA.\nPRIMARY USER  Support agents\n\nSHORTCUTS  J / K next / previous · N new\n\nINTERACTIONS\n• Chips for mine/unassigned/all.\n• Agent-drafted replies marked.\n• Row opens the ticket."
+  },
+  "n_Service03Ticket": {
+   "x": -620,
+   "y": 2376,
+   "w": 540,
+   "page": "service",
+   "fill": "green",
+   "text": "PURPOSE  Ticket with conversation, agent investigation and draft reply.\nPRIMARY USER  Support agent\n\nSHORTCUTS  ⌘↵ solve · R reply\n\nINTERACTIONS\n• Agent shows the steps it took and the evidence.\n• Send reply goes out on the customer’s channel.\n• Linked records open in place."
+  },
+  "n_Service04FieldVisits": {
+   "x": -620,
+   "y": 3496,
+   "w": 540,
+   "page": "service",
+   "fill": "green",
+   "text": "PURPOSE  Technician and quality visits schedule.\nPRIMARY USER  Service lead\n\nSHORTCUTS  N book visit\n\nINTERACTIONS\n• Drag to reschedule.\n• Optimise routes groups visits by area.\n• Today list for dispatch."
+  },
+  "n_Service05Assets": {
+   "x": -620,
+   "y": 4616,
+   "w": 540,
+   "page": "service",
+   "fill": "green",
+   "text": "PURPOSE  Machines, IT and outlet equipment with warranty.\nPRIMARY USER  Maintenance, IT\n\nSHORTCUTS  S scan\n\nINTERACTIONS\n• Scan asset tag opens the asset.\n• Warranty bar shows time left.\n• Ticket count over 12 months."
+  },
+  "n_Service06SLA": {
+   "x": -620,
+   "y": 5736,
+   "w": 540,
+   "page": "service",
+   "fill": "green",
+   "text": "PURPOSE  SLA policies with targets and escalation.\nPRIMARY USER  Service lead\n\nSHORTCUTS  N new policy\n\nINTERACTIONS\n• Switch turns a policy on/off.\n• Met % from the last 30 days.\n• Escalation toggles below."
+  },
+  "n_Service07Knowledge": {
+   "x": -620,
+   "y": 6856,
+   "w": 540,
+   "page": "service",
+   "fill": "green",
+   "text": "PURPOSE  Knowledge base the agent answers from.\nPRIMARY USER  Support agents, customers\n\nSHORTCUTS  N new article · / search\n\nINTERACTIONS\n• Search across articles.\n• Most-used and helpful %.\n• Gaps the agent found become drafts."
+  },
+  "t_reports": {
+   "x": 0,
+   "y": -300,
+   "text": "Reports · 6 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "reports"
+  },
+  "m_reports": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "reports",
+   "fill": "blue",
+   "text": "REPORTS\n\nReady-made and custom reports, plain-language questions, schedules and dashboards.\n\nPRIMARY USERS  Everyone; finance and management most.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Reports01Catalogue": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "reports",
+   "fill": "green",
+   "text": "PURPOSE  All reports by area with favourites.\nPRIMARY USER  Everyone\n\nSHORTCUTS  ⌘J ask a question\n\nINTERACTIONS\n• Search reports.\n• Star to favourite.\n• Card opens the report."
+  },
+  "n_Reports02PnL": {
+   "x": -620,
+   "y": 1120,
+   "w": 540,
+   "page": "reports",
+   "fill": "green",
+   "text": "PURPOSE  Profit and loss by month vs budget.\nPRIMARY USER  Finance, board\n\nSHORTCUTS  E export · S schedule\n\nINTERACTIONS\n• Click any number to drill to journal lines.\n• Chart and By unit tabs.\n• Schedule sends it monthly."
+  },
+  "n_Reports03Ask": {
+   "x": -620,
+   "y": 2305,
+   "w": 540,
+   "page": "reports",
+   "fill": "green",
+   "text": "PURPOSE  Ask in plain language; get chart, table and sources.\nPRIMARY USER  Owner, managers\n\nSHORTCUTS  ⌘J focus · ↵ send\n\nINTERACTIONS\n• Agent shows how it got the answer.\n• Pin chart to a dashboard.\n• Follow-up suggestions."
+  },
+  "n_Reports04Builder": {
+   "x": -620,
+   "y": 3425,
+   "w": 540,
+   "page": "reports",
+   "fill": "green",
+   "text": "PURPOSE  Drag-and-drop report builder with live preview.\nPRIMARY USER  Analyst, finance\n\nSHORTCUTS  ⌘S save\n\nINTERACTIONS\n• Pick data, fields, group, filter, chart.\n• Describe it lets the agent set it up.\n• Save and share with roles."
+  },
+  "n_Reports05Scheduled": {
+   "x": -620,
+   "y": 4545,
+   "w": 540,
+   "page": "reports",
+   "fill": "green",
+   "text": "PURPOSE  Reports sent automatically.\nPRIMARY USER  Finance\n\nSHORTCUTS  N new schedule\n\nINTERACTIONS\n• Switch pauses a schedule.\n• Failed sends show the reason.\n• Agent flags unread recipients."
+  },
+  "n_Reports06Dashboard": {
+   "x": -620,
+   "y": 5665,
+   "w": 540,
+   "page": "reports",
+   "fill": "green",
+   "text": "PURPOSE  Dashboard editor with tile palette.\nPRIMARY USER  Owner\n\nSHORTCUTS  ⌘↵ publish\n\nINTERACTIONS\n• Drag tiles in and arrange.\n• From a question pins any agent answer.\n• Publish to roles."
+  },
+  "t_settings": {
+   "x": 0,
+   "y": -300,
+   "text": "Settings · 8 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "settings"
+  },
+  "m_settings": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "settings",
+   "fill": "blue",
+   "text": "SETTINGS\n\nCompany, users and roles, branding, modules, integrations, audit log and billing.\n\nPRIMARY USERS  Owner and admins.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Settings01Company": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "settings",
+   "fill": "green",
+   "text": "PURPOSE  Legal, tax and default settings.\nPRIMARY USER  Admin\n\nSHORTCUTS  ⌘S save\n\nINTERACTIONS\n• Base currency locked after first posting.\n• FBR connection status.\n• Locations managed in a tab."
+  },
+  "n_Settings02Users": {
+   "x": -620,
+   "y": 1120,
+   "w": 540,
+   "page": "settings",
+   "fill": "green",
+   "text": "PURPOSE  Users with role, locations, sign-in method.\nPRIMARY USER  Admin\n\nSHORTCUTS  I invite\n\nINTERACTIONS\n• Invite by email or phone.\n• Agent acts with each user’s permissions.\n• Time-limited auditor access."
+  },
+  "n_Settings03Permissions": {
+   "x": -620,
+   "y": 2240,
+   "w": 540,
+   "page": "settings",
+   "fill": "green",
+   "text": "PURPOSE  Role permission matrix with limits.\nPRIMARY USER  Admin\n\nSHORTCUTS  ⌘S save role\n\nINTERACTIONS\n• Switches per area and action.\n• Limits apply to approvals.\n• The agent obeys the role too."
+  },
+  "n_Settings04Branding": {
+   "x": -620,
+   "y": 3360,
+   "w": 540,
+   "page": "settings",
+   "fill": "green",
+   "text": "PURPOSE  Logo, colours and document templates.\nPRIMARY USER  Admin\n\nSHORTCUTS  ⌘S save\n\nINTERACTIONS\n• Colours picked from the logo with contrast check.\n• Live invoice preview.\n• App UI keeps the Tectonic look."
+  },
+  "n_Settings05Modules": {
+   "x": -620,
+   "y": 4480,
+   "w": 540,
+   "page": "settings",
+   "fill": "green",
+   "text": "PURPOSE  Turn modules on or off; build new ones.\nPRIMARY USER  Owner\n\nSHORTCUTS  B build a module\n\nINTERACTIONS\n• Switch per module; plan tags show limits.\n• Custom modules from the AI builder appear here.\n• Build a module opens the builder."
+  },
+  "n_Settings06Integrations": {
+   "x": -620,
+   "y": 5600,
+   "w": 540,
+   "page": "settings",
+   "fill": "green",
+   "text": "PURPOSE  Connected and available integrations.\nPRIMARY USER  Admin\n\nSHORTCUTS  —\n\nINTERACTIONS\n• Cards show status; Check means attention.\n• Connect opens OAuth or key setup.\n• API keys and webhooks."
+  },
+  "n_Settings07Audit": {
+   "x": -620,
+   "y": 6720,
+   "w": 540,
+   "page": "settings",
+   "fill": "green",
+   "text": "PURPOSE  Every change by people and the agent.\nPRIMARY USER  Admin, auditor\n\nSHORTCUTS  / search\n\nINTERACTIONS\n• Agent rows show who asked it.\n• Failed sign-ins in red.\n• Export for auditors."
+  },
+  "n_Settings08Billing": {
+   "x": -620,
+   "y": 7840,
+   "w": 540,
+   "page": "settings",
+   "fill": "green",
+   "text": "PURPOSE  Plan, usage and Tectonic invoices.\nPRIMARY USER  Owner\n\nSHORTCUTS  —\n\nINTERACTIONS\n• Usage bars for agent actions, locations, storage.\n• Agent forecasts overage.\n• Invoices downloadable."
+  },
+  "t_onboarding": {
+   "x": 0,
+   "y": -300,
+   "text": "Onboarding & AI builder · 10 screens · dark | light",
+   "kind": "title1",
+   "maxW": 2960,
+   "page": "onboarding"
+  },
+  "m_onboarding": {
+   "x": 3040,
+   "y": 0,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "blue",
+   "text": "ONBOARDING & AI BUILDER\n\nFirst-run setup in about 20 minutes, plus the agent that builds custom modules from a description.\n\nPRIMARY USERS  A new business owner; later admins building modules.\n\nGlobal: ⌘K search · ⌘J ask Tectonic · [ collapse sidebar · ? all shortcuts"
+  },
+  "n_Onboarding01Welcome": {
+   "x": -620,
+   "y": 0,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  First screen after sign-up.\nPRIMARY USER  New owner\n\nSHORTCUTS  ↵ start\n\nINTERACTIONS\n• Start setup or import existing data.\n• Progress bar in the header.\n• Save and finish later anytime."
+  },
+  "n_Onboarding02BusinessType": {
+   "x": -620,
+   "y": 1120,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  Pick or type the business type.\nPRIMARY USER  New owner\n\nSHORTCUTS  ↵ continue\n\nINTERACTIONS\n• Typing ranks the best match.\n• Something else hands it to the agent.\n• Back/Continue."
+  },
+  "n_Onboarding03Questions": {
+   "x": -620,
+   "y": 2240,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  Quick questions as chips.\nPRIMARY USER  New owner\n\nSHORTCUTS  ↵ continue\n\nINTERACTIONS\n• Multi-select where it makes sense.\n• Recommended answers marked.\n• Skippable."
+  },
+  "n_Onboarding04Modules": {
+   "x": -620,
+   "y": 3360,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  Recommended modules with trial note.\nPRIMARY USER  New owner\n\nSHORTCUTS  ↵ continue\n\nINTERACTIONS\n• Toggles pre-set from answers.\n• Plan note explains pricing impact.\n• Continue with N modules."
+  },
+  "n_Onboarding05Describe": {
+   "x": -620,
+   "y": 4480,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  Describe the business by text or voice.\nPRIMARY USER  New owner\n\nSHORTCUTS  Hold space to talk · ↵ build\n\nINTERACTIONS\n• Agent restates what it will set up.\n• Mic for voice in English or Urdu.\n• Suggestions add detail."
+  },
+  "n_Onboarding06FollowUp": {
+   "x": -620,
+   "y": 5600,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  Agent asks only what it can’t infer.\nPRIMARY USER  New owner\n\nSHORTCUTS  ↵ build\n\nINTERACTIONS\n• Recommended answers pre-selected.\n• Why I’m asking explains the question.\n• Skip uses recommendations."
+  },
+  "n_Onboarding07Building": {
+   "x": -620,
+   "y": 6720,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  Live build progress.\nPRIMARY USER  New owner\n\nSHORTCUTS  —\n\nINTERACTIONS\n• Steps tick as they finish.\n• Problems saved as drafts, not blockers.\n• WhatsApp when ready."
+  },
+  "n_Onboarding08Branding": {
+   "x": -620,
+   "y": 7840,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  Logo and colours, with receipt preview.\nPRIMARY USER  New owner\n\nSHORTCUTS  ↵ finish\n\nINTERACTIONS\n• Colours extracted from the logo.\n• Preview updates live.\n• Skippable."
+  },
+  "n_Onboarding09Live": {
+   "x": -620,
+   "y": 8960,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  First dashboard with next steps and tour.\nPRIMARY USER  Owner\n\nSHORTCUTS  —\n\nINTERACTIONS\n• Next-step cards in priority order.\n• Getting-started progress.\n• Tour shows ⌘K and ⌘J."
+  },
+  "n_Onboarding10ModuleBuilder": {
+   "x": -620,
+   "y": 10080,
+   "w": 540,
+   "page": "onboarding",
+   "fill": "green",
+   "text": "PURPOSE  Build a custom module by describing it.\nPRIMARY USER  Admin\n\nSHORTCUTS  ⌘↵ publish\n\nINTERACTIONS\n• Agent lists records, fields, rules, reports it made.\n• Preview with sample data before publishing.\n• Only admins can publish."
+  },
+  "t_system": {
+   "x": 0,
+   "y": -300,
+   "text": "System · the page kit every screen is built from",
+   "kind": "title1",
+   "maxW": 3700,
+   "page": "system"
+  },
+  "n_system": {
+   "x": 0,
+   "y": 1120,
+   "w": 760,
+   "page": "system",
+   "fill": "gray",
+   "text": "Every module screen is a config passed to P_Page.\nP_Page picks a shell (app: sidebar + topbar; bare: onboarding header; pos: register header), renders the page head (title, sub, back, tabs, actions, shortcut tip), then rows of P_Block, then an optional right drawer over a scrim.\nP_Block renders one block type: kpis, line, bar, breakdown, table, lines, board, record, stages, tabs, feed, alert, note, fields, list, cards, gantt, chat, products, cart, stat, progress, kv, nav, toggles, choices, palette, hero, actions.\nAll components come from the Tectonic design system (window.Tectonic)."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Tectonic",
+   "namespace": "tectonic",
+   "artifact": "https://claude.ai/artifact/QB7sgV5UD6fiUAfesGVaYC",
+   "version": "1793382418-872b",
+   "copiedAt": "2026-11-03T06:32:05Z"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Role permissions</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const Y = { sw: true }, N = { sw: false };
+    return { cfg: {
+  module: 'Settings', item: 'Users & roles', crumb: 'Role · Buyer', user: 'Ayesha Raza',
+  head: { back: 'Roles', title: 'Role · Buyer', sub: '4 people · based on “Purchasing” template', actions: [{ l: 'Duplicate', i: 'layers' }, { l: 'Save role', v: 'primary', i: 'check' }] },
+  rows: [
+    [{ type: 'table', title: 'What a buyer can do', sub: 'Approval limits apply on top of these', cols: [{ l: 'Area', w: 'minmax(200px, 1.6fr)' }, { l: 'View', a: 'center', w: '90px' }, { l: 'Create', a: 'center', w: '90px' }, { l: 'Edit', a: 'center', w: '90px' }, { l: 'Approve', a: 'center', w: '90px' }, { l: 'Delete', a: 'center', w: '90px' }, { l: 'Limit', w: '150px' }], rows: [
+      { group: 'Purchasing' },
+      ['Requisitions', Y, Y, Y, Y, N, 'Up to PKR 500,000'],
+      ['Purchase orders', Y, Y, Y, Y, N, 'Up to PKR 2,000,000'],
+      ['Receipts', Y, N, N, N, N, ' '],
+      ['Supplier bills', Y, Y, N, N, N, ' '],
+      ['Suppliers', Y, Y, Y, N, N, ' '],
+      { group: 'Inventory' },
+      ['Products and stock', Y, N, N, N, N, ' '],
+      ['Stock transfers', Y, Y, N, N, N, ' '],
+      { group: 'Finance' },
+      ['Payments', N, N, N, N, N, ' '],
+      ['Reports · purchasing', Y, N, N, N, N, ' ']
+    ] }],
+    [{ type: 'alert', tone: 'agent', alertTitle: 'The agent follows this role', text: 'When a buyer asks Tectonic to draft a PO over PKR 2M, it drafts it and sends it to Ayesha Raza for approval instead of approving it.' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

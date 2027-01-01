@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Billing and plan</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const Y = { sw: true }, N = { sw: false };
+    return { cfg: {
+  module: 'Settings', item: 'Billing', user: 'Kamran Sheikh',
+  head: { title: 'Billing and plan', sub: 'Paid yearly by bank transfer · next invoice 1 Mar 2027', actions: [{ l: 'Invoices', i: 'receipt' }, { l: 'Talk to us', i: 'chat' }] },
+  rows: [
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'stat', title: 'Your plan', statLabel: 'Enterprise · yearly', value: 'PKR 54,000', statSub: 'per month · billed PKR 540,000 a year', tone: 'positive' },
+      { type: 'progress', title: 'This month’s use', items: [{ l: 'Agent actions', v: 18420, max: 25000, vl: '18,420 of 25,000' }, { l: 'Locations', v: 6, max: 8, vl: '6 of 8' }, { l: 'Storage', v: 41, max: 200, vl: '41 of 200 GB' }, { l: 'Agent-built modules', v: 1, max: 5, vl: '1 of 5 this month' }] },
+      { type: 'kv', title: 'Included', items: [['Users', 'Unlimited (64 today)'], ['Database', 'Dedicated · Karachi region'], ['Uptime guarantee', '99.9%'], ['Onboarding manager', 'Saad Hussain'], ['Support', 'WhatsApp + phone, 24/7']] }
+    ] },
+    [{ type: 'table', title: 'Invoices', cols: [{ l: 'Invoice', w: '150px' }, { l: 'Period', w: 'minmax(160px, 1.4fr)' }, { l: 'Amount', a: 'right', w: '150px' }, { l: 'Paid', w: '120px' }, { l: '', w: '120px' }], rows: [
+      [{ m: 'TEC-2026-0311' }, 'Mar 2026 – Feb 2027 · Enterprise', 'PKR 540,000', { p: 'Paid 4 Mar', tone: 'positive' }, { t: 'Download', c: 'var(--lime-text)' }],
+      [{ m: 'TEC-2026-0920' }, 'Extra agent actions · 5 packs', 'PKR 5,000', { p: 'Paid 21 Sep', tone: 'positive' }, { t: 'Download', c: 'var(--lime-text)' }],
+      [{ m: 'TEC-2025-0302' }, 'Data migration · one-off', 'PKR 25,000', { p: 'Paid 2 Mar 2025', tone: 'positive' }, { t: 'Download', c: 'var(--lime-text)' }]
+    ] }],
+    [{ type: 'alert', tone: 'agent', alertTitle: 'You’re on track to use about 23,000 agent actions this month', text: 'Inside your 25,000. Payroll week usually adds 3,000, so December may need one extra pack (PKR 1,000).' }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

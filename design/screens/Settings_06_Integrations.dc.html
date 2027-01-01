@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Integrations</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const Y = { sw: true }, N = { sw: false };
+    return { cfg: {
+  module: 'Settings', item: 'Integrations', user: 'Ayesha Raza',
+  head: { title: 'Integrations', sub: 'Connect banks, tax, payments and the apps you already use', tabs: ['All', 'Connected', 'Banking', 'Messaging'], actions: [{ l: 'API keys', i: 'settings' }, { l: 'Request one', i: 'plus' }] },
+  rows: [
+    [{ type: 'cards', title: 'Connected', min: '260px', items: [
+      { i: 'building', t: 'Meezan Bank', s: 'Statements every hour, salary file', badge: 'Connected', btone: 'positive' },
+      { i: 'building', t: 'HBL', s: 'Statements, card settlements', badge: 'Connected', btone: 'positive' },
+      { i: 'receipt', t: 'FBR · POS and e-invoicing', s: 'Every sale reported live', badge: 'Connected', btone: 'positive' },
+      { i: 'chat', t: 'WhatsApp Business', s: '+92 41 111 487 487', badge: 'Connected', btone: 'positive' },
+      { i: 'mail', t: 'Google Workspace', s: 'Email, calendar, sign-in', badge: 'Connected', btone: 'positive' },
+      { i: 'scan', t: 'ZKTeco biometric', s: '4 gate machines', badge: 'Check', btone: 'warning' }
+    ] }],
+    [{ type: 'cards', title: 'Available', min: '260px', items: [
+      { i: 'wallet', t: 'Raast', s: 'Instant bank payments', badge: 'Connect', btone: 'neutral' },
+      { i: 'phone', t: 'JazzCash · Easypaisa', s: 'Wallet payments at outlets', badge: 'Connect', btone: 'neutral' },
+      { i: 'truck', t: 'TCS · Leopards', s: 'Courier bookings and tracking', badge: 'Connect', btone: 'neutral' },
+      { i: 'globe', t: 'Shopify', s: 'Online store orders and stock', badge: 'Connect', btone: 'neutral' },
+      { i: 'card', t: 'Stripe', s: 'Card payments from export buyers', badge: 'Connect', btone: 'neutral' },
+      { i: 'workflow', t: 'Webhooks and API', s: 'Build your own', badge: 'Docs', btone: 'neutral' }
+    ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

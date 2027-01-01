@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Company profile</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const Y = { sw: true }, N = { sw: false };
+    return { cfg: {
+  module: 'Settings', item: 'Company', user: 'Ayesha Raza',
+  head: { title: 'Company', sub: 'Legal details, tax registration and locations', tabs: ['Profile', 'Locations', 'Fiscal year', 'Currencies'], actions: [{ l: 'Save changes', v: 'primary', i: 'check', key: '⌘S' }] },
+  rows: [
+    { cols: 'minmax(0, 2fr) minmax(0, 1fr)', blocks: [
+      [
+        { type: 'fields', title: 'Legal details', colsN: 2, items: [
+          { l: 'Legal name', v: 'Indus Textiles (Private) Limited', span: 2 }, { l: 'Trading name', v: 'Indus Textiles' }, { l: 'SECP registration', v: '0081147', mono: true },
+          { l: 'NTN', v: '3410922-8', mono: true }, { l: 'STRN (sales tax)', v: '03-01-5208-114-37', mono: true },
+          { l: 'Registered address', v: 'Plot 14, Sheikhupura Road, Faisalabad 38000', span: 2, k: 'area' }
+        ] },
+        { type: 'fields', title: 'Defaults', colsN: 3, items: [
+          { l: 'Base currency', v: 'PKR · Pakistani rupee', k: 'locked', h: 'Set when the ledger was created' }, { l: 'Fiscal year', v: 'July – June', k: 'combo' }, { l: 'Time zone', v: 'Asia/Karachi (PKT)', k: 'combo' },
+          { l: 'Language', v: 'English + اردو', k: 'combo' }, { l: 'Week starts', v: 'Monday', k: 'combo' }, { l: 'Number format', v: '1,234,567.89', k: 'combo' }
+        ] }
+      ],
+      [
+        { type: 'kv', title: 'FBR connection', items: [['POS integration', 'Connected · 5 registers'], ['e-Invoicing (Tier-1)', 'Live since Mar 2025'], ['Last sync', 'Today 14:36']] },
+        { type: 'list', title: 'Locations', link: 'Manage', items: [{ i: 'factory', t: 'Mill · Sheikhupura Road', s: 'Spinning, weaving, finishing' }, { i: 'building', t: 'Head office · Gulberg, Lahore', s: 'Finance, sales' }, { i: 'cart', t: '3 outlets', s: 'Faisalabad, Lahore, Karachi' }, { i: 'box', t: 'Karachi depot', s: 'Export staging' }] }
+      ]
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

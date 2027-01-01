@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SLA policies</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Service desk', item: 'Tickets', crumb: 'SLA policies', user: 'Faisal Anwar',
+  head: { title: 'SLA policies', sub: 'How fast each kind of ticket must be answered and solved · business hours Mon–Sat 09:00–18:00 PKT', actions: [{ l: 'New policy', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'table', title: 'Targets', cols: [{ l: 'Policy', w: 'minmax(200px, 1.6fr)' }, { l: 'Applies to', w: 'minmax(180px, 1.6fr)' }, { l: 'First reply', a: 'center', w: '120px' }, { l: 'Solve', a: 'center', w: '120px' }, { l: 'Met · 30d', w: '150px' }, { l: 'On', a: 'center', w: '70px' }], rows: [
+      [{ t: 'Key account claims', s: 'Priority high' }, 'Customers tagged Key account', H('1 h', 'lime'), H('8 h', 'lime'), { pct: 88, tone: 'warning' }, { sw: true }],
+      [{ t: 'Quality claims', s: 'All other customers' }, 'Type is Quality claim', H('4 h', 'tint'), H('3 days', 'tint'), { pct: 93 }, { sw: true }],
+      [{ t: 'Outlet down', s: 'Register or payments not working' }, 'From outlets, priority high', H('15 min', 'lime'), H('4 h', 'lime'), { pct: 96 }, { sw: true }],
+      [{ t: 'Order questions', s: 'Where is my order, documents' }, 'Type is Order question', H('2 h', 'tint'), H('1 day', 'tint'), { pct: 97 }, { sw: true }],
+      [{ t: 'Internal IT', s: 'Staff requests' }, 'Requester is an employee', H('4 h', 'tint'), H('2 days', 'tint'), { pct: 84, tone: 'warning' }, { sw: true }]
+    ] }],
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'toggles', title: 'When a target is close', items: [
+        { i: 'bell', t: 'Warn the assignee at 75% of the time', s: 'In-app and WhatsApp', on: true },
+        { i: 'users', t: 'Escalate to the team lead at 100%', s: 'Faisal Anwar', on: true },
+        { i: 'spark', t: 'Let the agent send a holding reply', s: 'Only for order questions', on: true, tag: 'AI', tagTone: 'lime' }
+      ] },
+      { type: 'note', title: 'How time is counted', text: 'The clock pauses while a ticket is waiting on the customer and outside business hours. Public holidays come from Settings · Company.' }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

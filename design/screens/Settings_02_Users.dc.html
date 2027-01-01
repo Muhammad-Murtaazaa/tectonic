@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Users and roles</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+const Y = { sw: true }, N = { sw: false };
+    return { cfg: {
+  module: 'Settings', item: 'Users & roles', user: 'Ayesha Raza',
+  head: { title: 'Users and roles', sub: '64 users with logins · Enterprise plan: unlimited', tabs: ['Users', 'Roles', 'Invites'], actions: [{ l: 'Invite people', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'table', bare: true, chips: [['Active', '64', true], ['Invited', '5'], ['Suspended', '2']], tools: { search: 'Name or email…', filters: ['Role: All'] },
+      cols: [{ l: 'User', w: 'minmax(220px, 2fr)' }, { l: 'Role', w: '170px' }, { l: 'Locations', w: 'minmax(140px, 1.2fr)' }, { l: 'Sign-in', w: '150px' }, { l: 'Last active', w: '110px' }, { l: 'Status', w: '100px' }],
+      rows: [
+        [{ who: 'Kamran Sheikh', s: 'kamran@industextiles.pk' }, { p: 'Owner', tone: 'lime' }, 'All', 'Google + 2-step', 'Now', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Ayesha Raza', s: 'ayesha@industextiles.pk' }, { p: 'Admin', tone: 'neutral' }, 'All', 'Password + 2-step', 'Now', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Usman Tariq', s: 'usman@industextiles.pk' }, 'Production manager', 'Mill', 'Phone OTP', '12 min ago', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Bilal Ahmed', s: 'bilal@industextiles.pk' }, 'Buyer', 'Mill, Karachi depot', 'Password + 2-step', '1 h ago', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Hina Javed', s: '+92 312 600 7714' }, 'Cashier', 'Susan Road outlet', 'PIN on register', 'Yesterday', { p: 'Active', tone: 'positive' }],
+        [{ who: 'Tectonic agent', agent: true, s: 'Acts with each user’s own permissions' }, 'Agent', 'All', '—', 'Now', { p: 'On', tone: 'lime' }],
+        [{ who: 'Omar Siddiqui', s: 'omar@auditfirm.pk' }, 'Auditor (read-only)', 'All', 'Password + 2-step', '3 days ago', { p: 'Until 31 Dec', tone: 'caution' }]
+      ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Field visits</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Service desk', item: 'Field visits', user: 'Faisal Anwar',
+  head: { title: 'Field visits', sub: 'Technician and quality visits · this week', tabs: ['Schedule', 'Map', 'List'], actions: [{ l: 'Optimise routes', i: 'spark' }, { l: 'Book visit', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'gantt', head: 'Technician', labelW: '220px', cols: ['Mon 2', 'Tue 3', 'Wed 4', 'Thu 5', 'Fri 6', 'Sat 7'], today: 1.45, rows: [
+      { t: 'Ali Raza', s: 'POS + IT · Lahore', bars: [{ from: 0.1, len: 0.5, tone: 'positive', label: 'Liberty · printer' }, { from: 1.2, len: 0.6, tone: 'warning', label: 'Liberty · card terminal' }, { from: 3, len: 0.8, tone: 'neutral', label: 'Packages Mall survey' }] },
+      { t: 'Sana Mir', s: 'Quality · customer sites', bars: [{ from: 0.2, len: 0.7, tone: 'positive', label: 'Karachi Knits' }, { from: 2, len: 1, tone: 'neutral', label: 'Ravi Denim · shade audit' }, { from: 4, len: 0.6, tone: 'neutral', label: 'Faisal Fabrics' }] },
+      { t: 'Imran Butt', s: 'Machines · vendor visits', bars: [{ from: 1.3, len: 0.5, tone: 'lime', label: 'Picanol eng.' }, { from: 3.2, len: 1.6, tone: 'neutral', label: 'Toyota looms install' }] },
+      { t: 'Mehwish Iqbal', s: 'Outlets · Karachi', bars: [{ from: 0, len: 0.4, tone: 'positive', label: 'Dolmen' }, { from: 2.5, len: 0.5, tone: 'neutral', label: 'Dolmen · stock audit' }] }
+    ] }],
+    [{ type: 'table', title: 'Today', cols: [{ l: 'Time', w: '90px' }, { l: 'Visit', w: 'minmax(220px, 2fr)' }, { l: 'Where', w: 'minmax(160px, 1.3fr)' }, { l: 'Who', w: '150px' }, { l: 'Status', w: '130px' }], rows: [
+      ['10:00', { t: 'Card terminal replacement', s: 'TK-8852 · bring spare HBL terminal' }, 'Liberty Market, Lahore', { who: 'Ali Raza' }, { p: 'On the way', tone: 'caution' }],
+      ['14:30', { t: 'Picanol engineer · rapier gripper fault', s: 'MJ-4419 · under warranty' }, 'Weaving shed, Faisalabad', { who: 'Imran Butt' }, { p: 'Confirmed', tone: 'neutral' }]
+    ] }]
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>

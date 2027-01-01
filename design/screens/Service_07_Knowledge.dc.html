@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knowledge base</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/tectonic/tokens.css">
+<link rel="stylesheet" href="ds/tectonic/components/bundle.css">
+<script src="ds/tectonic/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; gap: 80px; width: 2960px; align-items: flex-start;">
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="dark" hint-size="1440px,1000px"></dc-import></div>
+  <div style="width: 1440px; flex: none;"><dc-import name="P_Page" cfg="{{cfg}}" theme="light" hint-size="1440px,1000px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2960,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = (v, t) => ({ heat: v, tone: t });
+    return { cfg: {
+  module: 'Service desk', item: 'Knowledge base', user: 'Faisal Anwar',
+  head: { title: 'Knowledge base', sub: '86 articles · the agent uses these to answer customers and staff', actions: [{ l: 'Suggested articles', i: 'spark' }, { l: 'New article', v: 'primary', i: 'plus' }] },
+  rows: [
+    [{ type: 'hero', heroTitle: 'How can we help?', input: { ph: 'Search articles, e.g. “shade claim process”', icon: 'search' } }],
+    [{ type: 'cards', min: '260px', items: [
+      { i: 'clipboard-check', t: 'Quality claims', s: 'How to log, test and settle a claim', meta: '14 articles' },
+      { i: 'truck', t: 'Orders and shipping', s: 'Lead times, documents, tracking', meta: '18 articles' },
+      { i: 'cart', t: 'Outlets and POS', s: 'Registers, returns, card terminals', meta: '21 articles' },
+      { i: 'wallet', t: 'Payments and invoices', s: 'Terms, credit notes, tax invoices', meta: '12 articles' },
+      { i: 'users', t: 'For staff', s: 'Payslips, leave, IT access', meta: '15 articles' },
+      { i: 'globe', t: 'Export customers', s: 'Incoterms, HS codes, certificates', meta: '6 articles' }
+    ] }],
+    { cols: 'minmax(0, 1fr) minmax(0, 1fr)', blocks: [
+      { type: 'list', title: 'Most used this month', items: [
+        { i: 'file', t: 'Returning an item at an outlet', s: 'Used in 64 answers', amt: '96% helpful' },
+        { i: 'file', t: 'Shade and colour claims: what we need from you', s: 'Used in 22 answers', amt: '91% helpful' },
+        { i: 'file', t: 'Getting a revised commercial invoice', s: 'Used in 18 answers', amt: '94% helpful' }
+      ] },
+      { type: 'list', title: 'Gaps the agent found', items: [
+        { i: 'spark', t: 'No article on Raast QR refunds', s: 'Asked 9 times this month', p: 'Write', tone: 'lime' },
+        { i: 'spark', t: '“Lead time for knit fabric” is out of date', s: 'Says 3 weeks, actual 4–5', p: 'Update', tone: 'warning' }
+      ] }
+    ] }
+  ]
+} };
+  }
+}
+</script>
+</body>
+</html>
