@@ -1,0 +1,56 @@
+name: CI
+
+"on":
+  push:
+  pull_request:
+
+# Least privilege: CI only reads the repo. It never deploys or pushes.
+permissions:
+  contents: read
+
+# A newer push to the same ref supersedes a still-running check.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, test, eval smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      # Reproducible install from the committed lockfile (npm workspaces).
+      # No secrets are required by any step in this workflow.
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      # Root "lint" script: fails on hex colour literals in
+      # packages/ui/src and packages/renderer/src (design tokens only).
+      - name: Lint (no hex literals)
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Root "test" script is `vitest run` (non-watch). The data file is
+      # pointed at the runner temp dir so tests never touch repo state.
+      - name: Unit tests
+        run: npm test
+        env:
+          TECTONIC_DATA_FILE: ${{ runner.temp }}/tectonic-ci.json
+
+      # Eval smoke suite; the CLI exits non-zero when the verdict fails.
+      - name: Eval smoke suite
+        run: npm run eval -- --suite smoke
+        env:
+          TECTONIC_DATA_FILE: ${{ runner.temp }}/tectonic-ci.json
