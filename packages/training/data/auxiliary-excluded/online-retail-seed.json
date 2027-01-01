@@ -1,0 +1,2022 @@
+{
+  "customers": [
+    {
+      "customer": "anon-1",
+      "country": "United Kingdom",
+      "orders": 6,
+      "lines": 52,
+      "revenue": 26373.4
+    },
+    {
+      "customer": "anon-2",
+      "country": "EIRE",
+      "orders": 6,
+      "lines": 168,
+      "revenue": 11805.05
+    },
+    {
+      "customer": "anon-3",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 92,
+      "revenue": 7496.62
+    },
+    {
+      "customer": "anon-4",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 15,
+      "revenue": 6212.02
+    },
+    {
+      "customer": "anon-5",
+      "country": "United Kingdom",
+      "orders": 4,
+      "lines": 31,
+      "revenue": 5363.91
+    },
+    {
+      "customer": "anon-6",
+      "country": "Spain",
+      "orders": 1,
+      "lines": 8,
+      "revenue": 4098.96
+    },
+    {
+      "customer": "anon-7",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 9,
+      "revenue": 3824.53
+    },
+    {
+      "customer": "anon-8",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 66,
+      "revenue": 3043.4
+    },
+    {
+      "customer": "anon-9",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 25,
+      "revenue": 2552.79
+    },
+    {
+      "customer": "anon-10",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 80,
+      "revenue": 2343.22
+    },
+    {
+      "customer": "anon-11",
+      "country": "Norway",
+      "orders": 1,
+      "lines": 78,
+      "revenue": 2292.18
+    },
+    {
+      "customer": "anon-12",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 97,
+      "revenue": 2255.96
+    },
+    {
+      "customer": "anon-13",
+      "country": "United Kingdom",
+      "orders": 5,
+      "lines": 70,
+      "revenue": 2069.41
+    },
+    {
+      "customer": "anon-14",
+      "country": "Spain",
+      "orders": 1,
+      "lines": 3,
+      "revenue": 1952.64
+    },
+    {
+      "customer": "anon-15",
+      "country": "EIRE",
+      "orders": 3,
+      "lines": 91,
+      "revenue": 1900.03
+    },
+    {
+      "customer": "anon-16",
+      "country": "Germany",
+      "orders": 1,
+      "lines": 56,
+      "revenue": 1849.32
+    },
+    {
+      "customer": "anon-17",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 70,
+      "revenue": 1704.98
+    },
+    {
+      "customer": "anon-18",
+      "country": "United Kingdom",
+      "orders": 9,
+      "lines": 89,
+      "revenue": 1691.5
+    },
+    {
+      "customer": "anon-19",
+      "country": "France",
+      "orders": 1,
+      "lines": 31,
+      "revenue": 1656.42
+    },
+    {
+      "customer": "anon-20",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 50,
+      "revenue": 1605.5
+    },
+    {
+      "customer": "anon-21",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 37,
+      "revenue": 1604.8
+    },
+    {
+      "customer": "anon-22",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 29,
+      "revenue": 1594.85
+    },
+    {
+      "customer": "anon-23",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 29,
+      "revenue": 1585.18
+    },
+    {
+      "customer": "anon-24",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 74,
+      "revenue": 1536.93
+    },
+    {
+      "customer": "anon-25",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 21,
+      "revenue": 1522.68
+    },
+    {
+      "customer": "anon-26",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 23,
+      "revenue": 1506.1
+    },
+    {
+      "customer": "anon-27",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 34,
+      "revenue": 1502.98
+    },
+    {
+      "customer": "anon-28",
+      "country": "Germany",
+      "orders": 2,
+      "lines": 64,
+      "revenue": 1450.27
+    },
+    {
+      "customer": "anon-29",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 31,
+      "revenue": 1420.74
+    },
+    {
+      "customer": "anon-30",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 11,
+      "revenue": 1387.95
+    },
+    {
+      "customer": "anon-31",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 50,
+      "revenue": 1352.96
+    },
+    {
+      "customer": "anon-32",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 17,
+      "revenue": 1335.6
+    },
+    {
+      "customer": "anon-33",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 74,
+      "revenue": 1321.23
+    },
+    {
+      "customer": "anon-34",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 74,
+      "revenue": 1238.81
+    },
+    {
+      "customer": "anon-35",
+      "country": "France",
+      "orders": 2,
+      "lines": 63,
+      "revenue": 1232.23
+    },
+    {
+      "customer": "anon-36",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 13,
+      "revenue": 1217.46
+    },
+    {
+      "customer": "anon-37",
+      "country": "United Kingdom",
+      "orders": 4,
+      "lines": 35,
+      "revenue": 1204.53
+    },
+    {
+      "customer": "anon-38",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 12,
+      "revenue": 1203.96
+    },
+    {
+      "customer": "anon-39",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 60,
+      "revenue": 1198.82
+    },
+    {
+      "customer": "anon-40",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 88,
+      "revenue": 1161.9
+    },
+    {
+      "customer": "anon-41",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 3,
+      "revenue": 1149.12
+    },
+    {
+      "customer": "anon-42",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 43,
+      "revenue": 1108.95
+    },
+    {
+      "customer": "anon-43",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 11,
+      "revenue": 1071.6
+    },
+    {
+      "customer": "anon-44",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 44,
+      "revenue": 1065.9
+    },
+    {
+      "customer": "anon-45",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 10,
+      "revenue": 1058.14
+    },
+    {
+      "customer": "anon-46",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 13,
+      "revenue": 1051.22
+    },
+    {
+      "customer": "anon-47",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 47,
+      "revenue": 1050.56
+    },
+    {
+      "customer": "anon-48",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 27,
+      "revenue": 996.1
+    },
+    {
+      "customer": "anon-49",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 12,
+      "revenue": 940.52
+    },
+    {
+      "customer": "anon-50",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 44,
+      "revenue": 936.55
+    },
+    {
+      "customer": "anon-51",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 66,
+      "revenue": 933.83
+    },
+    {
+      "customer": "anon-52",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 37,
+      "revenue": 910.06
+    },
+    {
+      "customer": "anon-53",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 39,
+      "revenue": 909.58
+    },
+    {
+      "customer": "anon-54",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 35,
+      "revenue": 908.2
+    },
+    {
+      "customer": "anon-55",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 44,
+      "revenue": 906.67
+    },
+    {
+      "customer": "anon-56",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 132,
+      "revenue": 893.58
+    },
+    {
+      "customer": "anon-57",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 27,
+      "revenue": 877.18
+    },
+    {
+      "customer": "anon-58",
+      "country": "France",
+      "orders": 1,
+      "lines": 20,
+      "revenue": 855.86
+    },
+    {
+      "customer": "anon-59",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 9,
+      "revenue": 849.9
+    },
+    {
+      "customer": "anon-60",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 4,
+      "revenue": 849.85
+    },
+    {
+      "customer": "anon-61",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 45,
+      "revenue": 845.39
+    },
+    {
+      "customer": "anon-62",
+      "country": "Channel Islands",
+      "orders": 1,
+      "lines": 6,
+      "revenue": 845
+    },
+    {
+      "customer": "anon-63",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 3,
+      "revenue": 805.2
+    },
+    {
+      "customer": "anon-64",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 9,
+      "revenue": 804.12
+    },
+    {
+      "customer": "anon-65",
+      "country": "United Kingdom",
+      "orders": 5,
+      "lines": 41,
+      "revenue": 795.49
+    },
+    {
+      "customer": "anon-66",
+      "country": "United Kingdom",
+      "orders": 4,
+      "lines": 152,
+      "revenue": 792.75
+    },
+    {
+      "customer": "anon-67",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 127,
+      "revenue": 789.03
+    },
+    {
+      "customer": "anon-68",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 63,
+      "revenue": 782.26
+    },
+    {
+      "customer": "anon-69",
+      "country": "Sweden",
+      "orders": 1,
+      "lines": 42,
+      "revenue": 780.03
+    },
+    {
+      "customer": "anon-70",
+      "country": "Germany",
+      "orders": 1,
+      "lines": 28,
+      "revenue": 770.83
+    },
+    {
+      "customer": "anon-71",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 42,
+      "revenue": 765.72
+    },
+    {
+      "customer": "anon-72",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 103,
+      "revenue": 755.82
+    },
+    {
+      "customer": "anon-73",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 26,
+      "revenue": 754.95
+    },
+    {
+      "customer": "anon-74",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 55,
+      "revenue": 754.5
+    },
+    {
+      "customer": "anon-75",
+      "country": "United Kingdom",
+      "orders": 4,
+      "lines": 51,
+      "revenue": 752.09
+    },
+    {
+      "customer": "anon-76",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 12,
+      "revenue": 750.36
+    },
+    {
+      "customer": "anon-77",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 27,
+      "revenue": 733.85
+    },
+    {
+      "customer": "anon-78",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 35,
+      "revenue": 733.8
+    },
+    {
+      "customer": "anon-79",
+      "country": "Germany",
+      "orders": 1,
+      "lines": 22,
+      "revenue": 732.61
+    },
+    {
+      "customer": "anon-80",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 1,
+      "revenue": 731.52
+    },
+    {
+      "customer": "anon-81",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 59,
+      "revenue": 730.82
+    },
+    {
+      "customer": "anon-82",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 31,
+      "revenue": 720.34
+    },
+    {
+      "customer": "anon-83",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 13,
+      "revenue": 719.8
+    },
+    {
+      "customer": "anon-84",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 44,
+      "revenue": 719.76
+    },
+    {
+      "customer": "anon-85",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 43,
+      "revenue": 711.15
+    },
+    {
+      "customer": "anon-86",
+      "country": "United Kingdom",
+      "orders": 3,
+      "lines": 36,
+      "revenue": 710.44
+    },
+    {
+      "customer": "anon-87",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 97,
+      "revenue": 709.41
+    },
+    {
+      "customer": "anon-88",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 22,
+      "revenue": 698.14
+    },
+    {
+      "customer": "anon-89",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 16,
+      "revenue": 696.54
+    },
+    {
+      "customer": "anon-90",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 26,
+      "revenue": 695.11
+    },
+    {
+      "customer": "anon-91",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 51,
+      "revenue": 690.52
+    },
+    {
+      "customer": "anon-92",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 84,
+      "revenue": 684.19
+    },
+    {
+      "customer": "anon-93",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 73,
+      "revenue": 682.41
+    },
+    {
+      "customer": "anon-94",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 34,
+      "revenue": 673.81
+    },
+    {
+      "customer": "anon-95",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 80,
+      "revenue": 669.93
+    },
+    {
+      "customer": "anon-96",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 32,
+      "revenue": 669.59
+    },
+    {
+      "customer": "anon-97",
+      "country": "United Kingdom",
+      "orders": 1,
+      "lines": 42,
+      "revenue": 657.21
+    },
+    {
+      "customer": "anon-98",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 7,
+      "revenue": 656.88
+    },
+    {
+      "customer": "anon-99",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 12,
+      "revenue": 651.1
+    },
+    {
+      "customer": "anon-100",
+      "country": "United Kingdom",
+      "orders": 2,
+      "lines": 35,
+      "revenue": 649.21
+    }
+  ],
+  "products": [
+    {
+      "stock_code": "AMAZONFEE",
+      "description": "AMAZON FEE",
+      "qty_sold": 1,
+      "returns": 0,
+      "revenue": 13541.33,
+      "avg_price": 13541.33
+    },
+    {
+      "stock_code": "85123A",
+      "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "qty_sold": 1549,
+      "returns": 0,
+      "revenue": 4215.5,
+      "avg_price": 3.02
+    },
+    {
+      "stock_code": "DOT",
+      "description": "DOTCOM POSTAGE",
+      "qty_sold": 18,
+      "returns": 0,
+      "revenue": 3557.26,
+      "avg_price": 197.63
+    },
+    {
+      "stock_code": "84879",
+      "description": "ASSORTED COLOUR BIRD ORNAMENT",
+      "qty_sold": 2189,
+      "returns": 0,
+      "revenue": 3465.04,
+      "avg_price": 2.11
+    },
+    {
+      "stock_code": "22423",
+      "description": "REGENCY CAKESTAND 3 TIER",
+      "qty_sold": 216,
+      "returns": 0,
+      "revenue": 2743.5,
+      "avg_price": 14.42
+    },
+    {
+      "stock_code": "15056N",
+      "description": "EDWARDIAN PARASOL NATURAL",
+      "qty_sold": 723,
+      "returns": 0,
+      "revenue": 2550.7,
+      "avg_price": 6.8
+    },
+    {
+      "stock_code": "85014B",
+      "description": "RED/WHITE DOTS RUFFLED UMBRELLA",
+      "qty_sold": 711,
+      "returns": 0,
+      "revenue": 2479.07,
+      "avg_price": 6.34
+    },
+    {
+      "stock_code": "15056BL",
+      "description": "EDWARDIAN PARASOL BLACK",
+      "qty_sold": 710,
+      "returns": 0,
+      "revenue": 2429.4,
+      "avg_price": 7.34
+    },
+    {
+      "stock_code": "85099B",
+      "description": "JUMBO BAG RED WHITE SPOTTY",
+      "qty_sold": 1320,
+      "returns": 0,
+      "revenue": 2379.2,
+      "avg_price": 2.17
+    },
+    {
+      "stock_code": "20679",
+      "description": "EDWARDIAN PARASOL RED",
+      "qty_sold": 710,
+      "returns": 0,
+      "revenue": 2370.5,
+      "avg_price": 5.42
+    },
+    {
+      "stock_code": "15056P",
+      "description": "EDWARDIAN PARASOL PINK",
+      "qty_sold": 685,
+      "returns": 0,
+      "revenue": 2245.75,
+      "avg_price": 5.39
+    },
+    {
+      "stock_code": "85014A",
+      "description": "BLACK/BLUE DOTS RUFFLED UMBRELLA",
+      "qty_sold": 647,
+      "returns": 0,
+      "revenue": 2159.6,
+      "avg_price": 6.49
+    },
+    {
+      "stock_code": "POST",
+      "description": "POSTAGE",
+      "qty_sold": 92,
+      "returns": 0,
+      "revenue": 2130,
+      "avg_price": 30.55
+    },
+    {
+      "stock_code": "21137",
+      "description": "BLACK RECORD COVER FRAME",
+      "qty_sold": 586,
+      "returns": 0,
+      "revenue": 2022.16,
+      "avg_price": 5.09
+    },
+    {
+      "stock_code": "85014D",
+      "description": "PINK/BROWN DOTS RUFFLED UMBRELLA",
+      "qty_sold": 582,
+      "returns": 0,
+      "revenue": 1763.7,
+      "avg_price": 5.21
+    },
+    {
+      "stock_code": "22111",
+      "description": "SCOTTIE DOG HOT WATER BOTTLE",
+      "qty_sold": 356,
+      "returns": 0,
+      "revenue": 1635.08,
+      "avg_price": 5.61
+    },
+    {
+      "stock_code": "84347",
+      "description": "ROTATING SILVER ANGELS T-LIGHT HLDR",
+      "qty_sold": 689,
+      "returns": 0,
+      "revenue": 1540.21,
+      "avg_price": 3.45
+    },
+    {
+      "stock_code": "48138",
+      "description": "DOOR MAT UNION FLAG",
+      "qty_sold": 224,
+      "returns": 0,
+      "revenue": 1540.04,
+      "avg_price": 7.77
+    },
+    {
+      "stock_code": "15059A",
+      "description": "ENGLISH ROSE EDWARDIAN PARASOL",
+      "qty_sold": 505,
+      "returns": 0,
+      "revenue": 1515,
+      "avg_price": 3
+    },
+    {
+      "stock_code": "85099F",
+      "description": "JUMBO BAG STRAWBERRY",
+      "qty_sold": 799,
+      "returns": 0,
+      "revenue": 1425.97,
+      "avg_price": 2.25
+    },
+    {
+      "stock_code": "21929",
+      "description": "JUMBO BAG PINK VINTAGE PAISLEY",
+      "qty_sold": 797,
+      "returns": 0,
+      "revenue": 1405.79,
+      "avg_price": 2.14
+    },
+    {
+      "stock_code": "22061",
+      "description": "LARGE CAKE STAND  HANGING STRAWBERY",
+      "qty_sold": 167,
+      "returns": 0,
+      "revenue": 1386.13,
+      "avg_price": 11.27
+    },
+    {
+      "stock_code": "47566",
+      "description": "PARTY BUNTING",
+      "qty_sold": 326,
+      "returns": 0,
+      "revenue": 1376.34,
+      "avg_price": 5.15
+    },
+    {
+      "stock_code": "21915",
+      "description": "RED  HARMONICA IN BOX",
+      "qty_sold": 1265,
+      "returns": 0,
+      "revenue": 1372.23,
+      "avg_price": 1.34
+    },
+    {
+      "stock_code": "37503",
+      "description": "TEA TIME CAKE STAND IN GIFT BOX",
+      "qty_sold": 133,
+      "returns": 0,
+      "revenue": 1346.63,
+      "avg_price": 11.12
+    },
+    {
+      "stock_code": "84997C",
+      "description": "BLUE 3 PIECE MINI DOTS CUTLERY SET",
+      "qty_sold": 374,
+      "returns": 0,
+      "revenue": 1332.48,
+      "avg_price": 4.09
+    },
+    {
+      "stock_code": "79321",
+      "description": "CHILLI LIGHTS",
+      "qty_sold": 309,
+      "returns": 0,
+      "revenue": 1267.63,
+      "avg_price": 5.1
+    },
+    {
+      "stock_code": "84912A",
+      "description": "PINK ROSE WASHBAG",
+      "qty_sold": 616,
+      "returns": 0,
+      "revenue": 1260.52,
+      "avg_price": 3.74
+    },
+    {
+      "stock_code": "21181",
+      "description": "PLEASE ONE PERSON  METAL SIGN",
+      "qty_sold": 640,
+      "returns": 0,
+      "revenue": 1258.39,
+      "avg_price": 2.45
+    },
+    {
+      "stock_code": "84912B",
+      "description": "GREEN ROSE WASHBAG",
+      "qty_sold": 607,
+      "returns": 0,
+      "revenue": 1225.08,
+      "avg_price": 3.17
+    },
+    {
+      "stock_code": "84997D",
+      "description": "PINK 3 PIECE MINI DOTS CUTLERY SET",
+      "qty_sold": 347,
+      "returns": 0,
+      "revenue": 1209.34,
+      "avg_price": 4.33
+    },
+    {
+      "stock_code": "21733",
+      "description": "RED HANGING HEART T-LIGHT HOLDER",
+      "qty_sold": 443,
+      "returns": 0,
+      "revenue": 1187.97,
+      "avg_price": 3.01
+    },
+    {
+      "stock_code": "22165",
+      "description": "DIAMANTE HEART SHAPED WALL MIRROR,",
+      "qty_sold": 210,
+      "returns": 0,
+      "revenue": 1150.33,
+      "avg_price": 9.59
+    },
+    {
+      "stock_code": "47590A",
+      "description": "BLUE HAPPY BIRTHDAY BUNTING",
+      "qty_sold": 243,
+      "returns": 0,
+      "revenue": 1144.35,
+      "avg_price": 5.05
+    },
+    {
+      "stock_code": "22386",
+      "description": "JUMBO BAG PINK WITH WHITE SPOTS",
+      "qty_sold": 624,
+      "returns": 0,
+      "revenue": 1142.29,
+      "avg_price": 2.28
+    },
+    {
+      "stock_code": "22112",
+      "description": "CHOCOLATE HOT WATER BOTTLE",
+      "qty_sold": 235,
+      "returns": 0,
+      "revenue": 1091.63,
+      "avg_price": 5.17
+    },
+    {
+      "stock_code": "21931",
+      "description": "JUMBO STORAGE BAG SUKI",
+      "qty_sold": 583,
+      "returns": 0,
+      "revenue": 1085.27,
+      "avg_price": 2.39
+    },
+    {
+      "stock_code": "20725",
+      "description": "LUNCH BAG RED SPOTTY",
+      "qty_sold": 676,
+      "returns": 0,
+      "revenue": 1082.72,
+      "avg_price": 2.13
+    },
+    {
+      "stock_code": "85099C",
+      "description": "JUMBO  BAG BAROQUE BLACK WHITE",
+      "qty_sold": 620,
+      "returns": 0,
+      "revenue": 1079.34,
+      "avg_price": 2.24
+    },
+    {
+      "stock_code": "84946",
+      "description": "ANTIQUE SILVER TEA GLASS ETCHED",
+      "qty_sold": 790,
+      "returns": 0,
+      "revenue": 1053.08,
+      "avg_price": 1.47
+    },
+    {
+      "stock_code": "21485",
+      "description": "RED SPOT HEART HOT WATER BOTTLE",
+      "qty_sold": 222,
+      "returns": 0,
+      "revenue": 1051.32,
+      "avg_price": 5.46
+    },
+    {
+      "stock_code": "21232",
+      "description": "STRAWBERRY CERAMIC TRINKET BOX",
+      "qty_sold": 803,
+      "returns": 0,
+      "revenue": 1049.29,
+      "avg_price": 1.64
+    },
+    {
+      "stock_code": "79323P",
+      "description": "PINK CHERRY LIGHTS",
+      "qty_sold": 179,
+      "returns": 0,
+      "revenue": 1049.05,
+      "avg_price": 6.36
+    },
+    {
+      "stock_code": "22114",
+      "description": "HOT WATER BOTTLE TEA AND SYMPATHY",
+      "qty_sold": 276,
+      "returns": 0,
+      "revenue": 1038.02,
+      "avg_price": 4.41
+    },
+    {
+      "stock_code": "84029E",
+      "description": "RED WOOLLY HOTTIE WHITE HEART.",
+      "qty_sold": 313,
+      "returns": 0,
+      "revenue": 1035.26,
+      "avg_price": 4.1
+    },
+    {
+      "stock_code": "21754",
+      "description": "HOME BUILDING BLOCK WORD",
+      "qty_sold": 170,
+      "returns": 0,
+      "revenue": 1026.08,
+      "avg_price": 6.82
+    },
+    {
+      "stock_code": "48194",
+      "description": "DOORMAT HEARTS",
+      "qty_sold": 149,
+      "returns": 0,
+      "revenue": 1018.41,
+      "avg_price": 8.26
+    },
+    {
+      "stock_code": "82486",
+      "description": "WOOD S/3 CABINET ANT WHITE FINISH",
+      "qty_sold": 137,
+      "returns": 0,
+      "revenue": 1015.33,
+      "avg_price": 7.89
+    },
+    {
+      "stock_code": "21000",
+      "description": "ROSE DU SUD COSMETICS BAG",
+      "qty_sold": 503,
+      "returns": 0,
+      "revenue": 1010.97,
+      "avg_price": 3.24
+    },
+    {
+      "stock_code": "21166",
+      "description": "COOK WITH WINE METAL SIGN",
+      "qty_sold": 577,
+      "returns": 0,
+      "revenue": 1007.22,
+      "avg_price": 2.23
+    },
+    {
+      "stock_code": "84997B",
+      "description": "RED 3 PIECE MINI DOTS CUTLERY SET",
+      "qty_sold": 275,
+      "returns": 0,
+      "revenue": 998.76,
+      "avg_price": 4.18
+    },
+    {
+      "stock_code": "21731",
+      "description": "RED TOADSTOOL LED NIGHT LIGHT",
+      "qty_sold": 702,
+      "returns": 0,
+      "revenue": 997.54,
+      "avg_price": 1.99
+    },
+    {
+      "stock_code": "22086",
+      "description": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "qty_sold": 354,
+      "returns": 0,
+      "revenue": 986.35,
+      "avg_price": 3.1
+    },
+    {
+      "stock_code": "22411",
+      "description": "JUMBO SHOPPER VINTAGE RED PAISLEY",
+      "qty_sold": 527,
+      "returns": 0,
+      "revenue": 976.69,
+      "avg_price": 2.11
+    },
+    {
+      "stock_code": "21523",
+      "description": "FANCY FONT HOME SWEET HOME DOORMAT",
+      "qty_sold": 141,
+      "returns": 0,
+      "revenue": 953.73,
+      "avg_price": 8.25
+    },
+    {
+      "stock_code": "21928",
+      "description": "JUMBO BAG SCANDINAVIAN PAISLEY",
+      "qty_sold": 537,
+      "returns": 0,
+      "revenue": 929.41,
+      "avg_price": 2.01
+    },
+    {
+      "stock_code": "82483",
+      "description": "WOOD 2 DRAWER CABINET WHITE FINISH",
+      "qty_sold": 161,
+      "returns": 0,
+      "revenue": 880.26,
+      "avg_price": 6.07
+    },
+    {
+      "stock_code": "22341",
+      "description": "LOVE GARLAND PAINTED ZINC",
+      "qty_sold": 592,
+      "returns": 0,
+      "revenue": 868.44,
+      "avg_price": 2.64
+    },
+    {
+      "stock_code": "21212",
+      "description": "PACK OF 72 RETRO SPOT CAKE CASES",
+      "qty_sold": 1741,
+      "returns": 0,
+      "revenue": 861.5,
+      "avg_price": 0.71
+    },
+    {
+      "stock_code": "21524",
+      "description": "SPOTTY  HOME SWEET HOME DOORMAT",
+      "qty_sold": 126,
+      "returns": 0,
+      "revenue": 848.28,
+      "avg_price": 8.05
+    },
+    {
+      "stock_code": "82494L",
+      "description": "WOODEN FRAME ANTIQUE WHITE",
+      "qty_sold": 293,
+      "returns": 0,
+      "revenue": 847.16,
+      "avg_price": 3.11
+    },
+    {
+      "stock_code": "21156",
+      "description": "RED SPOTTY CHILDS APRON",
+      "qty_sold": 477,
+      "returns": 0,
+      "revenue": 819.37,
+      "avg_price": 2.54
+    },
+    {
+      "stock_code": "21755",
+      "description": "LOVE BUILDING BLOCK WORD",
+      "qty_sold": 134,
+      "returns": 0,
+      "revenue": 809.68,
+      "avg_price": 6.47
+    },
+    {
+      "stock_code": "21217",
+      "description": "RED SPOTTY ROUND CAKE TINS",
+      "qty_sold": 84,
+      "returns": 0,
+      "revenue": 799.8,
+      "avg_price": 9.8
+    },
+    {
+      "stock_code": "21380",
+      "description": "WOODEN HAPPY BIRTHDAY GARLAND",
+      "qty_sold": 307,
+      "returns": 0,
+      "revenue": 799.59,
+      "avg_price": 3.66
+    },
+    {
+      "stock_code": "84029G",
+      "description": "KNITTED UNION FLAG HOT WATER BOTTLE",
+      "qty_sold": 222,
+      "returns": 0,
+      "revenue": 790.14,
+      "avg_price": 4.11
+    },
+    {
+      "stock_code": "21258",
+      "description": "VICTORIAN SEWING BOX LARGE",
+      "qty_sold": 57,
+      "returns": 0,
+      "revenue": 783.81,
+      "avg_price": 16.9
+    },
+    {
+      "stock_code": "22457",
+      "description": "NATURAL SLATE HEART CHALKBOARD",
+      "qty_sold": 282,
+      "returns": 0,
+      "revenue": 782.46,
+      "avg_price": 3.25
+    },
+    {
+      "stock_code": "20685",
+      "description": "RED SPOTTY COIR DOORMAT",
+      "qty_sold": 106,
+      "returns": 0,
+      "revenue": 767.94,
+      "avg_price": 8
+    },
+    {
+      "stock_code": "22189",
+      "description": "CREAM HEART CARD HOLDER",
+      "qty_sold": 198,
+      "returns": 0,
+      "revenue": 759.86,
+      "avg_price": 4.6
+    },
+    {
+      "stock_code": "21169",
+      "description": "YOU'RE CONFUSING ME METAL SIGN",
+      "qty_sold": 509,
+      "returns": 0,
+      "revenue": 756.53,
+      "avg_price": 1.67
+    },
+    {
+      "stock_code": "21704",
+      "description": "BAG 250g SWIRLY MARBLES",
+      "qty_sold": 1021,
+      "returns": 0,
+      "revenue": 754.55,
+      "avg_price": 0.97
+    },
+    {
+      "stock_code": "22083",
+      "description": "PAPER CHAIN KIT RETRO SPOT",
+      "qty_sold": 254,
+      "returns": 0,
+      "revenue": 735.06,
+      "avg_price": 3.21
+    },
+    {
+      "stock_code": "84856S",
+      "description": "SMALL TAHITI BEACH BAG",
+      "qty_sold": 192,
+      "returns": 0,
+      "revenue": 731.52,
+      "avg_price": 3.81
+    },
+    {
+      "stock_code": "22470",
+      "description": "HEART OF WICKER LARGE",
+      "qty_sold": 252,
+      "returns": 0,
+      "revenue": 726.2,
+      "avg_price": 3.19
+    },
+    {
+      "stock_code": "21621",
+      "description": "VINTAGE UNION JACK BUNTING",
+      "qty_sold": 81,
+      "returns": 0,
+      "revenue": 713.94,
+      "avg_price": 9.32
+    },
+    {
+      "stock_code": "22090",
+      "description": "PAPER BUNTING RETRO SPOTS",
+      "qty_sold": 228,
+      "returns": 0,
+      "revenue": 709.88,
+      "avg_price": 3.61
+    },
+    {
+      "stock_code": "84836",
+      "description": "ZINC METAL HEART DECORATION",
+      "qty_sold": 586,
+      "returns": 0,
+      "revenue": 704.06,
+      "avg_price": 1.37
+    },
+    {
+      "stock_code": "20747",
+      "description": "PICCADILLY TEA SET",
+      "qty_sold": 52,
+      "returns": 0,
+      "revenue": 702.68,
+      "avg_price": 19.36
+    },
+    {
+      "stock_code": "22779",
+      "description": "WOODEN OWLS LIGHT GARLAND",
+      "qty_sold": 204,
+      "returns": 0,
+      "revenue": 698.04,
+      "avg_price": 4.03
+    },
+    {
+      "stock_code": "22780",
+      "description": "LIGHT GARLAND BUTTERFILES PINK",
+      "qty_sold": 204,
+      "returns": 0,
+      "revenue": 698.04,
+      "avg_price": 4.03
+    },
+    {
+      "stock_code": "71459",
+      "description": "HANGING JAM JAR T-LIGHT HOLDER",
+      "qty_sold": 914,
+      "returns": 0,
+      "revenue": 695.14,
+      "avg_price": 1.22
+    },
+    {
+      "stock_code": "22139",
+      "description": "RETRO SPOT TEA SET CERAMIC 11 PC",
+      "qty_sold": 142,
+      "returns": 0,
+      "revenue": 688.45,
+      "avg_price": 5.45
+    },
+    {
+      "stock_code": "22383",
+      "description": "LUNCHBAG SUKI  DESIGN",
+      "qty_sold": 412,
+      "returns": 0,
+      "revenue": 685.38,
+      "avg_price": 2.13
+    },
+    {
+      "stock_code": "22505",
+      "description": "MEMO BOARD COTTAGE DESIGN",
+      "qty_sold": 161,
+      "returns": 0,
+      "revenue": 678.29,
+      "avg_price": 5.64
+    },
+    {
+      "stock_code": "22466",
+      "description": "FAIRY TALE COTTAGE NIGHTLIGHT",
+      "qty_sold": 456,
+      "returns": 0,
+      "revenue": 673.2,
+      "avg_price": 1.78
+    },
+    {
+      "stock_code": "84991",
+      "description": "60 TEATIME FAIRY CAKE CASES",
+      "qty_sold": 1367,
+      "returns": 0,
+      "revenue": 666.28,
+      "avg_price": 0.62
+    },
+    {
+      "stock_code": "22060",
+      "description": "LARGE CAKE STAND HANGING HEARTS",
+      "qty_sold": 86,
+      "returns": 0,
+      "revenue": 662.02,
+      "avg_price": 9.61
+    },
+    {
+      "stock_code": "22166",
+      "description": "WALL MIRROR , RECT DIAMANTE, PINK/",
+      "qty_sold": 97,
+      "returns": 0,
+      "revenue": 656.91,
+      "avg_price": 7.36
+    },
+    {
+      "stock_code": "84880",
+      "description": "WHITE WIRE EGG HOLDER",
+      "qty_sold": 122,
+      "returns": 0,
+      "revenue": 647.66,
+      "avg_price": 6.66
+    },
+    {
+      "stock_code": "22670",
+      "description": "FRENCH WC SIGN BLUE METAL",
+      "qty_sold": 601,
+      "returns": 0,
+      "revenue": 643.07,
+      "avg_price": 1.38
+    },
+    {
+      "stock_code": "47566B",
+      "description": "TEA TIME PARTY BUNTING",
+      "qty_sold": 151,
+      "returns": 0,
+      "revenue": 641.83,
+      "avg_price": 5.27
+    },
+    {
+      "stock_code": "82001S",
+      "description": "VINYL RECORD FRAME SILVER",
+      "qty_sold": 185,
+      "returns": 0,
+      "revenue": 633.27,
+      "avg_price": 3.63
+    },
+    {
+      "stock_code": "22271",
+      "description": "FELTCRAFT DOLL ROSIE",
+      "qty_sold": 249,
+      "returns": 0,
+      "revenue": 629.91,
+      "avg_price": 2.84
+    },
+    {
+      "stock_code": "21777",
+      "description": "RECIPE BOX WITH METAL HEART",
+      "qty_sold": 81,
+      "returns": 0,
+      "revenue": 623.41,
+      "avg_price": 9.11
+    },
+    {
+      "stock_code": "22910",
+      "description": "PAPER CHAIN KIT VINTAGE CHRISTMAS",
+      "qty_sold": 221,
+      "returns": 0,
+      "revenue": 621.71,
+      "avg_price": 3.17
+    },
+    {
+      "stock_code": "84077",
+      "description": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
+      "qty_sold": 3168,
+      "returns": 0,
+      "revenue": 611.52,
+      "avg_price": 0.23
+    },
+    {
+      "stock_code": "22507",
+      "description": "MEMO BOARD RETROSPOT  DESIGN",
+      "qty_sold": 142,
+      "returns": 0,
+      "revenue": 610.4,
+      "avg_price": 5.56
+    },
+    {
+      "stock_code": "84922",
+      "description": "PINK BUTTERFLY WASHBAG",
+      "qty_sold": 300,
+      "returns": 0,
+      "revenue": 600,
+      "avg_price": 2
+    },
+    {
+      "stock_code": "48184",
+      "description": "DOOR MAT ENGLISH ROSE",
+      "qty_sold": 90,
+      "returns": 0,
+      "revenue": 596.68,
+      "avg_price": 7.61
+    }
+  ],
+  "stock": [
+    {
+      "stock_code": "AMAZONFEE",
+      "seed_qty": 1,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "85123A",
+      "seed_qty": 1549,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "DOT",
+      "seed_qty": 18,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84879",
+      "seed_qty": 2189,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22423",
+      "seed_qty": 216,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "15056N",
+      "seed_qty": 723,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "85014B",
+      "seed_qty": 711,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "15056BL",
+      "seed_qty": 710,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "85099B",
+      "seed_qty": 1320,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "20679",
+      "seed_qty": 710,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "15056P",
+      "seed_qty": 685,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "85014A",
+      "seed_qty": 647,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "POST",
+      "seed_qty": 92,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21137",
+      "seed_qty": 586,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "85014D",
+      "seed_qty": 582,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22111",
+      "seed_qty": 356,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84347",
+      "seed_qty": 689,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "48138",
+      "seed_qty": 224,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "15059A",
+      "seed_qty": 505,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "85099F",
+      "seed_qty": 799,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21929",
+      "seed_qty": 797,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22061",
+      "seed_qty": 167,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "47566",
+      "seed_qty": 326,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21915",
+      "seed_qty": 1265,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "37503",
+      "seed_qty": 133,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84997C",
+      "seed_qty": 374,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "79321",
+      "seed_qty": 309,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84912A",
+      "seed_qty": 616,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21181",
+      "seed_qty": 640,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84912B",
+      "seed_qty": 607,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84997D",
+      "seed_qty": 347,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21733",
+      "seed_qty": 443,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22165",
+      "seed_qty": 210,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "47590A",
+      "seed_qty": 243,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22386",
+      "seed_qty": 624,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22112",
+      "seed_qty": 235,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21931",
+      "seed_qty": 583,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "20725",
+      "seed_qty": 676,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "85099C",
+      "seed_qty": 620,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84946",
+      "seed_qty": 790,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21485",
+      "seed_qty": 222,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21232",
+      "seed_qty": 803,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "79323P",
+      "seed_qty": 179,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22114",
+      "seed_qty": 276,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84029E",
+      "seed_qty": 313,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21754",
+      "seed_qty": 170,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "48194",
+      "seed_qty": 149,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "82486",
+      "seed_qty": 137,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21000",
+      "seed_qty": 503,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21166",
+      "seed_qty": 577,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84997B",
+      "seed_qty": 275,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21731",
+      "seed_qty": 702,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22086",
+      "seed_qty": 354,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22411",
+      "seed_qty": 527,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21523",
+      "seed_qty": 141,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21928",
+      "seed_qty": 537,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "82483",
+      "seed_qty": 161,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22341",
+      "seed_qty": 592,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21212",
+      "seed_qty": 1741,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21524",
+      "seed_qty": 126,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "82494L",
+      "seed_qty": 293,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21156",
+      "seed_qty": 477,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21755",
+      "seed_qty": 134,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21217",
+      "seed_qty": 84,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21380",
+      "seed_qty": 307,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84029G",
+      "seed_qty": 222,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21258",
+      "seed_qty": 57,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22457",
+      "seed_qty": 282,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "20685",
+      "seed_qty": 106,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22189",
+      "seed_qty": 198,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21169",
+      "seed_qty": 509,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21704",
+      "seed_qty": 1021,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22083",
+      "seed_qty": 254,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84856S",
+      "seed_qty": 192,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22470",
+      "seed_qty": 252,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21621",
+      "seed_qty": 81,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22090",
+      "seed_qty": 228,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84836",
+      "seed_qty": 586,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "20747",
+      "seed_qty": 52,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22779",
+      "seed_qty": 204,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22780",
+      "seed_qty": 204,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "71459",
+      "seed_qty": 914,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22139",
+      "seed_qty": 142,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22383",
+      "seed_qty": 412,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22505",
+      "seed_qty": 161,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22466",
+      "seed_qty": 456,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84991",
+      "seed_qty": 1367,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22060",
+      "seed_qty": 86,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22166",
+      "seed_qty": 97,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84880",
+      "seed_qty": 122,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22670",
+      "seed_qty": 601,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "47566B",
+      "seed_qty": 151,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "82001S",
+      "seed_qty": 185,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22271",
+      "seed_qty": 249,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "21777",
+      "seed_qty": 81,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22910",
+      "seed_qty": 221,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84077",
+      "seed_qty": 3168,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "22507",
+      "seed_qty": 142,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "84922",
+      "seed_qty": 300,
+      "basis": "net_qty_sold"
+    },
+    {
+      "stock_code": "48184",
+      "seed_qty": 90,
+      "basis": "net_qty_sold"
+    }
+  ],
+  "summary": {
+    "rows": 15400,
+    "invoices": 721,
+    "cancelled_invoices": 114,
+    "return_lines": 13,
+    "anonymous_lines": 3376,
+    "customers": 500,
+    "products": 2754,
+    "countries": 18,
+    "revenue": 318945.17,
+    "date_from": "2009-12-01",
+    "date_to": "2010-12-07"
+  },
+  "note": "Aggregates over the sampled invoice windows only (not the full 1.07M lines). Customer IDs anonymised. Stock basis is net_qty_sold in sample."
+}
