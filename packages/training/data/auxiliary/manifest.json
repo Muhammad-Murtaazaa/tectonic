@@ -1,0 +1,304 @@
+{
+ "generated_by": "packages/training/ingest/aux-fetch.ts (stream-G sources) + v3 auxiliary cleanup 2026-12-25 (classification, slicing, CORD rebuild, extra slices merged from former manifest-extra.json)",
+ "fetch_date": "2026-12-25",
+ "v3_classification_date": "2026-12-25",
+ "scope": "TRAIN-READY auxiliary rows only. Excluded rows live in ../auxiliary-excluded/ (manifest.json there, with reasons); World Bank WDI is reference lookup only in ../reference/, never SFT. Share-alike SGD/Urdu-Instruct/Bitext and blocked/unclear SMEDA/xLAM/PSIC/Roman-Urdu-Parl/PURE were not fetched.",
+ "core_reference": {
+  "builder": 2000,
+  "change": 3000,
+  "onboarding": 1700,
+  "total": 6700,
+  "note": "Core synthetic/gold counts unchanged; auxiliary rows are additional and separately tagged."
+ },
+ "function_mix": {
+  "rows": 319,
+  "core_builder_change": 5000,
+  "ratio_of_core": 0.0638,
+  "band_rows": [
+   250,
+   500
+  ],
+  "band_pct": "5-10%",
+  "enforced_by": "assertFunctionMixCap in packages/training/src/aux-validate.ts",
+  "note": "319 is the ONLY function-calling row count: Hermes 150 + Glaive 82 + ToolACE 87. The 81 no-call question-kind rows and When2Call (100) are excluded and do not count."
+ },
+ "openai_generated_note": "OpenAI-generated content note: Hermes, Glaive and ToolACE rows are wholly or partly generated with OpenAI models. Their Apache-2.0 dataset licences are real, but OpenAI's terms restrict using OpenAI outputs to develop competing models; that residual terms risk is recorded here and accepted as a posture decision for this capped 319-row slice, not cleared by the Apache licence alone. See docs/datasets.md (v3.1 auxiliary classification).",
+ "ratios": {
+  "hermes": {
+   "kept": 150,
+   "pct_of_core_total": 2.24
+  },
+  "glaive": {
+   "kept": 82,
+   "pct_of_core_total": 1.22
+  },
+  "toolace": {
+   "kept": 87,
+   "pct_of_core_total": 1.3
+  },
+  "massive": {
+   "kept": 80,
+   "pct_of_core_total": 1.19
+  },
+  "aya": {
+   "kept": 100,
+   "pct_of_core_total": 1.49
+  },
+  "cord": {
+   "kept": 278,
+   "pct_of_core_total": 4.15
+  },
+  "tatoeba": {
+   "kept": 60,
+   "pct_of_core_total": 0.9
+  },
+  "donut": {
+   "kept": 150,
+   "pct_of_core_total": 2.24
+  }
+ },
+ "total_kept": 987,
+ "datasets": [
+  {
+   "key": "hermes",
+   "name": "Hermes function-calling v1 (json-mode configs)",
+   "status": "train-ready",
+   "source_url": "https://huggingface.co/datasets/NousResearch/hermes-function-calling-v1",
+   "licence": "Apache-2.0",
+   "attribution": "NousResearch hermes-function-calling-v1, Apache-2.0. JSON-mode configs only; the glaive_func_calling config is not used (Glaive v2 is sampled directly, avoiding Hermes/Glaive overlap).",
+   "fetch_date": "2026-12-25",
+   "aux_task": "function-calling",
+   "file": "function-calling.jsonl",
+   "training_use": "auxiliary-sft (builder JSON mix)",
+   "fetched": 200,
+   "kept": 150,
+   "dropped": {
+    "over_cap": 50
+   },
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://datasets-server.huggingface.co/rows (json_mode_singleturn + json_mode_agentic, strided pages)",
+   "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+   "v3_status": "train-ready",
+   "openai_generated_note": "OpenAI-generated content note: Hermes, Glaive and ToolACE rows are wholly or partly generated with OpenAI models. Their Apache-2.0 dataset licences are real, but OpenAI's terms restrict using OpenAI outputs to develop competing models; that residual terms risk is recorded here and accepted as a posture decision for this capped 400-row slice, not cleared by the Apache licence alone. See docs/datasets.md (v3 auxiliary classification).",
+   "v31_status": "train-ready"
+  },
+  {
+   "key": "glaive",
+   "name": "Glaive function-calling v2",
+   "status": "train-ready",
+   "source_url": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2",
+   "licence": "Apache-2.0",
+   "attribution": "Glaive AI glaive-function-calling-v2, Apache-2.0 (HF metadata; README empty — see docs/datasets.md #9).",
+   "fetch_date": "2026-12-25",
+   "aux_task": "function-calling",
+   "file": "function-calling.jsonl",
+   "training_use": "auxiliary-sft (builder JSON mix, incl. when-not-to-call rows)",
+   "fetched": 300,
+   "kept": 82,
+   "dropped": {
+    "duplicate_auxiliary": 3,
+    "duplicate_function_query": 35,
+    "over_cap": 69,
+    "question_too_long": 63
+   },
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://datasets-server.huggingface.co/rows?dataset=glaiveai/glaive-function-calling-v2&config=default&split=train (strided pages of 112960 total)",
+   "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+   "v3_status": "train-ready",
+   "openai_generated_note": "OpenAI-generated content note: Hermes, Glaive and ToolACE rows are wholly or partly generated with OpenAI models. Their Apache-2.0 dataset licences are real, but OpenAI's terms restrict using OpenAI outputs to develop competing models; that residual terms risk is recorded here and accepted as a posture decision for this capped 400-row slice, not cleared by the Apache licence alone. See docs/datasets.md (v3 auxiliary classification).",
+   "v31_status": "train-ready",
+   "v31_note": "no-call {\"kind\":\"question\"} rows dropped in v3.1 (Glaive 48 + ToolACE 33 = 81) to ../auxiliary-excluded/function-calling-nocall.jsonl"
+  },
+  {
+   "key": "toolace",
+   "name": "ToolACE",
+   "status": "train-ready",
+   "source_url": "https://huggingface.co/datasets/Team-ACE/ToolACE",
+   "licence": "Apache-2.0",
+   "attribution": "Team-ACE ToolACE, Apache-2.0 (HF metadata). Cite ToolACE paper arXiv:2409.00920. Synthetic credential-like values scrubbed before keeping.",
+   "fetch_date": "2026-12-25",
+   "aux_task": "function-calling",
+   "file": "function-calling.jsonl",
+   "training_use": "auxiliary-sft (builder JSON mix)",
+   "fetched": 200,
+   "kept": 87,
+   "dropped": {
+    "arguments_unparsed": 4,
+    "over_cap": 53,
+    "question_too_long": 4,
+    "unparseable_toolace": 19
+   },
+   "credentials_scrubbed_rows": 2,
+   "credentials_scrubbed_values": 2,
+   "fetch_url": "https://datasets-server.huggingface.co/rows?dataset=Team-ACE/ToolACE&config=default&split=train (strided pages of 11300 total)",
+   "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734",
+   "v3_status": "train-ready",
+   "openai_generated_note": "OpenAI-generated content note: Hermes, Glaive and ToolACE rows are wholly or partly generated with OpenAI models. Their Apache-2.0 dataset licences are real, but OpenAI's terms restrict using OpenAI outputs to develop competing models; that residual terms risk is recorded here and accepted as a posture decision for this capped 400-row slice, not cleared by the Apache licence alone. See docs/datasets.md (v3 auxiliary classification).",
+   "v31_status": "train-ready",
+   "v31_note": "no-call {\"kind\":\"question\"} rows dropped in v3.1 (Glaive 48 + ToolACE 33 = 81) to ../auxiliary-excluded/function-calling-nocall.jsonl"
+  },
+  {
+   "key": "massive",
+   "name": "MASSIVE ur-PK",
+   "status": "train-ready",
+   "source_url": "https://huggingface.co/datasets/AmazonScience/massive",
+   "licence": "CC-BY-4.0",
+   "attribution": "Amazon MASSIVE (ur-PK), CC BY 4.0. Cite FitzGerald et al. 2022. Text MASSIVE only — not Speech-MASSIVE (CC BY-NC-SA).",
+   "fetch_date": "2026-12-25",
+   "aux_task": "onboarding-aux",
+   "file": "massive-urdu.jsonl",
+   "training_use": "auxiliary-sft (Urdu utterance intent/slot extraction)",
+   "fetched": 1100,
+   "kept": 80,
+   "dropped": {
+    "duplicate_auxiliary": 2,
+    "over_cap": 298
+   },
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.1.tar.gz",
+   "revision": "ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740",
+   "notes": "Official S3 tarball (40 MB) downloaded once; only 1.1/data/ur-PK.jsonl extracted. ur-PK rows in file: 16521, train partition: 11514, stride-sampled 1100. HF rows API does not serve this script dataset, hence the official tarball.",
+   "v3_status": "train-ready",
+   "v3_note": "Capped 800 -> 200 (even-stride slice of the v2 file; remaining 600 in auxiliary-excluded/massive-urdu-remainder.jsonl). System prompt corrected in v3: Urdu utterance slot extraction over general assistant utterances, not a small-business owner.",
+   "v31_status": "train-ready",
+   "v31_note": "trimmed in v3.1: onboard aux share 26% -> ~12% of onboard train (Aya long answers >1000 chars dropped first)"
+  },
+  {
+   "key": "aya",
+   "name": "Aya dataset — Urdu subset",
+   "status": "train-ready",
+   "source_url": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+   "licence": "Apache-2.0",
+   "attribution": "Cohere Labs Aya Dataset (Urdu subset, language_code=urd), Apache-2.0. Cite Singh et al. 2024, arXiv:2402.06619. Dataset only — Aya models are CC-BY-NC and were not used. Demographics config excluded; annotator user_id not carried into rows.",
+   "fetch_date": "2026-12-25",
+   "aux_task": "urdu-sft",
+   "file": "aya-urdu.jsonl",
+   "training_use": "auxiliary-sft (Urdu instruction)",
+   "fetched": 600,
+   "kept": 100,
+   "dropped": {
+    "aux_invalid:assistant_too_long": 12,
+    "aux_invalid:row_too_long": 8,
+    "duplicate_auxiliary": 34,
+    "non_urdu_script": 18,
+    "over_cap": 28
+   },
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://datasets-server.huggingface.co/filter?dataset=CohereLabs/aya_dataset&where=%22language_code%22%3D'urd'",
+   "revision": "f9ea04583f02a8f86404ff6c58bf75fe637df8a2",
+   "notes": "Urdu rows total: 654 (original-annotations: 439); sampled from all Urdu (originals too few), strided pages.",
+   "extra": {
+    "urdu_total": 654,
+    "urdu_original_annotations": 439
+   },
+   "v3_status": "train-ready",
+   "v3_note": "Capped 500 -> 250 (even-stride slice of the v2 file; remaining 250 in auxiliary-excluded/aya-urdu-remainder.jsonl).",
+   "v31_status": "train-ready",
+   "v31_note": "trimmed in v3.1: onboard aux share 26% -> ~12% of onboard train (Aya long answers >1000 chars dropped first)"
+  },
+  {
+   "key": "cord",
+   "name": "CORD v2 receipts (labelled-word text/JSON pairs)",
+   "status": "train-ready",
+   "source_url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2",
+   "licence": "CC-BY-4.0",
+   "attribution": "NAVER Clova CORD v2, CC BY 4.0. Cite Park et al. 2019, CORD: A Consolidated Receipt Dataset for Post-OCR Parsing. User turn is receipt text rebuilt from ground_truth valid_line labelled words; no receipt images downloaded or embedded.",
+   "fetch_date": "2026-12-25",
+   "aux_task": "bill-reading",
+   "file": "cord-bills.jsonl",
+   "training_use": "auxiliary-sft (bill reading from receipt text)",
+   "fetched": 400,
+   "kept": 278,
+   "dropped": {
+    "over_cap": 100
+   },
+   "credentials_scrubbed_rows": 0,
+   "credentials_scrubbed_values": 0,
+   "fetch_url": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/main/data/train-00000-of-00004-b4aaeceff1d90ecb.parquet + https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/main/data/train-00001-of-00004-7dbbe248962764c5.parquet",
+   "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+   "notes": "v3 rebuild 2026-12-25: ground_truth column re-fetched for train shards 00000+00001 via hyparquet column projection (HTTP range requests, no images); user message rebuilt from valid_line words grouped by row_id, sorted by quad position. 0 image_ref-only rows. Assistant JSON unchanged from v2 (gt_parse).",
+   "v3_status": "train-ready",
+   "v3_note": "Rebuilt grounded: receipt text in user turn; source_ref kept in meta/raw.input for provenance only.",
+   "v31_status": "train-ready",
+   "v31_note": "22 rows dropped in v3.1 (answer value not in receipt text); 278 in file, 274 kept in mix after dedupe"
+  },
+  {
+   "key": "tatoeba",
+   "name": "Tatoeba en-ur (OPUS v2023-04-12)",
+   "status": "train-ready",
+   "v3_status": "train-ready",
+   "source_url": "https://opus.nlpl.eu/datasets/Tatoeba?pair=en&ur",
+   "licence": "CC BY 2.0 FR",
+   "attribution": "Tatoeba contributors via OPUS, CC BY 2.0 FR (author attribution per Tatoeba terms; sentence-level authors not in OPUS package)",
+   "fetch_date": "2026-12-25",
+   "aux_task": "translation",
+   "file": "extra-tatoeba-en-ur.jsonl",
+   "training_use": "auxiliary-sft (EN-Urdu translation)",
+   "fetched": 1670,
+   "kept": 60,
+   "dropped": {
+    "length_filter": 14,
+    "no_urdu_script": 4
+   },
+   "revision": "OPUS Tatoeba v2023-04-12, en-ur Moses package",
+   "sampling": "stride 5 over filtered pairs, alternating direction",
+   "v3_note": "Capped 300 -> 150 (pair-preserving slice: 75 en-to-ur + 75 ur-to-en; remaining 150 in auxiliary-excluded/extra-tatoeba-en-ur-remainder.jsonl).",
+   "v31_status": "train-ready",
+   "v31_note": "trimmed in v3.1: onboard aux share 26% -> ~12% of onboard train (Aya long answers >1000 chars dropped first)"
+  },
+  {
+   "key": "donut",
+   "name": "katanaml-org/invoices-donut-data-v1 (synthetic)",
+   "status": "train-ready",
+   "v3_status": "train-ready",
+   "source_url": "https://huggingface.co/datasets/katanaml-org/invoices-donut-data-v1",
+   "licence": "MIT",
+   "attribution": "katanaml-org invoices-donut-data-v1, MIT",
+   "fetch_date": "2026-12-25",
+   "aux_task": "invoice-extraction",
+   "file": "extra-invoices-donut.jsonl",
+   "training_use": "auxiliary-sft (synthetic invoice field extraction)",
+   "fetched": 300,
+   "kept": 150,
+   "dropped": {
+    "no_items": 4
+   },
+   "revision": "d2cde298e79c (HF sha prefix)",
+   "sampling": "train offsets 0/100/200, stride to 150; images not fetched into rows (ground_truth text only)",
+   "v3_note": "All 150 v2 rows train-ready.",
+   "scrub": "header seller/client/seller_tax_id/client_tax_id/iban dropped from every row before emit",
+   "v31_status": "train-ready"
+  }
+ ],
+ "files": {
+  "function-calling.jsonl": {
+   "rows": 319,
+   "sha256": "266616d580c5790b459d29852b91e09a912813d1a5e31e35e719cf3d576b4c4c"
+  },
+  "massive-urdu.jsonl": {
+   "rows": 80,
+   "sha256": "9d789334596aa21b6f7fa496f1b5e2b9cb718fa5b9a36866ac607b33797c38c6"
+  },
+  "aya-urdu.jsonl": {
+   "rows": 100,
+   "sha256": "25a73b79dd9a4c43c6ed9a4634c17914152d148810330f0b64bab27cc10780b1"
+  },
+  "cord-bills.jsonl": {
+   "rows": 278,
+   "sha256": "5bf22f0b236b0eabed2b169de8d5c44f22b351078be5874ea6c3be1baed2969a"
+  },
+  "extra-tatoeba-en-ur.jsonl": {
+   "rows": 60,
+   "sha256": "cee9d940f270f53b9019d7a03e5eee4b6f56e6551acab4136e70f83a6e8dcc13"
+  },
+  "extra-invoices-donut.jsonl": {
+   "rows": 150,
+   "sha256": "488cfe7499dd80663cb1a74fd00a373ba0efdbe78080549d74bdd6dc0acf856a"
+  }
+ },
+ "v31_cleanup": "2026-12-26: dropped 81 no-call question-kind rows, 22 ungrounded CORD rows; onboard aux trimmed 600 -> 240 (MASSIVE 80/Aya 100/Tatoeba 60)."
+}
