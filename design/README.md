@@ -7,7 +7,7 @@
 | `screens.json` | Machine-readable `cfg` of every screen (extracted from the `.dc.html` scripts). Validates against `../schemas/screen-cfg.schema.json` |
 | `screens-extra/finance/` | Finance & GL pages and their states (empty, loading, error, drawer, combobox, validation) |
 | `screens-extra/landing/` | Landing page, mobile state, waitlist, confirmation, hero art |
-| `brand/` | Logos (dark/light, SVG + PNG), app icon, mascot |
+| `brand/` | Logos (dark/light, SVG + PNG), app icon. The mascot, Blobby, is a component: `packages/ui/src/blobby.tsx` |
 
 Rendered canvases (open to see every screen; screenshots can be exported from there):
 - All modules (86 screens): https://claude.ai/artifact/QcKK9dUJr3uwCsrqu6JJTq
@@ -16,3 +16,16 @@ Rendered canvases (open to see every screen; screenshots can be exported from th
 - Design system: https://claude.ai/artifact/QB7sgV5UD6fiUAfesGVaYC
 
 How to use them in code: `../docs/05-screens-and-ui.md`.
+
+## Blobby, the agent mascot
+
+Blobby is a lime keycap with a pixel face. He is built in code (`packages/ui/src/blobby.tsx`), so he can show what the agent is doing.
+
+- **Components:** `<Blobby mood size say />` is the animated 3D version; `<BlobbyIcon mood size />` is a still version for lists and avatars.
+- **Moods (16):** idle, happy, laugh, love, thinking, working, talking, surprised, confused, sad, sleepy, success, error, wink, smug, shy.
+- **Agent turns:** `moodForTurn(turn)` maps a turn onto a mood. Waiting shows thinking, a running tool shows working, and a failed step shows sad.
+- **Tricks (17):** call `ref.current.trick(name)`. The app uses `backflip` when the owner approves an agent action, `no` when they reject it, and `dance` when onboarding finishes building.
+- **Colours:** the `--blobby-*` tokens, the same in both themes. The speech bubble uses `--inverse`.
+- **Motion:** tap, drag to spin in 3D, 5 fast taps to twirl. With reduced motion on, tricks and body motion stop; faces still change.
+- **Playground:** `/dev/blobby`.
+

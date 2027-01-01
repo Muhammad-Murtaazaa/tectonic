@@ -3,6 +3,7 @@ import {Page, type ScreenCfg} from '@tectonic/renderer';
 import NoPermission from '../../../components/NoPermission';
 import {canViewModule, resolveInstalled} from '../../../components/nav';
 import {requireSession} from '../../../lib/session';
+import {Blobby} from '@tectonic/ui';
 // Depth check: apps/web/app/[tenant]/service/_preview.tsx -> repo root is 5 levels up.
 import screensJson from '../../../../../design/screens.json';
 
@@ -74,14 +75,7 @@ export async function LaterPreview({
           padding: 'var(--space-3) var(--space-4)',
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
-        <img
-          src="/brand/mascot.png"
-          alt=""
-          width={40}
-          height={40}
-          style={{borderRadius: 'var(--radius-sm)', flexShrink: 0}}
-        />
+        <Blobby size={40} mood="thinking" label="Tectonic Agent" style={{flexShrink: 0}} />
         <div style={{minWidth: 0}}>
           <p
             style={{

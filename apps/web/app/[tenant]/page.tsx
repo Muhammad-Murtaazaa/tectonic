@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { canViewModule, resolveInstalled, visibleGroups } from '../../components/nav';
 import { requireSession } from '../../lib/session';
+import { Blobby } from '@tectonic/ui';
 
 const ICONS: Record<string, any> = {
   'trend-up': TrendingUp, cart: ShoppingCart, box: Package, truck: Truck, factory: Factory,
@@ -111,8 +112,7 @@ export default async function WorkspaceHome({ params }: { params: Promise<{ tena
         display: 'flex', gap: 16, padding: 20, borderRadius: 24, marginBottom: 32,
         background: 'var(--surface)', border: '1px solid var(--line)', flexWrap: 'wrap',
       }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/mascot.png" alt="" width={56} height={56} style={{ borderRadius: 16, flex: '0 0 auto' }} />
+        <Blobby size={56} mood="happy" label="Tectonic Agent" style={{ flex: '0 0 auto' }} />
         <div style={{ flex: 1, minWidth: 'min(260px, 100%)' }}>
           <h2 style={{ fontWeight: 600, fontSize: 14, margin: '0 0 6px' }}>Tectonic Agent · briefing</h2>
           {briefing.map((b, i) => (

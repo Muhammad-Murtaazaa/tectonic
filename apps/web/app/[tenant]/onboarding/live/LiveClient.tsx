@@ -4,6 +4,7 @@ import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {ArrowRight,Boxes,Building2,Check,FileText,Handshake,Headset,Package,ScanLine,Search,ShoppingCart,Sparkles,SquareKanban,Truck,Users,Wallet} from 'lucide-react';
 import {MODULES,loadState,moduleName} from '../../../onboarding/shared';
+import {Blobby} from '@tectonic/ui';
 const ICONS:Record<string,any>={finance:Wallet,sales:Handshake,inventory:Boxes,purchasing:Truck,pos:ShoppingCart,manufacturing:Building2,people:Users,projects:SquareKanban,service:Headset};
 const HREF:Record<string,string>={finance:'finance',sales:'sales',inventory:'inventory',purchasing:'purchasing',pos:'pos/register',manufacturing:'manufacturing',people:'people',projects:'projects',service:'service'};
 export default function LiveClient({tenant,tenantName,installed}:{tenant:string;tenantName:string;installed:string[]}){
@@ -28,8 +29,7 @@ export default function LiveClient({tenant,tenantName,installed}:{tenant:string;
     try{localStorage.setItem(`tectonic-first-tasks-${tenant}`,JSON.stringify(next));}catch{}};
   const pct=tasks.length?Math.round(done.length/tasks.length*100):0;
   return <div className="ob" style={{minHeight:'auto'}}><div className="ob-main" style={{paddingTop:'var(--space-4)'}}>
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className="ob-mascot" src="/brand/mascot.png" alt=""/>
+    <Blobby className="ob-blobby" size={88} mood="success" autoTricks label="Blobby celebrating your new system"/>
     <div className="ob-eyebrow">Your system is live</div>
     <h1 tabIndex={-1} className="ob-h1">{name} is live on Tectonic</h1>
     <p className="ob-sub">I set up {modules.length} module{modules.length===1?'':'s'}{mine?.profile?.locations?.length?` across ${mine.profile.locations.length} location${mine.profile.locations.length===1?'':'s'}`:''}. Here are the next things that make the biggest difference.</p>

@@ -8,6 +8,7 @@ import {
   PanelLeftOpen, Search, Send, Settings, ShoppingCart, Sparkles, Sun,
   TrendingUp, Truck, Users, Workflow, X,
 } from 'lucide-react';
+import { Blobby, type BlobbyHandle, type BlobbyMood } from '@tectonic/ui';
 import { act, postJson } from '../lib/api';
 import LocaleToggle from './LocaleToggle';
 export { applyLocale } from '../lib/i18n';
@@ -637,6 +638,14 @@ function AgentDock({ slug, path, canAct, initialAsk, modKey, onClose }: { slug: 
   }]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
+  const [mood, setMood] = useState<BlobbyMood>('idle');
+  const blobby = useRef<BlobbyHandle>(null);
+  const moodTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const showMood = (m: BlobbyMood, ms = 3000) => {
+    setMood(m); clearTimeout(moodTimer.current);
+    moodTimer.current = setTimeout(() => setMood('idle'), ms);
+  };
+  useEffect(() => () => clearTimeout(moodTimer.current), []);
   const bodyRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { composerRef.current?.focus(); }, []);
@@ -681,7 +690,9 @@ function AgentDock({ slug, path, canAct, initialAsk, modKey, onClose }: { slug: 
         steps: (d?.steps ?? []).map((x: any) => (typeof x === 'string' ? x : x.label ?? x.detail)?.replace(/_/g, ' ')).filter(Boolean),
         cards: cards.length ? cards.map(normaliseCard) : undefined,
       }]);
+      showMood(cards.length ? 'talking' : 'happy');
     } catch (e: any) {
+      showMood('sad', 4000);
       setMsgs((m) => [...m, {
         from: 'agent',
         text: `I could not reach the agent service just now (${e?.message ?? 'request failed'}). Your message is not lost. Try again in a moment.`,
@@ -698,16 +709,17 @@ function AgentDock({ slug, path, canAct, initialAsk, modKey, onClose }: { slug: 
     try {
       await act(approve ? 'agent.approveAction' : 'agent.rejectAction', { id: card.id, actionCardId: card.id });
       patch({ busy: false, busyAction: undefined, status: approve ? 'approved' : 'rejected' });
+      if (approve) blobby.current?.trick('backflip'); else blobby.current?.trick('no');
     } catch (e: any) {
       patch({ busy: false, busyAction: undefined, error: e?.message ?? 'That did not go through. Try again.' });
+      showMood('sad', 4000);
     }
   }
 
   return (
     <aside className={s.dock} aria-label="Tectonic Agent">
       <div className={s.dockHead}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/mascot.png" alt="" width={32} height={32} style={{ borderRadius: 8 }} />
+        <Blobby ref={blobby} size={36} mood={busy ? 'working' : mood} label="Tectonic Agent" sleepAfterMs={null} />
         <div style={{ flex: 1, minWidth: 0 }}>
           <h2 style={{ fontWeight: 600, fontSize: 14, margin: 0 }}>Tectonic Agent</h2>
           <div title={path} style={{ color: 'var(--ink-muted)', fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Viewing {path}</div>

@@ -13,7 +13,7 @@ Everything visual comes from `design/`. This doc tells you how to turn those fil
 | Block renderer (reference) | `design/screens/P_Block.dc.html`, `P_Page.dc.html`, `App_Sidebar.dc.html`, `App_Topbar.dc.html` | Exactly how each block and cell format looks |
 | Finance & GL | `design/screens-extra/finance/*` (+ `states/`) | Hand-built pages incl. empty, loading, error, drawer, combobox states |
 | Landing + waitlist | `design/screens-extra/landing/*` | Marketing pages |
-| Brand | `design/brand/` | Logo (dark/light SVG+PNG), app icon, mascot (used in the agent card and empty states) |
+| Brand | `design/brand/` | Logo (dark/light SVG+PNG), app icon. The mascot is the `Blobby` component in `packages/ui` (agent card, agent dock, onboarding, empty states); see `/dev/blobby` |
 
 `.dc.html` files are design-canvas files: the markup between `<template>` tags is the page; the `<script>` holds the screen's `cfg`. They need the canvas runtime to render, so **read them as source**, and use `screens.json` (already extracted) for data. To see them rendered, open the canvas links in `design/README.md`.
 
@@ -63,7 +63,7 @@ Charts: implement LineChart/BarChart as plain SVG components as in the bundle (n
 | `palette` | Colour swatch picker (branding) | `sub`, `swatches`, `title` |
 | `hero` | Big headline block (onboarding/landing) | `actions`, `big`, `eyebrow`, `heroTitle`, `input`, `left`, `mark`, `text` |
 | `actions` | Button row | `items`, `justify` |
-| `agent` | Agent card: AgentMessage with actions (mascot) | `actions`, `agentTitle`, `size`, `text`, `who` |
+| `agent` | Agent card: AgentMessage with actions (Blobby) | `actions`, `agentTitle`, `mood`, `size`, `text`, `who` |
 ### Table cell formats (DataTable)
 
 | Cell value | Meaning |

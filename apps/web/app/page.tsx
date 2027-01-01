@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 import { ThemeToggle } from './landing-theme';
+import { Blobby } from '@tectonic/ui';
 import {
   ArrowRight, Briefcase, Building2, Calculator, ChartColumn, Check, ChevronDown,
   CircleCheck, Factory, Globe, Headset, History, Languages, Lock, MessagesSquare,
@@ -201,7 +202,7 @@ export default function LandingPage() {
             </div>
             <div className="ld-build" role="group" aria-label="Example live build">
               <div className="ld-build-head">
-                <img src="/brand/mascot.png" alt="" width={56} height={56} />
+                <Blobby size={56} mood="working" interactive={false} label="Blobby building an ERP" />
                 <div>
                   <b>Building your ERP</b>
                   <span>From your description, step by step</span>
@@ -480,7 +481,7 @@ export default function LandingPage() {
                 </p>
                 <EmailCapture id="final-email" cta="Reserve my spot" />
               </div>
-              <img src="/brand/mascot.png" alt="" width={340} height={340} />
+              <Blobby size={260} mood="idle" autoTricks sleepAfterMs={null} label="Blobby, the Tectonic agent. Drag him to spin him." />
             </div>
           </div>
         </section>

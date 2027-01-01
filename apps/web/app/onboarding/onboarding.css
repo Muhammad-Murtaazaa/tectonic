@@ -111,7 +111,7 @@ a.ob-card{display:block}
 .ob-swatch{width:72px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--surface);color:var(--ink);padding:var(--space-2);font-size:12px}
 .ob-swatch.sel{border-color:var(--lime);background:var(--lime-tint);font-weight:600}
 .ob-swatch i{display:block;height:36px;border-radius:var(--radius-sm);margin-bottom:6px}
-.ob-mascot{width:88px;height:88px;object-fit:contain}
+.ob-blobby{margin-bottom:var(--space-4)}
 .ob-muted{color:var(--ink-muted);font-size:13px;line-height:19px}
 .ob-loc{display:flex;gap:var(--space-2);margin-bottom:var(--space-2);flex-wrap:wrap}
 .ob-loc .ob-input{min-width:min(220px,100%)}

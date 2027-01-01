@@ -4,6 +4,7 @@ import {useCallback,useEffect,useId,useMemo,useRef,useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {ArrowLeft,ArrowRight,BadgeCheck,Boxes,Check,Circle,Clock,Factory,Globe,Handshake,HardHat,Headset,LoaderCircle,Lock,Package,Pill,Plus,RefreshCw,Send,ShoppingCart,Sparkles,SquareKanban,Store,Trash2,TriangleAlert,Truck,Upload,Users,UtensilsCrossed,Wallet,Wrench} from 'lucide-react';
 import {act} from '../../lib/api';
+import {Blobby,type BlobbyHandle} from '@tectonic/ui';
 import {MODULES,STEP_META,STEPS,SLOT_LABELS,businessTypeStepValid,cleanProfile,closure,dependentsOf,depsOf,extractSlug,fallbackPlan,loadState,mergeProfile,moduleName,normalizePlan,profileHash,saveState,type ModuleKey,type OnbState,type Step} from './shared';
 
 const MODULE_ICONS:Record<string,any>={finance:Wallet,sales:Handshake,inventory:Boxes,purchasing:Truck,pos:ShoppingCart,manufacturing:Factory,people:Users,projects:SquareKanban,service:Headset};
@@ -75,8 +76,7 @@ function Actions({back,next,nextLabel,disabled,onNext,skipLabel,onSkip}:{back?:(
 function Welcome({go}:{go:(s:Step)=>void}){
   return <div className="ob-welcome">
     <div className="ob-hero-center">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className="ob-mascot" src="/brand/mascot.png" alt=""/>
+    <Blobby className="ob-blobby" size={96} mood="idle" autoTricks sleepAfterMs={null} label="Blobby, your setup helper"/>
     <div className="ob-eyebrow">Welcome to Tectonic</div>
     <h1 tabIndex={-1} className="ob-h1 big">Make your business digital in an afternoon</h1>
     <p className="ob-sub">Tell me what you do. I set up accounting, stock, sales, people and anything else you need, in your language and your currency. You can change everything later.</p>
@@ -315,6 +315,8 @@ function Building({st,update,go}:{st:OnbState;update:(f:(s:OnbState)=>OnbState)=
   const steps=useMemo(()=>['Create your workspace and owner account','Set up your chart of accounts and fiscal year',
     ...modules.map(m=>`Switch on ${moduleName(m)}`), 'Add starter reports and approval rules','Check everything balances'],[modules.join(',')]); // eslint-disable-line react-hooks/exhaustive-deps
   const [doneCount,setDoneCount]=useState(0);const [err,setErr]=useState('');const [finished,setFinished]=useState(false);
+  const blobby=useRef<BlobbyHandle>(null);
+  useEffect(()=>{if(finished)blobby.current?.trick('dance');},[finished]);
   const started=useRef(false);
   const hash=profileHash(cleanProfile(st.profile),modules.join(','));
   const run=useCallback(async()=>{
@@ -336,8 +338,7 @@ function Building({st,update,go}:{st:OnbState;update:(f:(s:OnbState)=>OnbState)=
   const pct=Math.round((doneCount/steps.length)*100);
   return <>
     <div className="ob-hero-center">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img className="ob-mascot" src="/brand/mascot.png" alt=""/>
+    <Blobby ref={blobby} className="ob-blobby" size={96} mood={err?'sad':finished?'success':'working'} sleepAfterMs={null} label="Blobby building your system"/>
     <div className="ob-eyebrow">Building{finished?' · done':'…'}</div>
     <h1 tabIndex={-1} className="ob-h1">Setting up {st.profile.business_name||'your business'}</h1>
     <p className="ob-sub">{finished?'Your system is built. One last step: make it look like yours.':'I am switching on '+modules.length+' modules. Keep this page open for a moment.'}</p>
