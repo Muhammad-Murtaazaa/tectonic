@@ -18,6 +18,7 @@
     "@tectonic/renderer": "*",
     "@tectonic/schemas": "*",
     "@tectonic/ui": "*",
+    "motion": "^15.1.0",
     "sileo": "^0.1.6"
   }
 }

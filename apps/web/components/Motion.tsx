@@ -27,9 +27,13 @@ export function formatFigure(f: NonNullable<ReturnType<typeof parseFigure>>, v: 
  * Runs on text already rendered, ends on the exact server string, and does
  * nothing for people who ask for reduced motion.
  */
+/** The first render is a hard load that React is still hydrating; only count up after client navigations. */
+let hardLoad = true;
+
 export default function Motion() {
   const path = usePathname();
   useEffect(() => {
+    if (hardLoad) { hardLoad = false; return; }
     if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
     let running: { el: HTMLElement; final: string }[] = [];
