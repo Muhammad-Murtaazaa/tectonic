@@ -133,10 +133,10 @@
   --blobby-shine: #ffffff;
   --blobby-blush: #ff86aa;
   --blobby-tear: #4fb4ff;
-  --agent-glow-1: #c6f432;
-  --agent-glow-2: #35d6ff;
-  --agent-glow-3: #9b7bff;
-  --agent-glow-4: #ff7ab6;
+  --agent-glow-1: #9df747;
+  --agent-glow-2: #d4ffb0;
+  --agent-glow-3: #5fc21f;
+  --agent-glow-4: #b5fc96;
 }
 .display { font-family: var(--font-sans); font-size: 48px; line-height: 52px; font-weight: 500; letter-spacing: -0.02em; }
 .metric { font-family: var(--font-sans); font-size: 44px; line-height: 44px; font-weight: 500; letter-spacing: -0.03em; }

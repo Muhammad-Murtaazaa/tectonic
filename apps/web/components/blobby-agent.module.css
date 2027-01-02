@@ -1,16 +1,20 @@
 /* Blobby agent mode (BlobbyAgent.tsx). Tokens only; the glow colours are --agent-glow-*. */
 @property --agent-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
 
-/* Siri-style glowing screen edge */
-.glow{position:fixed;inset:0;z-index:200;pointer-events:none;--agent-angle:0deg;animation:agent-spin 5s linear infinite, agent-in .45s ease-out}
-.glow::before,.glow::after{content:"";position:absolute;inset:0;padding:3px;border-radius:inherit;
-  background:conic-gradient(from var(--agent-angle),var(--agent-glow-1),var(--agent-glow-2),var(--agent-glow-3),var(--agent-glow-4),var(--agent-glow-1));
+/* Siri-style glowing screen edge, in Tectonic lime. It breathes slowly while idle and quickens while Blobby works. */
+.glow{position:fixed;inset:0;z-index:200;pointer-events:none;--agent-angle:0deg;animation:agent-spin 9s linear infinite, agent-in .45s ease-out}
+.glow::before,.glow::after{content:"";position:absolute;inset:0;padding:3px;
+  background:conic-gradient(from var(--agent-angle),var(--agent-glow-1),var(--agent-glow-2),var(--agent-glow-1),var(--agent-glow-3),var(--agent-glow-4),var(--agent-glow-1));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.glow::after{padding:14px;filter:blur(22px);opacity:.75}
-.glowFast{animation-duration:1.8s,.45s}
-.glowFast::after{opacity:1}
+.glow::before{animation:agent-breathe-edge 3.6s ease-in-out infinite}
+.glow::after{padding:18px;filter:blur(26px);animation:agent-breathe 3.6s ease-in-out infinite}
+.glowFast{animation-duration:3.5s,.45s}
+.glowFast::before{animation-duration:1.5s}
+.glowFast::after{animation-duration:1.5s}
 @keyframes agent-spin{to{--agent-angle:360deg}}
 @keyframes agent-in{from{opacity:0}}
+@keyframes agent-breathe{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes agent-breathe-edge{0%,100%{opacity:.55}50%{opacity:1}}
 
 /* while Blobby works, clicks on the page wait (the pill and Stop stay live) */
 .shield{position:fixed;inset:0;z-index:198;cursor:progress}
@@ -83,7 +87,8 @@
 @keyframes agent-rot{to{transform:rotate(360deg)}}
 
 @media (prefers-reduced-motion: reduce){
-  .glow{animation:none}
+  .glow,.glow::before,.glow::after{animation:none}
+  .glow::after{opacity:.6}
   .cursor,.focus{transition:none}
   .pill,.answer,.rowMark{animation:none}
   .dots .dotNow,.spin{animation:none}
