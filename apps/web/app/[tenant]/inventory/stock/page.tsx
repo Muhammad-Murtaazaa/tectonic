@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DataGrid from '../../../../components/DataGrid';
 import { fmtMoney, fmtQty, inv } from '../_data';
 
 export default async function StockPage({ params, searchParams }: {
@@ -51,17 +52,27 @@ export default async function StockPage({ params, searchParams }: {
           <td className="num"><strong>{fmtQty(p.onHand)} {p.baseUom}</strong>{p.low && <> <span className="inv-pill danger">Low</span></>}</td>
         </tr>)}</tbody></table></div>
     </section>}
-    <div className="inv-tablewrap" tabIndex={0} role="region" aria-label="Stock levels table, scrollable"><table className="inv-table">
-      <thead><tr><th scope="col">Item</th><th scope="col">Warehouse</th><th scope="col">Lot</th><th scope="col" className="num">On hand</th><th scope="col" className="num">Reserved</th>
-        <th scope="col" className="num">Available</th><th scope="col" className="num">Avg cost</th><th scope="col" className="num">Value</th></tr></thead>
-      <tbody>{rows.map((r:any) => <tr key={r.id}>
-        <td><Link href={`/${tenant}/inventory/products/${r.productId}`} className="inv-rowlink">{r.name}</Link>
-          <div className="inv-small mono">{r.sku} · {r.category}</div></td>
-        <td>{r.warehouseName}</td><td>{r.lotCode ?? '—'}</td>
-        <td className="num">{fmtQty(r.qty)} {r.baseUom}</td><td className="num">{fmtQty(r.reservedQty)}</td>
-        <td className="num">{fmtQty(r.availableQty)}</td><td className="num">{fmtMoney(r.avgCostMinor)}</td>
-        <td className="num">{fmtMoney(r.valueMinor)}</td></tr>)}
-        {!rows.length && <tr><td colSpan={8}><div className="inv-empty">No stock levels match. Receive stock from Movements.</div></td></tr>}
-      </tbody></table></div>
+    <section className="inv-panel"><h2>Stock by location</h2><div className="psub">One row per item, warehouse and lot</div>
+      <DataGrid list="inventory.stock" caption="Stock levels" exportName="stock-levels"
+        columns={[
+          { key: 'name', label: 'Item', href: `/${tenant}/inventory/products/{productId}`, sub: 'code' },
+          { key: 'warehouseName', label: 'Warehouse' },
+          { key: 'lotCode', label: 'Lot' },
+          { key: 'category', label: 'Category', hidden: true },
+          { key: 'qty', label: 'On hand', type: 'number', align: 'right', sub: 'baseUom' },
+          { key: 'reservedQty', label: 'Reserved', type: 'number', align: 'right' },
+          { key: 'availableQty', label: 'Available', type: 'number', align: 'right' },
+          { key: 'avgCostMinor', label: 'Avg cost', type: 'money', align: 'right' },
+          { key: 'valueMinor', label: 'Value', type: 'money', align: 'right' },
+        ]}
+        filters={[{ key: 'warehouseName', label: 'Warehouse' }, { key: 'category', label: 'Category' }]}
+        defaultSort={{ key: 'valueMinor', dir: 'desc' }}
+        empty="No stock levels match. Receive stock from Movements."
+        rows={rows.map((r: any) => ({
+          id: r.id, productId: r.productId, name: r.name, code: `${r.sku} · ${r.category}`, warehouseName: r.warehouseName || null,
+          lotCode: r.lotCode ?? null, category: r.category, qty: r.qty, baseUom: r.baseUom, reservedQty: r.reservedQty,
+          availableQty: r.availableQty, avgCostMinor: r.avgCostMinor, valueMinor: r.valueMinor,
+        }))} />
+    </section>
   </>);
 }

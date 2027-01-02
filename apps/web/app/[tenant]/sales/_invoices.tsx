@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import DataGrid from '../../../components/DataGrid';
 import { NewInvoiceDrawer, RecordPayment } from './_client';
 import { ageingOf, customerOptions, overdueList, productOptions, type SalesCtx } from './_server';
 import { displayStatus, fmt, fmtIso, fmtShort, invoiceBalance } from './_shared';
@@ -70,24 +71,29 @@ export function InvoicesView({ d, drawerOpen }: { d: SalesCtx; drawerOpen?: bool
 
       <section className="sx-card">
         <h2>All invoices</h2>
-        <div className="hint">Issuing posts Dr 1130 Accounts receivable / Cr 4110 Sales (+ Cr 2130 Sales tax payable)</div>
-        {invoices.length ? <div className="sx-scroll"><table className="sx-table">
-          <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Issued</th><th scope="col">Due</th><th scope="col">Status</th>
-            <th scope="col" className="r">Total</th><th scope="col" className="r">Paid</th><th scope="col" className="r">Balance</th></tr></thead>
-          <tbody>{invoices.map((inv) => (
-            <tr key={inv.id}>
-              <td><Link href={`${base}/invoices/${inv.id}`}>{inv.number}</Link>
-                {inv.salesOrderId ? <div className="sx-muted sx-small">
-                  {d.orders.find((o) => o.id === inv.salesOrderId)?.number || ''}</div> : null}</td>
-              <td><Link href={`${base}/customers/${inv.customerId}`}>{d.customerById.get(inv.customerId)?.name || '—'}</Link></td>
-              <td className="sx-date">{fmtIso(inv.issueDate)}</td>
-              <td className="sx-date">{fmtIso(inv.dueDate)}</td>
-              <td><Pill status={displayStatus(inv)} /></td>
-              <td className="r">{fmt(inv.totalMinor)}</td>
-              <td className="r">{inv.paidMinor ? fmt(inv.paidMinor) : '—'}</td>
-              <td className="r">{fmt(invoiceBalance(inv))}</td>
-            </tr>))}</tbody></table></div>
-          : <div className="sx-empty">No invoices yet. Create one, or invoice a confirmed order.</div>}
+        <div className="hint">Issuing posts Dr 1130 Accounts receivable / Cr 4110 Sales (+ Cr 2130 Sales tax payable). Select invoices to send payment reminders in one go.</div>
+        <DataGrid list="sales.invoices" caption="Invoices" exportName="invoices"
+          columns={[
+            { key: 'number', label: 'Invoice', href: `${base}/invoices/{id}`, sub: 'order' },
+            { key: 'customer', label: 'Customer', href: `${base}/customers/{customerId}` },
+            { key: 'issueDate', label: 'Issued', type: 'date' },
+            { key: 'dueDate', label: 'Due', type: 'date' },
+            { key: 'status', label: 'Status', type: 'status' },
+            { key: 'totalMinor', label: 'Total', type: 'money', align: 'right' },
+            { key: 'paidMinor', label: 'Paid', type: 'money', align: 'right' },
+            { key: 'balanceMinor', label: 'Balance', type: 'money', align: 'right' },
+          ]}
+          filters={[{ key: 'status', label: 'Status' }, { key: 'customer', label: 'Customer' }]}
+          bulk={[{ action: 'sales.queueReminders', label: 'Send reminders', idsKey: 'invoiceIds', only: { key: 'owed', values: ['yes'] },
+            confirm: 'Queue a WhatsApp payment reminder for {n} invoice(s)?' }]}
+          empty="No invoices yet. Create one, or invoice a confirmed order."
+          rows={invoices.map((inv) => ({
+            id: inv.id, number: inv.number, order: d.orders.find((o) => o.id === inv.salesOrderId)?.number || null,
+            customerId: inv.customerId, customer: d.customerById.get(inv.customerId)?.name || null,
+            issueDate: inv.issueDate || null, dueDate: inv.dueDate || null, status: displayStatus(inv),
+            totalMinor: inv.totalMinor || 0, paidMinor: inv.paidMinor || null, balanceMinor: invoiceBalance(inv),
+            owed: invoiceBalance(inv) > 0 ? 'yes' : 'no',
+          }))} />
       </section>
 
       {d.creditNotes.length ? (

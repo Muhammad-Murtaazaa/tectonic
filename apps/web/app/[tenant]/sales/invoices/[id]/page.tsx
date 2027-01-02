@@ -3,6 +3,7 @@ import { InvoiceActions, RecordPayment } from '../../_client';
 import { exposureOf, outstandingOf, salesCtx } from '../../_server';
 import { displayStatus, fmt, fmtDate, fmtIso, invoiceBalance, lifecycleStep } from '../../_shared';
 import { Head, LinesTable, NotFound, Pill, SignInNotice, StageTracker, Totals } from '../../_ui';
+import ActivityTimeline from '../../../../../components/ActivityTimeline';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,6 +80,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ tenant
           </section>
         </div>
       </div>
+      <div className="sx-card"><ActivityTimeline id={inv.id} /></div>
     </main>
   );
 }

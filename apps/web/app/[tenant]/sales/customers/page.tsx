@@ -1,8 +1,8 @@
-import Link from 'next/link';
+import DataGrid from '../../../../components/DataGrid';
 import { CustomerDrawer } from '../_client';
 import { exposureOf, outstandingOf, salesCtx } from '../_server';
-import { fmt, fmtShort, invoiceBalance, isOverdue } from '../_shared';
-import { Head, Kpi, Pill, SignInNotice } from '../_ui';
+import { fmtShort, invoiceBalance, isOverdue } from '../_shared';
+import { Head, Kpi, SignInNotice } from '../_ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,22 +33,29 @@ export default async function CustomersPage({ params }: { params: Promise<{ tena
           caption={overLimit ? 'Confirming orders or invoices for them needs an approver' : 'Nobody is over their limit'} />
       </section>
       <section className="sx-card">
-        {rows.length ? <div className="sx-scroll"><table className="sx-table">
-          <thead><tr><th scope="col">Customer</th><th scope="col">Contact</th><th scope="col" className="r">Credit limit</th>
-            <th scope="col" className="r">Outstanding</th><th scope="col" className="r">Overdue</th><th scope="col">Terms</th><th scope="col">Status</th><th scope="col"><span className="sx-sr-only">Actions</span></th></tr></thead>
-          <tbody>{rows.map(({ c, outstanding, overdue, orders }) => (
-            <tr key={c.id}>
-              <td><Link href={`${base}/customers/${c.id}`}>{c.name}</Link>
-                <div className="sx-muted sx-small">{c.code || ''}{c.city ? ` · ${c.city}` : ''} · {orders} orders</div></td>
-              <td>{c.phone || '—'}{c.email ? <div className="sx-muted sx-small">{c.email}</div> : null}</td>
-              <td className="r">{c.creditLimitMinor ? fmt(c.creditLimitMinor) : 'No limit'}</td>
-              <td className="r">{fmt(outstanding)}</td>
-              <td className="r">{overdue ? fmt(overdue) : '—'}</td>
-              <td>{c.paymentTermsDays ?? 30} days</td>
-              <td><Pill status={c.status || 'active'} /></td>
-              <td><CustomerDrawer customer={JSON.parse(JSON.stringify(c))} triggerLabel="Edit" /></td>
-            </tr>))}</tbody></table></div>
-          : <div className="sx-empty">No customers yet. Add the first one, with their credit limit and payment terms.</div>}
+        <DataGrid list="sales.customers" caption="Customers" exportName="customers"
+          columns={[
+            { key: 'name', label: 'Customer', href: `${base}/customers/{id}`, sub: 'meta', edit: { action: 'sales.upsertCustomer', field: 'name', kind: 'text', label: 'Name' } },
+            { key: 'phone', label: 'Phone', edit: { action: 'sales.upsertCustomer', field: 'phone', kind: 'text' } },
+            { key: 'email', label: 'Email', hidden: true, edit: { action: 'sales.upsertCustomer', field: 'email', kind: 'text' } },
+            { key: 'city', label: 'City', hidden: true, edit: { action: 'sales.upsertCustomer', field: 'city', kind: 'text' } },
+            { key: 'creditLimitMinor', label: 'Credit limit', type: 'money', align: 'right', empty: 'No limit', edit: { action: 'sales.upsertCustomer', field: 'creditLimitMinor', kind: 'money' } },
+            { key: 'outstandingMinor', label: 'Outstanding', type: 'money', align: 'right' },
+            { key: 'overdueMinor', label: 'Overdue', type: 'money', align: 'right' },
+            { key: 'paymentTermsDays', label: 'Terms (days)', type: 'number', align: 'right', edit: { action: 'sales.upsertCustomer', field: 'paymentTermsDays', kind: 'number', label: 'Payment terms' } },
+            { key: 'status', label: 'Status', type: 'status' },
+          ]}
+          filters={[{ key: 'status', label: 'Status' }, { key: 'city', label: 'City' }, { key: 'risk', label: 'Risk', options: [
+            { value: 'overdue', label: 'Has overdue' }, { value: 'over_limit', label: 'Over credit limit' }, { value: 'clear', label: 'All clear' }] }]}
+          defaultSort={{ key: 'outstandingMinor', dir: 'desc' }}
+          empty="No customers yet. Add the first one, with their credit limit and payment terms."
+          rows={rows.map(({ c, outstanding, overdue, orders }) => ({
+            id: c.id, name: c.name, meta: [c.code, c.city, `${orders} order${orders === 1 ? '' : 's'}`].filter(Boolean).join(' · '),
+            phone: c.phone || null, email: c.email || null, city: c.city || null,
+            creditLimitMinor: c.creditLimitMinor || null, outstandingMinor: outstanding, overdueMinor: overdue || null,
+            paymentTermsDays: c.paymentTermsDays ?? 30, status: c.status || 'active',
+            risk: c.creditLimitMinor && exposureOf(d, c.id) > c.creditLimitMinor ? 'over_limit' : overdue ? 'overdue' : 'clear',
+          }))} />
       </section>
     </main>
   );
