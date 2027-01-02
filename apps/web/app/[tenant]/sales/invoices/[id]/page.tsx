@@ -4,6 +4,7 @@ import { exposureOf, outstandingOf, salesCtx } from '../../_server';
 import { displayStatus, fmt, fmtDate, fmtIso, invoiceBalance, lifecycleStep } from '../../_shared';
 import { Head, LinesTable, NotFound, Pill, SignInNotice, StageTracker, Totals } from '../../_ui';
 import ActivityTimeline from '../../../../../components/ActivityTimeline';
+import PrintLinks from '../../../../../components/documents/PrintLinks';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,6 +31,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ tenant
         title={`Invoice ${inv.number}`}
         sub={`${customer?.name || 'Customer'} · issued ${fmtDate(inv.issueDate)} · due ${fmtDate(inv.dueDate)}`}>
         <Pill status={displayStatus(inv)} />
+        <PrintLinks slug={d.slug} type="invoice" id={inv.id} />
         <RecordPayment invoice={plain} />
       </Head>
       <StageTracker step={lifecycleStep('invoice', inv.status)} />

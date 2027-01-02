@@ -5,7 +5,7 @@ import { ageingOf, customerOptions, overdueList, productOptions, type SalesCtx }
 import { displayStatus, fmt, fmtIso, fmtShort, invoiceBalance } from './_shared';
 import { Head, Kpi, Pill } from './_ui';
 
-export function InvoicesView({ d, drawerOpen }: { d: SalesCtx; drawerOpen?: boolean }) {
+export function InvoicesView({ d, drawerOpen, customerId }: { d: SalesCtx; drawerOpen?: boolean; customerId?: string }) {
   const base = `/${d.slug}/sales`;
   const invoices = [...d.invoices]
     .sort((a, b) => String(b.issueDate || b.createdAt).localeCompare(String(a.issueDate || a.createdAt)));
@@ -32,7 +32,7 @@ export function InvoicesView({ d, drawerOpen }: { d: SalesCtx; drawerOpen?: bool
             totalMinor: i.totalMinor, paidMinor: i.paidMinor || 0, creditedMinor: i.creditedMinor || 0, dueDate: i.dueDate }))}
           triggerLabel="Record payment" />
         <NewInvoiceDrawer customers={customerOptions(d)} products={productOptions(d)}
-          orders={openOrders} defaultOpen={drawerOpen} />
+          orders={openOrders} defaultOpen={drawerOpen} customerId={customerId} />
       </Head>
       <section className="sx-kpis">
         <Kpi label="Outstanding" value={fmtShort(outstanding)}
@@ -86,6 +86,12 @@ export function InvoicesView({ d, drawerOpen }: { d: SalesCtx; drawerOpen?: bool
           filters={[{ key: 'status', label: 'Status' }, { key: 'customer', label: 'Customer' }]}
           bulk={[{ action: 'sales.queueReminders', label: 'Send reminders', idsKey: 'invoiceIds', only: { key: 'owed', values: ['yes'] },
             confirm: 'Queue a WhatsApp payment reminder for {n} invoice(s)?' }]}
+          rowActions={[
+            { label: 'Print', icon: 'print', href: `/print/${d.slug}/invoice/{id}`, newTab: true },
+            { label: 'Download PDF', icon: 'pdf', href: `/print/${d.slug}/invoice/{id}?auto=1`, newTab: true },
+            { label: 'Send payment reminder', icon: 'bell', action: { name: 'sales.queueReminders', input: { invoiceIds: ['{id}'] } }, only: { key: 'owed', values: ['yes'] } },
+            { label: 'Open customer', icon: 'open', href: `${base}/customers/{customerId}` },
+          ]}
           empty="No invoices yet. Create one, or invoice a confirmed order."
           rows={invoices.map((inv) => ({
             id: inv.id, number: inv.number, order: d.orders.find((o) => o.id === inv.salesOrderId)?.number || null,

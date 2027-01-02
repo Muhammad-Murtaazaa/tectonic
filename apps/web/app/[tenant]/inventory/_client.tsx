@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import DataGrid, { type GridColumn } from '../../../components/DataGrid';
+import { useFormRules } from '../../../lib/form-rules';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { act } from '../../../lib/api';
@@ -70,6 +71,7 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
     custom: { ...(product?.custom ?? {}) },
   });
   const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
+  const r = useFormRules('product');
   const set = (k: string, v: any) => setF((s: any) => ({ ...s, [k]: v }));
   async function save() {
     setBusy(true); setErr('');
@@ -95,9 +97,9 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
       router.refresh(); onDone?.(saved);
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   }
-  const field = (label: string, k: string, type = 'text', extra: any = {}) => (
-    <label className="inv-field">{label}
-      <input className="inv-input" type={type} value={f[k]} onChange={(e) => set(k, e.target.value)} {...extra} />
+  const field = (label: string, k: string, type = 'text', extra: any = {}) => (!r.show(k) ? null :
+    <label className="inv-field">{r.label(k, label.replace(/ \*$/, ''))}{extra.required && !r.required(k) ? ' *' : ''}
+      <input className="inv-input" type={type} value={f[k]} onChange={(e) => set(k, e.target.value)} required={r.required(k) || extra.required} {...extra} />
     </label>
   );
   return (
@@ -105,10 +107,10 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
       {err && <div className="inv-err" role="alert">{err}</div>}
       <div className="inv-form">
         {field('Name *', 'name', 'text', { required: true, autoComplete: 'off' })}{field('SKU *', 'sku', 'text', { required: true, autoComplete: 'off' })}
-        <label className="inv-field">Category
+        {r.show('category') && <label className="inv-field">{r.label('category', 'Category')}
           <input className="inv-input" list="inv-cats" value={f.category} onChange={(e) => set('category', e.target.value)} />
           <datalist id="inv-cats">{(categories ?? []).map((c: string) => <option key={c} value={c} />)}</datalist>
-        </label>
+        </label>}
         {field('Base unit *', 'baseUom', 'text', { required: true, autoComplete: 'off' })}{field('Barcode', 'barcode')}
         {field('Sale price (PKR)', 'salePrice', 'number', { min: 0, step: '0.01' })}
         {field(product && product.onHand ? 'Cost (PKR, follows stock on hand)' : 'Cost (PKR)', 'cost', 'number',
@@ -116,11 +118,11 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
         {field('Reorder at', 'reorderPoint', 'number', { min: 0, step: 'any' })}
         {field('Reorder quantity', 'reorderQty', 'number', { min: 0, step: 'any' })}
         {field('Tax rate %', 'taxRate', 'number', { min: 0, max: 100, step: 'any' })}
-        <label className="inv-field">Status
+        {r.show('status') && <label className="inv-field">{r.label('status', 'Status')}
           <select className="inv-select" value={f.status} onChange={(e) => set('status', e.target.value)}>
             <option value="active">Active</option><option value="inactive">Inactive</option><option value="archived">Archived</option><option value="discontinued">Discontinued</option>
           </select>
-        </label>
+        </label>}
         <label className="inv-field wide">Unit conversions (e.g. bale=170, box=12)
           <input className="inv-input" value={f.conversions} onChange={(e) => set('conversions', e.target.value)} placeholder="bale=170" />
         </label>
@@ -186,6 +188,10 @@ export function ProductsTable({ tenant, rows, customFields, categories }: any) {
           { key: 'stock', label: 'Status', type: 'status' },
         ] as GridColumn[]}
         filters={[{ key: 'category', label: 'Category', options: categories.map((c: string) => ({ value: c, label: c })) }, { key: 'stock', label: 'Status' }]}
+        rowActions={[
+          { label: 'Stock movements', icon: 'open', href: `/${tenant}/inventory/movements?q={sku}` },
+          { label: 'Reorder list', icon: 'bell', href: `/${tenant}/inventory/reorder`, only: { key: 'stock', values: ['low'] } },
+        ]}
         empty="No products yet. Create your first product or import a list."
         rows={rows.map((r: any) => ({
           id: r.id, name: r.name, code: [r.sku, r.barcode].filter(Boolean).join(' · '), sku: r.sku, barcode: r.barcode,

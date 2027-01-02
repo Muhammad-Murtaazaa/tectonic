@@ -6,7 +6,7 @@ import {
   BarChart3, Bell, Building2, Calculator, Check, ChevronDown, ChevronLeft, ChevronRight,
   Factory, Headset, KanbanSquare, LoaderCircle, LogOut, Menu, Moon, Package,
   PanelLeftOpen, Search, Settings, ShoppingCart, Sparkles, Sun,
-  TrendingUp, Truck, Users, Workflow, X, Languages, Home, Inbox, Keyboard, Star, Clock, Zap, Compass, CheckCircle2 } from 'lucide-react';
+  TrendingUp, Truck, Users, Workflow, X, Languages, Home, Inbox, Keyboard, Star, Clock, Zap, Compass, CheckCircle2, Palette as PaletteIcon, HelpCircle } from 'lucide-react';
 import { Blobby, BlobbyIcon } from '@tectonic/ui';
 import AgentDock from './AgentDock';
 import BlobbyAgent, { AGENT_MODE_EVENT } from './BlobbyAgent';
@@ -15,7 +15,10 @@ import Shortcuts, { SHORTCUTS_EVENT } from './Shortcuts';
 import Toaster from './Toaster';
 import { toast } from '../lib/toast';
 import ProductTour from './ProductTour';
+import AppearancePanel, { APPEARANCE_OPEN_EVENT } from './AppearancePanel';
+import HelpPanel, { HELP_EVENT } from './HelpPanel';
 import { PINS_EVENT, openNewOnNextPage, startTour } from '../lib/engage';
+import { APPEARANCE_EVENT, applyAppearance, readCachedAppearance, type Appearance } from '../lib/appearance';
 import { act, postJson } from '../lib/api';
 import LocaleToggle from './LocaleToggle';
 export { applyLocale } from '../lib/i18n';
@@ -88,7 +91,15 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
   // at any point of its open/close transition. Between 901-1150px (incl.
   // 1024) the sidebar auto-collapses to the rail so the topbar keeps one
   // row instead of wrapping/clipping.
-  const railView = (rail || narrow) && !isMobile;
+  const [sidebarMode, setSidebarMode] = useState<'expanded' | 'rail' | 'autohide'>('expanded');
+  const [peek, setPeek] = useState(false);
+  const peekTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const autohide = sidebarMode === 'autohide' && !isMobile && !narrow;
+  const railView = (rail || narrow || sidebarMode === 'rail' || (autohide && !peek)) && !isMobile;
+  const peekOpen = (on: boolean) => {
+    clearTimeout(peekTimer.current);
+    peekTimer.current = setTimeout(() => setPeek(on), on ? 120 : 280);
+  };
   // Element to return focus to when an overlay (palette/dock/menu/drawer)
   // closes, so keyboard users land back where they invoked it (WCAG 2.4.3).
   const openerRef = useRef<HTMLElement | null>(null);
@@ -217,6 +228,20 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   };
 
+  // Appearance: the server copy wins over the local cache, so it follows the member across devices.
+  useEffect(() => {
+    const on = (e: Event) => { const a = (e as CustomEvent<Appearance>).detail; setSidebarMode(a.sidebar); setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'); };
+    window.addEventListener(APPEARANCE_EVENT, on);
+    setSidebarMode(readCachedAppearance().sidebar);
+    act<Appearance>('appearance.get', {}).then((a) => { if (a) applyAppearance({ ...readCachedAppearance(), ...a }); }).catch(() => {});
+    return () => window.removeEventListener(APPEARANCE_EVENT, on);
+  }, []);
+  const saveTheme = (t: 'dark' | 'light') => {
+    const a = { ...readCachedAppearance(), theme: t };
+    try { localStorage.setItem('tectonic-appearance', JSON.stringify(a)); } catch { /* ignore */ }
+    act('appearance.set', { theme: t }).catch(() => {});
+  };
+
   // Pins and recent pages, per member.
   useEffect(() => {
     const load = () => act<PinItem[]>('pins.list', {}).then(setPins).catch(() => {});
@@ -325,8 +350,10 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
     { title: 'Review approvals', sub: pending ? `${pending} waiting` : 'Inbox', kind: 'Action', href: `/${slug}/approvals` },
     { title: 'Customize dashboard', sub: 'Home', kind: 'Action', href: `/${slug}?customize=1` },
     { title: 'Give Blobby a task', sub: 'Agent mode', kind: 'Action', run: () => window.dispatchEvent(new Event(AGENT_MODE_EVENT)), hint: `${modKey}.` },
-    { title: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', kind: 'Action', run: () => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); } },
+    { title: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', kind: 'Action', run: () => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); saveTheme(t); } },
     { title: 'Take the product tour', sub: '2 minutes', kind: 'Action', run: () => startTour() },
+    { title: 'Appearance', sub: 'Accent colour, sidebar, density, text size', kind: 'Action', run: () => window.dispatchEvent(new Event(APPEARANCE_OPEN_EVENT)) },
+    { title: 'Help for this page', kind: 'Action', run: () => window.dispatchEvent(new Event(HELP_EVENT)), hint: 'F1' },
     { title: 'Keyboard shortcuts', kind: 'Action', run: () => window.dispatchEvent(new Event(SHORTCUTS_EVENT)), hint: '?' },
   ].filter(Boolean) as PaletteHit[];
   const crumbLeaf = (() => {
@@ -357,7 +384,10 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
 
   const sidebar = (
     <nav id="shell-nav" aria-label={t(locale, 'shell.mainNavigation')} onKeyDown={drawerKeys}
-      className={`${s.side} ${railView ? s.rail : ''} ${mobileOpen ? s.mobileOpen : ''}`}>
+      className={`${s.side} ${railView ? s.rail : ''} ${mobileOpen ? s.mobileOpen : ''} ${autohide && peek ? s.peek : ''}`}
+      onMouseEnter={autohide ? () => peekOpen(true) : undefined} onMouseLeave={autohide ? () => peekOpen(false) : undefined}
+      onFocus={autohide ? () => peekOpen(true) : undefined}
+      onBlur={autohide ? (e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) peekOpen(false); } : undefined}>
       <div className={s.brand}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/app-icon.svg" alt="" width={32} height={32} />
@@ -499,6 +529,10 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
               </span>
             </span>
             )}
+            <button type="button" className={`${s.iconBtn} ${s.wideOnly}`} aria-label="Help for this page (F1)" title="Help  F1"
+              onClick={() => window.dispatchEvent(new Event(HELP_EVENT))}>
+              <HelpCircle size={18} strokeWidth={1.5} />
+            </button>
             <div className={s.menuWrap} data-shell-menu onBlur={menuBlur}>
               <button type="button" className={s.iconBtn}
                 aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}
@@ -546,7 +580,7 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
               )}
             </div>
             <button type="button" className={`${s.iconBtn} ${s.wideOnly}`} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); }}>
+              onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); saveTheme(t); }}>
               {theme === 'dark' ? <Sun size={18} strokeWidth={1.5} /> : <Moon size={18} strokeWidth={1.5} />}
             </button>
             <span className={s.wideOnly}><LocaleToggle /></span>
@@ -576,7 +610,7 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
                   {canSettings && <Link role="menuitem" className={s.menuItem} href={`/${slug}/settings/modules`}><Workflow size={16} strokeWidth={1.5} /> Modules</Link>}
                   {/* on phones the theme and language switches live here instead of the top bar */}
                   <button type="button" role="menuitem" className={`${s.menuItem} ${s.narrowOnly}`}
-                    onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); setMenu(null); }}>
+                    onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); saveTheme(t); setMenu(null); }}>
                     {theme === 'dark' ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />} {theme === 'dark' ? 'Light theme' : 'Dark theme'}
                   </button>
                   <button type="button" role="menuitem" className={`${s.menuItem} ${s.narrowOnly}`} lang={locale === 'ur' ? 'en' : 'ur'}
@@ -584,6 +618,7 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
                     <Languages size={16} strokeWidth={1.5} /> {locale === 'ur' ? 'English' : 'اردو'}
                   </button>
                   <button type="button" role="menuitem" className={s.menuItem} onClick={() => { setMenu(null); window.dispatchEvent(new Event(SHORTCUTS_EVENT)); }}><Keyboard size={16} strokeWidth={1.5} /> Keyboard shortcuts <kbd className={s.kbd} aria-hidden style={{ marginInlineStart: 'auto' }}>?</kbd></button>
+                  <button type="button" role="menuitem" className={s.menuItem} onClick={() => { setMenu(null); window.dispatchEvent(new Event(APPEARANCE_OPEN_EVENT)); }}><PaletteIcon size={16} strokeWidth={1.5} /> Appearance</button>
                   <button type="button" role="menuitem" className={s.menuItem} onClick={() => { setMenu(null); startTour(); }}><Compass size={16} strokeWidth={1.5} /> Take the product tour</button>
                   <button type="button" role="menuitem" className={s.menuItem} onClick={async () => {
                     setMenu(null);
@@ -612,6 +647,8 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
       <BlobbyAgent slug={slug} canAct={canAct} />
       <Shortcuts slug={slug} modules={groups.map((g) => g.key)} />
       <ProductTour slug={slug} />
+      <AppearancePanel />
+      <HelpPanel slug={slug} onAsk={(q) => { setInitialAsk(q); openDock(); }} />
       <Toaster />
       <Motion />
       {dockOpen && <AgentDock slug={slug} path={pathname} canAct={canAct} initialAsk={initialAsk} modKey={modKey} onClose={() => closeDock()} />}

@@ -200,3 +200,11 @@
 .pinLink{font-weight:400;font-size:13.5px;text-decoration:none}
 .pinStar{color:var(--lime-text);fill:color-mix(in srgb,var(--lime) 35%,transparent)}
 .paletteAction{color:var(--lime-text)}
+
+/* auto-hide sidebar: a rail that slides open over the page on hover or focus */
+.side.peek{position:fixed;inset-block:0;inset-inline-start:0;width:248px;flex-basis:248px;align-items:stretch;padding:16px 12px;box-shadow:24px 0 60px -20px rgb(0 0 0 / .6);z-index:60;animation:peekIn .22s cubic-bezier(.2,.8,.2,1)}
+.side.peek+*{margin-inline-start:var(--rail-width)}
+@keyframes peekIn{from{width:var(--rail-width)}}
+@media (prefers-reduced-motion:reduce){.side.peek{animation:none}}
+
+@media print{.side,.topbar,.agentFab,.skipLink,.scrim{display:none!important}.main{margin:0!important}.content{padding:0!important}}

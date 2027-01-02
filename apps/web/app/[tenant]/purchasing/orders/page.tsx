@@ -37,6 +37,11 @@ export default async function OrdersPage({ params }: { params: Promise<{ tenant:
           bulk={isOwner || d.perms.approve ? [
             { action: 'purchasing.approvePo', label: 'Approve', idsKey: 'id', each: true, only: { key: 'status', values: ['pending_approval', 'draft'] }, confirm: 'Approve {n} purchase order(s)?' },
           ] : []}
+          rowActions={[
+            { label: 'Print', icon: 'print', href: `/print/${slug}/purchaseOrder/{id}`, newTab: true },
+            { label: 'Download PDF', icon: 'pdf', href: `/print/${slug}/purchaseOrder/{id}?auto=1`, newTab: true },
+            ...(isOwner || d.perms.approve ? [{ label: 'Approve', icon: 'check' as const, action: { name: 'purchasing.approvePo', input: { id: '{id}' } }, only: { key: 'status', values: ['pending_approval'] }, confirm: 'Approve {number}?' }] : []),
+          ]}
           rows={d.purchaseOrders.map((p: any) => {
             const lines = linesOfPo(d, p.id);
             const orderedQty = lines.reduce((a: number, l: any) => a + l.qty, 0);

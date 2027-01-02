@@ -48,6 +48,11 @@ export default async function CustomersPage({ params }: { params: Promise<{ tena
           filters={[{ key: 'status', label: 'Status' }, { key: 'city', label: 'City' }, { key: 'risk', label: 'Risk', options: [
             { value: 'overdue', label: 'Has overdue' }, { value: 'over_limit', label: 'Over credit limit' }, { value: 'clear', label: 'All clear' }] }]}
           defaultSort={{ key: 'outstandingMinor', dir: 'desc' }}
+          rowActions={[
+            { label: 'New invoice', icon: 'edit', href: `${base}/invoices/new?customer={id}` },
+            { label: 'Email', icon: 'mail', href: 'mailto:{email}' },
+            { label: 'Call', icon: 'phone', href: 'tel:{phone}' },
+          ]}
           empty="No customers yet. Add the first one, with their credit limit and payment terms."
           rows={rows.map(({ c, outstanding, overdue, orders }) => ({
             id: c.id, name: c.name, meta: [c.code, c.city, `${orders} order${orders === 1 ? '' : 's'}`].filter(Boolean).join(' · '),

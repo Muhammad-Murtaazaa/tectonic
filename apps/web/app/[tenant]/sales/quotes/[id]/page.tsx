@@ -3,6 +3,7 @@ import { QuoteEditor } from '../../_client';
 import { customerOptions, productOptions, salesCtx } from '../../_server';
 import { fmt, fmtDate, lifecycleStep } from '../../_shared';
 import { Head, NotFound, Pill, SignInNotice, StageTracker } from '../../_ui';
+import PrintLinks from '../../../../../components/documents/PrintLinks';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +23,7 @@ export default async function QuotePage({ params }: { params: Promise<{ tenant: 
         title={`Quote ${quote.number}`}
         sub={`${customer?.name || 'Customer'} · revision ${quote.revision || 1} · valid until ${fmtDate(quote.validUntil)}`}>
         <Pill status={quote.status} />
+        <PrintLinks slug={d.slug} type="quote" id={quote.id} />
       </Head>
       <StageTracker step={lifecycleStep('quote', quote.status)} />
       {order ? <div className="sx-ok">Converted to sales order {order.number} ({fmt(order.totalMinor)}).

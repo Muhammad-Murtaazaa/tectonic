@@ -233,3 +233,15 @@ th[data-align="right"] .sortBtn { flex-direction: row-reverse; }
 .tlDel { margin-inline-start: 8px; padding: 2px; border: 0; background: none; color: var(--ink-subtle); cursor: pointer; vertical-align: middle; opacity: 0; transition: opacity .15s ease; }
 .tlItem:hover .tlDel, .tlDel:focus-visible { opacity: 1; }
 .tlDel:hover { color: var(--danger-text); }
+
+/* ---------- row ⋯ menu ---------- */
+.menuCol { width: 44px; padding: 0 6px !important; text-align: center; }
+.rowMenuBtn { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink-subtle); cursor: pointer; opacity: .55; transition: opacity .15s ease, background-color .15s ease, color .15s ease; }
+.table tbody tr:hover .rowMenuBtn, .table tbody tr[data-active] .rowMenuBtn, .rowMenuBtn[aria-expanded="true"], .rowMenuBtn:focus-visible { opacity: 1; }
+.rowMenuBtn:hover, .rowMenuBtn[aria-expanded="true"] { background: var(--surface-strong); color: var(--ink); }
+.rowMenu { position: fixed; z-index: 90; width: 220px; padding: 5px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--surface-raised); box-shadow: var(--shadow-float); animation: popIn .14s cubic-bezier(.2,.8,.2,1); transform-origin: top right; }
+.rowMenuItem { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font: inherit; font-size: 13px; text-align: start; cursor: pointer; }
+.rowMenuItem svg { color: var(--ink-muted); flex: none; }
+.rowMenuItem:hover, .rowMenuItem:focus-visible { background: var(--surface-muted); outline: 0; }
+.rowMenuItem.danger { color: var(--danger-text); } .rowMenuItem.danger svg { color: var(--danger-text); }
+@media print { .menuCol { display: none !important; } }

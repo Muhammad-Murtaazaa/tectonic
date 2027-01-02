@@ -35,7 +35,7 @@ export const MODULE_GROUPS: ModuleGroup[] = [
   { key: 'reports', label: 'Reports', icon: 'chart', blurb: 'Catalogue, ask a question, builder and scheduled reports.',
     items: [it('Catalogue', 'reports'), it('Ask a question', 'reports/ask'), it('Builder', 'reports/builder'), it('Scheduled', 'reports/scheduled')] },
   { key: 'settings', label: 'Settings', icon: 'settings', blurb: 'Company, users and roles, branding, modules and billing.',
-    items: [it('Company', 'settings/company'), it('Users & roles', 'settings/users'), it('Branding', 'settings/branding'), it('Modules', 'settings/modules'), it('Integrations', 'settings/integrations'), it('Audit log', 'settings/audit'), it('Billing', 'settings/billing')] },
+    items: [it('Company', 'settings/company'), it('Users & roles', 'settings/users'), it('Branding', 'settings/branding'), it('Documents', 'settings/documents'), it('Form fields', 'settings/forms'), it('Modules', 'settings/modules'), it('Integrations', 'settings/integrations'), it('Audit log', 'settings/audit'), it('Billing', 'settings/billing')] },
 ];
 
 // Keys other streams may use for the same module.

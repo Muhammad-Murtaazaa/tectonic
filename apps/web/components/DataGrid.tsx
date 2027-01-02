@@ -1,20 +1,25 @@
 'use client';
 import {
-  ArrowDown, ArrowUp, ArrowUpDown, Bookmark, Check, ChevronDown, Columns3, Copy, Download, Rows3, Rows4, Search, Trash2, X,
+  ArrowDown, ArrowUp, ArrowUpDown, Bell, Bookmark, Check, ChevronDown, Columns3, Copy, Download, ExternalLink, FileDown, Link2, Mail, MoreHorizontal, Pencil, Phone, Printer, Rows3, Rows4, Search, SquareArrowOutUpRight, Trash2, X,
 } from 'lucide-react';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { act } from '../lib/api';
 import {
-  applyGrid, display, editText, fillHref, filterOptions, parseEdit, statusTone, toCsv, toTsv,
-  type GridBulk, type GridColumn, type GridFilter, type GridState, type Row,
+  applyGrid, display, editText, fillHref, fillTemplate, filterOptions, parseEdit, statusTone, toCsv, toTsv,
+  type GridBulk, type GridColumn, type GridFilter, type GridState, type Row, type RowAction, type RowActionIcon,
 } from '../lib/grid';
 import { toast } from '../lib/toast';
 import { typingIn } from './Shortcuts';
 import s from './workspace.module.css';
 
-export type { GridBulk, GridColumn, GridFilter } from '../lib/grid';
+export type { GridBulk, GridColumn, GridFilter, RowAction } from '../lib/grid';
+
+const ACTION_ICON: Record<RowActionIcon, typeof Check> = {
+  open: SquareArrowOutUpRight, edit: Pencil, print: Printer, pdf: FileDown, copy: Copy, mail: Mail, phone: Phone, bell: Bell, check: Check, x: X, external: ExternalLink,
+};
 
 interface Props {
   /** Stable list key for saved views, e.g. "sales.customers". */
@@ -30,6 +35,8 @@ interface Props {
   pageSize?: number;
   /** File name stem for CSV export. */
   exportName?: string;
+  /** Per-row ⋯ menu. */
+  rowActions?: RowAction[];
 }
 interface View { id: string; name: string; state: Partial<GridState> }
 
@@ -60,7 +67,7 @@ function Pop({ label, icon, active, children, align = 'start' }: { label: ReactN
 
 const BLANK: GridState = { q: '', filters: {}, sort: null, hidden: [], density: 'comfortable' };
 
-export default function DataGrid({ list, caption, columns, rows, filters = [], bulk = [], searchKeys, defaultSort = null, empty, pageSize = 50, exportName }: Props) {
+export default function DataGrid({ list, caption, columns, rows, filters = [], bulk = [], searchKeys, defaultSort = null, empty, pageSize = 50, exportName, rowActions = [] }: Props) {
   const router = useRouter();
   const initial = useMemo<GridState>(() => ({ ...BLANK, sort: defaultSort, hidden: columns.filter((c) => c.hidden).map((c) => c.key) }), [columns, defaultSort]);
   const [st, setSt] = useState<GridState>(initial);
@@ -88,6 +95,7 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
   const [editing, setEditing] = useState<{ id: string; key: string; value: string; error?: string } | null>(null);
   const [over, setOver] = useState<Record<string, Record<string, unknown>>>({});
   const [flash, setFlash] = useState<string | null>(null);
+  const [menu, setMenu] = useState<{ id: string; x: number; y: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -225,6 +233,55 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
     }
   };
 
+  /* ---- row ⋯ menu ---- */
+  const actionsFor = (r: Row): RowAction[] => {
+    const own = rowActions.filter((a) => !a.only || a.only.values.includes(String(r[a.only.key])))
+      .filter((a) => !a.href || fillHref(a.href, r));
+    const href = fillHref(linkCol?.href, r);
+    const builtin: RowAction[] = href ? [
+      ...(own.some((a) => a.icon === 'open') ? [] : [{ label: 'Open', icon: 'open' as const, href: linkCol!.href! }]),
+      { label: 'Open in new tab', icon: 'external', href: linkCol!.href!, newTab: true },
+      { label: 'Copy link', icon: 'copy' },
+    ] : [];
+    return [...builtin.slice(0, builtin.length - 2), ...own, ...builtin.slice(-2)];
+  };
+  const openMenu = (r: Row, el: HTMLElement) => {
+    const b = el.getBoundingClientRect();
+    setMenu(menu?.id === r.id ? null : { id: r.id, x: Math.min(window.innerWidth - 236, b.right - 220), y: b.bottom + 4 });
+  };
+  const runAction = async (a: RowAction, r: Row) => {
+    setMenu(null);
+    if (a.label === 'Copy link' && !a.href && !a.action) {
+      const href = fillHref(linkCol?.href, r);
+      try { await navigator.clipboard.writeText(new URL(href!, window.location.origin).toString()); toast.success('Link copied'); } catch { toast.error('Clipboard is blocked in this browser'); }
+      return;
+    }
+    if (a.href) {
+      const href = fillHref(a.href, r)!;
+      if (a.newTab || /^(mailto|tel):/.test(href)) window.open(href, a.newTab ? '_blank' : '_self', 'noopener'); else router.push(href);
+      return;
+    }
+    if (a.action) {
+      if (a.confirm && !window.confirm(String(fillTemplate(a.confirm, r)))) return;
+      try {
+        await toast.promise(act(a.action.name, fillTemplate(a.action.input, r)), { loading: `${a.label}…`, success: `${a.label}: done`, error: `${a.label} failed` });
+        router.refresh();
+      } catch { /* toast shows it */ }
+    }
+  };
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: Event) => { if (!(e.target as HTMLElement)?.closest?.('[data-rowmenu]')) setMenu(null); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); setMenu(null); } };
+    document.addEventListener('mousedown', close); document.addEventListener('keydown', key, true);
+    // Move focus into the menu without scrolling the page.
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('[role="menu"][data-rowmenu] button')?.focus({ preventScroll: true }));
+    const onWheel = () => setMenu(null);
+    window.addEventListener('wheel', onWheel, { passive: true });
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', key, true); window.removeEventListener('wheel', onWheel); };
+  }, [menu]);
+  const menuRow = menu ? page.find((r) => r.id === menu.id) : null;
+
   /* ---- keyboard ---- */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -243,6 +300,9 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
       else if (k === 'e' && active >= 0) {
         const c = visibleCols.find((x) => x.edit);
         if (c) { e.preventDefault(); startEdit(page[active]!, c); }
+      } else if ((k === '.' || (k === 'f10' && e.shiftKey)) && active >= 0) {
+        const el = rootRef.current?.querySelector<HTMLElement>(`[data-row="${active}"] [data-rowmenu-btn]`);
+        if (el) { e.preventDefault(); openMenu(page[active]!, el); }
       } else if (k === 'escape') {
         if (sel.size) { setSel(new Set()); e.preventDefault(); }
         else if (active >= 0) setActive(-1);
@@ -367,6 +427,7 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
           {st.density === 'compact' ? <Rows3 size={15} /> : <Rows4 size={15} />}
         </button>
         <button type="button" className={s.tool} onClick={() => exportCsv(out)} title="Export CSV" aria-label="Export CSV"><Download size={15} /></button>
+        <button type="button" className={s.tool} onClick={() => { setLimit(out.length); setTimeout(() => window.print(), 80); }} title="Print this list" aria-label="Print this list"><Printer size={15} /></button>
       </div>
 
       <div className={s.scroll} tabIndex={0} role="region" aria-label={`${caption}, scrollable`}>
@@ -394,6 +455,7 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
                   </th>
                 );
               })}
+              <th scope="col" className={s.menuCol}><span className={s.srOnly}>Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -419,6 +481,12 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
                       {cell(r, c)}
                     </td>
                   ))}
+                  <td className={s.menuCol}>
+                    <button type="button" className={s.rowMenuBtn} data-rowmenu-btn data-rowmenu aria-label={`Actions for ${r[linkCol?.key || columns[0]!.key] ?? 'row'}`}
+                      aria-haspopup="menu" aria-expanded={menu?.id === r.id} onClick={(e) => { e.stopPropagation(); openMenu(r, e.currentTarget); }}>
+                      <MoreHorizontal size={16} />
+                    </button>
+                  </td>
                 </tr>
               );
             })}
@@ -434,6 +502,19 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
         <div className={s.more}><button type="button" className={s.ghostBtn} onClick={() => setLimit((l) => l + pageSize)}>Show {Math.min(pageSize, out.length - limit)} more</button><span className={s.muted}>{limit} of {out.length}</span></div>
       )}
 
+      {menu && menuRow && createPortal(
+        <div className={s.rowMenu} role="menu" data-rowmenu style={{ left: menu.x, top: menu.y }} aria-label="Row actions">
+          {actionsFor(menuRow).map((a, i) => {
+            const Icon = ACTION_ICON[a.icon || (a.href ? 'open' : 'check')] || Link2;
+            return (
+              <button key={`${a.label}-${i}`} type="button" role="menuitem" className={`${s.rowMenuItem} ${a.danger ? s.danger : ''}`} onClick={() => runAction(a, menuRow)}
+>
+                <Icon size={15} /> {a.label}
+              </button>
+            );
+          })}
+        </div>, document.body,
+      )}
       {sel.size > 0 && (
         <div className={s.bulkBar} role="region" aria-label="Bulk actions">
           <strong>{sel.size} selected</strong>

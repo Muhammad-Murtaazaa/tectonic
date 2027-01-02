@@ -33,6 +33,25 @@ export interface GridBulk {
   confirm?: string;
 }
 export type Row = Record<string, any> & { id: string };
+export type RowActionIcon = 'open' | 'edit' | 'print' | 'pdf' | 'copy' | 'mail' | 'phone' | 'bell' | 'check' | 'x' | 'external';
+/** One entry in a row's ⋯ menu. Links and action inputs are templates filled from the row ({id}, {email} …). */
+export interface RowAction {
+  label: string; icon?: RowActionIcon; href?: string; newTab?: boolean;
+  action?: { name: string; input: unknown }; confirm?: string; danger?: boolean;
+  /** Show only when row[key] is one of values. */
+  only?: { key: string; values: string[] };
+}
+/** Fill {field} placeholders in every string of a template value. */
+export function fillTemplate(v: unknown, row: Row): unknown {
+  if (typeof v === 'string') {
+    const whole = /^\{(\w+)\}$/.exec(v);
+    if (whole) return row[whole[1]!];
+    return v.replace(/\{(\w+)\}/g, (_, k) => String(row[k] ?? ''));
+  }
+  if (Array.isArray(v)) return v.map((x) => fillTemplate(x, row));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillTemplate(x, row)]));
+  return v;
+}
 export interface GridState {
   q: string;
   filters: Record<string, string[]>;

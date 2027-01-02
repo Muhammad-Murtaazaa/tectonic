@@ -6,6 +6,7 @@ import {
   type ReactElement, type ReactNode,
 } from 'react';
 import { act } from '../../../lib/api';
+import { useFormRules } from '../../../lib/form-rules';
 import {
   STAGES, blankLine, fmt, fmtDate, fmtShort, invoiceBalance, linePayload, lineTotals, rupees,
   stageLabel, toMinor, today, type LineDraft,
@@ -177,6 +178,7 @@ export function CustomerDrawer({ customer, triggerLabel = 'New customer', primar
   const [open, setOpen] = useState(false);
   const { busy, error, ok, run } = useAct();
   const [f, setF] = useState<any>(null);
+  const r = useFormRules('customer');
   const start = () => {
     setF({ name: customer?.name || '', phone: customer?.phone || '', email: customer?.email || '',
       ntn: customer?.ntn || '', city: customer?.city || '', address: customer?.address || '',
@@ -190,37 +192,42 @@ export function CustomerDrawer({ customer, triggerLabel = 'New customer', primar
       <form className="sx-form" onSubmit={async (e) => {
         e.preventDefault();
         const data = await run('sales.upsertCustomer', {
-          id: customer?.id, name: f.name, phone: f.phone, email: f.email, ntn: f.ntn, city: f.city,
-          address: f.address, creditLimitMinor: toMinor(f.creditLimit),
-          paymentTermsDays: Number(f.paymentTermsDays) || 0, status: f.status,
+          id: customer?.id, name: f.name,
+          ...(r.show('phone') ? { phone: f.phone } : {}), ...(r.show('email') ? { email: f.email } : {}),
+          ...(r.show('ntn') ? { ntn: f.ntn } : {}), ...(r.show('city') ? { city: f.city } : {}),
+          ...(r.show('address') ? { address: f.address } : {}),
+          ...(r.show('creditLimitMinor') ? { creditLimitMinor: toMinor(f.creditLimit) } : {}),
+          ...(r.show('paymentTermsDays') ? { paymentTermsDays: Number(f.paymentTermsDays) || 0 } : {}),
+          ...(r.show('status') ? { status: f.status } : {}),
         }, customer ? 'Customer saved.' : 'Customer created.');
         if (data) setTimeout(() => setOpen(false), 600);
       }}>
         <Feedback error={error} ok={ok} />
-        <Field label="Customer name"><input className="sx-input" required aria-label="Customer name" autoComplete="name" value={f.name}
+        <Field label={r.label('name', 'Customer name')}><input className="sx-input" required aria-label="Customer name" autoComplete="name" value={f.name}
           onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
         <div className="sx-form-row">
-          <Field label="Phone"><input className="sx-input" aria-label="Phone" type="tel" autoComplete="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>
-          <Field label="Email"><input className="sx-input" type="email" aria-label="Email" autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>
+          {r.show('phone') && <Field label={r.label('phone', 'Phone')}><input className="sx-input" aria-label="Phone" type="tel" autoComplete="tel" required={r.required('phone')} value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Field>}
+          {r.show('email') && <Field label={r.label('email', 'Email')}><input className="sx-input" type="email" aria-label="Email" autoComplete="email" required={r.required('email')} value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Field>}
         </div>
         <div className="sx-form-row">
-          <Field label="NTN"><input className="sx-input" aria-label="NTN" value={f.ntn} onChange={(e) => setF({ ...f, ntn: e.target.value })} /></Field>
-          <Field label="City"><input className="sx-input" aria-label="City" autoComplete="address-level2" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /></Field>
+          {r.show('ntn') && <Field label={r.label('ntn', 'NTN')}><input className="sx-input" aria-label="NTN" required={r.required('ntn')} value={f.ntn} onChange={(e) => setF({ ...f, ntn: e.target.value })} /></Field>}
+          {r.show('city') && <Field label={r.label('city', 'City')}><input className="sx-input" aria-label="City" autoComplete="address-level2" required={r.required('city')} value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} /></Field>}
         </div>
-        <Field label="Address"><textarea className="sx-textarea" rows={2} aria-label="Address" autoComplete="street-address" value={f.address}
-          onChange={(e) => setF({ ...f, address: e.target.value })} /></Field>
+        {r.show('address') && <Field label={r.label('address', 'Address')}><textarea className="sx-textarea" rows={2} aria-label="Address" autoComplete="street-address" required={r.required('address')} value={f.address}
+          onChange={(e) => setF({ ...f, address: e.target.value })} /></Field>}
         <div className="sx-form-row">
-          <Field label="Credit limit (PKR, 0 = no limit)"><input className="sx-input" inputMode="decimal" aria-label="Credit limit in PKR, 0 means no limit" value={f.creditLimit}
-            onChange={(e) => setF({ ...f, creditLimit: e.target.value })} /></Field>
-          <Field label="Payment terms (days)"><input className="sx-input" inputMode="numeric" aria-label="Payment terms in days" value={f.paymentTermsDays}
-            onChange={(e) => setF({ ...f, paymentTermsDays: e.target.value })} /></Field>
+          {r.show('creditLimitMinor') && <Field label={r.label('creditLimitMinor', 'Credit limit (PKR, 0 = no limit)')}><input className="sx-input" inputMode="decimal" aria-label="Credit limit in PKR, 0 means no limit" value={f.creditLimit}
+            onChange={(e) => setF({ ...f, creditLimit: e.target.value })} /></Field>}
+          {r.show('paymentTermsDays') && <Field label={r.label('paymentTermsDays', 'Payment terms (days)')}><input className="sx-input" inputMode="numeric" aria-label="Payment terms in days" value={f.paymentTermsDays}
+            onChange={(e) => setF({ ...f, paymentTermsDays: e.target.value })} /></Field>}
         </div>
-        <Field label="Status"><select className="sx-select" aria-label="Status" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}>
-          <option value="active">Active</option><option value="inactive">Inactive</option></select></Field>
+        {r.show('status') && <Field label={r.label('status', 'Status')}><select className="sx-select" aria-label="Status" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}>
+          <option value="active">Active</option><option value="inactive">Inactive</option></select></Field>}
         <div className="sx-actions">
           <button className="sx-btn primary" disabled={busy}>{customer ? 'Save customer' : 'Create customer'}</button>
           <button type="button" className="sx-btn" onClick={() => setOpen(false)}>Cancel</button>
         </div>
+        <a className="tx-customize-form" href={`/${(typeof window !== 'undefined' ? window.location.pathname : '/').split('/')[1]}/settings/forms?form=customer`}>Customize this form</a>
       </form>
     </Drawer>
   );

@@ -30,11 +30,16 @@ export default async function SuppliersPage({ params }: { params: Promise<{ tena
           ]}
           filters={[{ key: 'status', label: 'Status' }, { key: 'category', label: 'Category' }, { key: 'city', label: 'City' }]}
           defaultSort={{ key: 'payableMinor', dir: 'desc' }}
+          rowActions={[
+            { label: 'Purchase orders', icon: 'open', href: `/${slug}/purchasing/orders?f.supplier={name}` },
+            { label: 'Email', icon: 'mail', href: 'mailto:{email}' },
+            { label: 'Call', icon: 'phone', href: 'tel:{phone}' },
+          ]}
           rows={d.suppliers.map((s: any) => {
             const bills = d.supplierBills.filter((b: any) => b.supplierId === s.id);
             return {
               id: s.id, name: s.name, meta: [s.code, s.city, s.ntn ? `NTN ${s.ntn}` : null, s.phone].filter(Boolean).join(' · '),
-              phone: s.phone ?? null, category: s.category ?? null, city: s.city ?? null, paymentTermsDays: s.paymentTermsDays ?? 30,
+              phone: s.phone ?? null, email: s.email ?? null, category: s.category ?? null, city: s.city ?? null, paymentTermsDays: s.paymentTermsDays ?? 30,
               orders: d.purchaseOrders.filter((p: any) => p.supplierId === s.id).length,
               billedMinor: bills.filter((b: any) => String(b.billDate).startsWith(String(year))).reduce((a: number, b: any) => a + b.totalMinor, 0),
               payableMinor: bills.reduce((a: number, b: any) => a + Math.max(0, b.totalMinor - (b.paidMinor ?? 0)), 0),
