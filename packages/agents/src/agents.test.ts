@@ -174,6 +174,15 @@ describe('assistant agent', () => {
     expect(auditRow.actorType).toBe('agent');
     expect(auditRow.approvedBy).toBe(owner.userId);
   });
+  it('a reminder for a named customer targets that customer, not just the most overdue', () => {
+    const { store, t } = seedStore();
+    const owner = ctxFor(t, 'owner');
+    expect(assistantChat(store, owner, 'Remind the slowest customer').actionCards[0].payload.customerName).toBe('Al-Noor Traders');
+    const card = assistantChat(store, owner, 'Remind City Fabrics about their payment').actionCards[0];
+    expect(card.payload.customerName).toBe('City Fabrics');
+    expect(card.payload.invoiceNumber).toBe('INV-2026-0003');
+  });
+
   it('reminder and task cards approve into queued notification / open task', async () => {
     const { store, t } = seedStore();
     const owner = ctxFor(t, 'owner');

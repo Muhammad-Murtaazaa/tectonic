@@ -459,8 +459,13 @@ export function assistantChat(store: any, ctx: Ctx, messageRaw: string, _opts: a
         low.citations, [card], ['low_stock', 'propose_action']);
     }
     if (/\b(remind|reminder|yaad dilao)\b/.test(r)) {
-      const slow = slowestPayingCustomers(store, ctx, 5);
-      const top = slow.rows.find((x: any) => x.overdueInvoices.length);
+      const slow = slowestPayingCustomers(store, ctx, 50);
+      // A customer named in the message wins ("remind Sialkot Stitch…"); otherwise the most overdue one.
+      const words = (n: string) => n.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !['and', 'the', 'co', 'ltd', 'pvt', 'traders', 'company'].includes(w));
+      const named = slow.rows.filter((x: any) => x.overdueInvoices.length && x.customer?.name)
+        .map((x: any) => ({ x, hits: words(x.customer.name).filter((w: string) => r.includes(w)).length }))
+        .filter((m: any) => m.hits > 0).sort((a: any, b: any) => b.hits - a.hits)[0]?.x;
+      const top = named || slow.rows.find((x: any) => x.overdueInvoices.length);
       const inv = top?.overdueInvoices[0];
       const card = inv ? proposeAction(store, ctx, 'draft_invoice_reminder', {
         customerId: top?.customer?.id, customerName: top?.customer?.name,
@@ -468,7 +473,9 @@ export function assistantChat(store: any, ctx: Ctx, messageRaw: string, _opts: a
         summary: `Remind ${top.customer?.name || 'the customer'} about ${inv.number} (${fmtPKR(balanceOf(inv))}, ${daysOverdue(inv)} days overdue).`,
       }) : null;
       return reply(inv
-        ? `I checked ${slow.checked} invoices. The most overdue is ${inv.number} for ${top.customer?.name || 'a customer'} at ${fmtPKR(balanceOf(inv))}. I drafted a reminder card — approve it and I will queue it, I have not sent anything yet.`
+        ? named
+          ? `I checked ${slow.checked} invoices. ${top.customer?.name} has ${inv.number} open at ${fmtPKR(balanceOf(inv))}, ${daysOverdue(inv)} days overdue. I drafted a reminder card — approve it and I will queue it, I have not sent anything yet.`
+          : `I checked ${slow.checked} invoices. The most overdue is ${inv.number} for ${top.customer?.name || 'a customer'} at ${fmtPKR(balanceOf(inv))}. I drafted a reminder card — approve it and I will queue it, I have not sent anything yet.`
         : `I checked ${slow.checked} invoices and found none overdue, so there is nobody to remind right now.`,
         (inv ? [{ entity: 'invoice', id: inv.id, label: inv.number || inv.id, number: inv.number }] : slow.citations), inv ? [card] : [], inv ? ['list_overdue', 'propose_action'] : ['list_overdue']);
     }

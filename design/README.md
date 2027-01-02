@@ -27,5 +27,6 @@ Blobby is a lime keycap with a pixel face. He is built in code (`packages/ui/src
 - **Tricks (17):** call `ref.current.trick(name)`. The app uses `backflip` when the owner approves an agent action, `no` when they reject it, and `dance` when onboarding finishes building.
 - **Colours:** the `--blobby-*` tokens, the same in both themes. The speech bubble uses `--inverse`.
 - **Motion:** tap, drag to spin in 3D, 5 fast taps to twirl. With reduced motion on, tricks and body motion stop; faces still change.
+- **Agent panel (Ctrl/⌘J, `apps/web/components/AgentDock.tsx`):** Blobby is the agent. He shows a live status line and thinks in visible steps. Answers come back as a headline plus clickable record rows, or one big number. Drafted actions are cards you approve in place (a draft PO lists its lines). Each answer offers follow-up questions and a link to the right page. There is a one-tap **Today's briefing** (money to collect, stock, cash), a wide mode, and voice input where the browser supports it. Reply parsing lives in `apps/web/lib/agent-reply.ts` and is tested.
 - **Playground:** `/dev/blobby`.
 

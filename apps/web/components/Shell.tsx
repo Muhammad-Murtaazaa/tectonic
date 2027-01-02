@@ -5,9 +5,10 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent as R
 import {
   BarChart3, Bell, Building2, Calculator, Check, ChevronDown, ChevronLeft, ChevronRight,
   Factory, Headset, KanbanSquare, LoaderCircle, LogOut, Menu, Moon, Package,
-  PanelLeftOpen, Search, Send, Settings, ShoppingCart, Sparkles, Sun,
+  PanelLeftOpen, Search, Settings, ShoppingCart, Sparkles, Sun,
   TrendingUp, Truck, Users, Workflow, X, Languages } from 'lucide-react';
-import { Blobby, type BlobbyHandle, type BlobbyMood } from '@tectonic/ui';
+import { Blobby } from '@tectonic/ui';
+import AgentDock from './AgentDock';
 import { act, postJson } from '../lib/api';
 import LocaleToggle from './LocaleToggle';
 export { applyLocale } from '../lib/i18n';
@@ -39,8 +40,6 @@ export interface ShellProps {
   children: ReactNode;
 }
 
-interface ActionCard { id: string; title: string; text?: string; status: string; busy?: boolean; busyAction?: 'approve' | 'reject'; error?: string }
-interface ChatMsg { from: 'agent' | 'user'; text: string; steps?: string[]; cards?: ActionCard[] }
 interface PaletteHit { title: string; sub?: string; href?: string; kind: string; ask?: string }
 
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || '?';
@@ -645,166 +644,4 @@ function Palette({ slug, groups, modKey, onClose, onAsk }: {
 }
 
 /* ---------------- ⌘J agent dock ---------------- */
-function AgentDock({ slug, path, canAct, initialAsk, modKey, onClose }: { slug: string; path: string; canAct: boolean; initialAsk?: string; modKey: string; onClose: () => void }) {
-  const [msgs, setMsgs] = useState<ChatMsg[]>([{
-    from: 'agent',
-    text: 'I am here on every screen. Ask me about your numbers, or tell me what to draft. I propose anything that moves money or stock, and you approve it.',
-  }]);
-  const [draft, setDraft] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [mood, setMood] = useState<BlobbyMood>('idle');
-  const blobby = useRef<BlobbyHandle>(null);
-  const moodTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const showMood = (m: BlobbyMood, ms = 3000) => {
-    setMood(m); clearTimeout(moodTimer.current);
-    moodTimer.current = setTimeout(() => setMood('idle'), ms);
-  };
-  useEffect(() => () => clearTimeout(moodTimer.current), []);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const composerRef = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => { composerRef.current?.focus(); const t = setTimeout(() => blobby.current?.trick('boing'), 250); return () => clearTimeout(t); }, []);
-  const conversationId = useRef<string | undefined>(undefined);
-
-  useEffect(() => { bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight }); }, [msgs, busy]);
-  const askedRef = useRef(false);
-  useEffect(() => {
-    if (initialAsk && !askedRef.current) { askedRef.current = true; void send(initialAsk); }
-  }); // once, on mount: the palette hands its query over as a prop
-
-  // Surface anything already waiting for approval.
-  useEffect(() => {
-    if (!canAct) return; // view-only roles cannot approve; do not surface cards
-    let live = true;
-    act('agent.pendingActions', {}).then((d: any) => {
-      const rows: any[] = Array.isArray(d) ? d : d?.actionCards ?? d?.cards ?? [];
-      if (live && rows.length) setMsgs((m) => [...m, {
-        from: 'agent', text: `I have ${rows.length} action${rows.length === 1 ? '' : 's'} waiting for your approval.`,
-        cards: rows.map(normaliseCard),
-      }]);
-    }).catch(() => { /* not live yet */ });
-    return () => { live = false; };
-  }, [canAct]);
-
-  async function send(text: string) {
-    const message = text.trim();
-    if (!message || busy) return;
-    setDraft('');
-    setMsgs((m) => [...m, { from: 'user', text: message }]);
-    setBusy(true);
-    try {
-      const d: any = await postJson('/api/agent/chat', {
-        message, conversationId: conversationId.current,
-        pageContext: path, context: { tenant: slug, path },
-      });
-      if (d?.conversationId) conversationId.current = d.conversationId;
-      const cards: any[] = d?.actionCards ?? d?.cards ?? d?.actions ?? [];
-      setMsgs((m) => [...m, {
-        from: 'agent',
-        text: d?.text ?? d?.message ?? d?.reply ?? d?.content ?? 'I have finished.',
-        steps: (d?.steps ?? []).map((x: any) => (typeof x === 'string' ? x : x.label ?? x.detail)?.replace(/_/g, ' ')).filter(Boolean),
-        cards: cards.length ? cards.map(normaliseCard) : undefined,
-      }]);
-      showMood(cards.length ? 'talking' : 'happy');
-    } catch (e: any) {
-      showMood('sad', 4000);
-      setMsgs((m) => [...m, {
-        from: 'agent',
-        text: `I could not reach the agent service just now (${e?.message ?? 'request failed'}). Your message is not lost. Try again in a moment.`,
-      }]);
-    }
-    setBusy(false);
-  }
-
-  async function decide(mi: number, card: ActionCard, approve: boolean) {
-    const patch = (p: Partial<ActionCard>) => setMsgs((m) => m.map((msg, i) => i !== mi ? msg : {
-      ...msg, cards: msg.cards?.map((c) => c.id === card.id ? { ...c, ...p } : c),
-    }));
-    patch({ busy: true, busyAction: approve ? 'approve' : 'reject', error: undefined });
-    try {
-      await act(approve ? 'agent.approveAction' : 'agent.rejectAction', { id: card.id, actionCardId: card.id });
-      patch({ busy: false, busyAction: undefined, status: approve ? 'approved' : 'rejected' });
-      if (approve) blobby.current?.trick('backflip'); else blobby.current?.trick('no');
-    } catch (e: any) {
-      patch({ busy: false, busyAction: undefined, error: e?.message ?? 'That did not go through. Try again.' });
-      showMood('sad', 4000);
-    }
-  }
-
-  return (
-    <aside className={s.dock} aria-label="Tectonic Agent">
-      <div className={s.dockHead}>
-        <Blobby ref={blobby} size={36} mood={busy ? 'working' : mood} label="Tectonic Agent" sleepAfterMs={null} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h2 style={{ fontWeight: 600, fontSize: 14, margin: 0 }}>Tectonic Agent</h2>
-          <div title={path} style={{ color: 'var(--ink-muted)', fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Viewing {path}</div>
-        </div>
-        <kbd className={s.kbd} aria-hidden>{modKey}J</kbd>
-        <button type="button" className={`${s.iconBtn} ${s.ghost}`} onClick={onClose} aria-label="Close agent panel">
-          <X size={18} strokeWidth={1.5} />
-        </button>
-      </div>
-      <div className={s.dockBody} ref={bodyRef} role="log" aria-live="polite" aria-label="Conversation with Tectonic Agent">
-        {msgs.map((m, mi) => (
-          <div key={mi} className={`${s.msg} ${m.from === 'agent' ? s.agent : s.user}`}>
-            {m.text}
-            {m.steps && m.steps.length > 0 && (
-              <div className={s.steps}>{m.steps.map((st, i) => <span key={i}>· {st}</span>)}</div>
-            )}
-            {m.cards?.map((c) => (
-              <div key={c.id} className={s.card} aria-busy={!!c.busy}>
-                <div className={s.cardTitle}>{c.title}</div>
-                {c.text && <div className={s.cardText}>{c.text}</div>}
-                {c.status === 'pending' ? (
-                  <div className={s.cardBtns}>
-                    <button type="button" className={`${s.btn} ${s.primary}`} disabled={c.busy} onClick={() => decide(mi, c, true)}>
-                      {c.busy && c.busyAction === 'approve' ? <LoaderCircle size={14} className={s.spin} aria-hidden /> : <Check size={14} strokeWidth={1.5} />} Approve
-                    </button>
-                    <button type="button" className={s.btn} disabled={c.busy} onClick={() => decide(mi, c, false)}>
-                      {c.busy && c.busyAction === 'reject' && <LoaderCircle size={14} className={s.spin} aria-hidden />} Reject
-                    </button>
-                  </div>
-                ) : (
-                  <div className={s.cardText} style={{ marginTop: 8, fontWeight: 600 }}>
-                    {c.status === 'approved' ? 'Approved.' : c.status === 'rejected' || c.status === 'dismissed' ? 'Rejected. Nothing changed.' : `${humanise(c.status)}.`}
-                  </div>
-                )}
-                {c.error && <div className={s.err} role="alert" style={{ marginTop: 8 }}>{c.error}</div>}
-              </div>
-            ))}
-          </div>
-        ))}
-        {busy && <div className={`${s.msg} ${s.agent}`} role="status"><LoaderCircle size={16} className={s.spin} aria-hidden /> Working on it…</div>}
-        {msgs.length <= 1 && !busy && (
-          <div className={s.chips}>
-            {['What needs my attention today?', 'Which invoices are overdue?', 'What stock is running low?'].map((q) => (
-              <button key={q} type="button" className={s.chip} onClick={() => send(q)}>{q}</button>
-            ))}
-          </div>
-        )}
-      </div>
-      <form className={s.composer} onSubmit={(e) => { e.preventDefault(); void send(draft); }}>
-        <textarea ref={composerRef} value={draft} onChange={(e) => setDraft(e.target.value)} rows={1}
-          placeholder="Ask in English, Urdu or Roman Urdu…" aria-label="Message Tectonic Agent"
-          aria-describedby="dock-composer-hint" title="Enter to send · Shift+Enter for a new line"
-          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(draft); } }} />
-        <button type="submit" className={`${s.iconBtn} ${s.lime}`} disabled={busy || !draft.trim()}
-          aria-label="Send message" style={{ width: 44, height: 44 }}>
-          <Send size={18} strokeWidth={1.5} />
-        </button>
-        <span id="dock-composer-hint" className={s.srOnly}>Enter to send. Shift and Enter for a new line.</span>
-      </form>
-    </aside>
-  );
-}
-
-function normaliseCard(c: any): ActionCard {
-  const title = c.title ?? c.label ?? c.action ?? 'Proposed action';
-  const text = c.description ?? c.text ?? c.detail ?? c.summary;
-  return {
-    id: String(c.id ?? c.actionCardId ?? Math.random()),
-    title,
-    text: text && text !== title ? text : undefined,
-    status: String(c.status ?? 'pending').toLowerCase(),
-  };
-}
 
