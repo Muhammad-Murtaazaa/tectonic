@@ -13,3 +13,9 @@ td .mono,td.mono,td:first-child>a,td:first-child>button{white-space:nowrap}
 ::selection{background:var(--lime);color:var(--on-lime)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.no-print{display:none!important}body{background:#fff;color:#000}}
+/* Tactile press + smooth hover on every module's buttons and table rows. */
+:where(.sx-btn,.inv-btn,.pur-btn,.fin-btn,.rpt-btn,.tt-btn){transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease}
+:where(.sx-btn,.inv-btn,.pur-btn,.fin-btn,.rpt-btn,.tt-btn):active:not(:disabled){transform:translateY(1px) scale(.985)}
+:where(.sx-table,.inv-table,.fin-table,.rpt-table) tbody tr{transition:background-color .12s ease}
+:where(.sx-card,.inv-panel,.fin-card,.sx-kpi,.inv-kpi){transition:border-color .2s ease,box-shadow .2s ease}
+@media (prefers-reduced-motion:reduce){:where(.sx-btn,.inv-btn,.pur-btn,.fin-btn,.rpt-btn,.tt-btn):active{transform:none}}

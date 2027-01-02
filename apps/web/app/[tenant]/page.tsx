@@ -129,7 +129,7 @@ export default async function WorkspaceHome({ params }: { params: Promise<{ tena
               [showCards + showChanges, 'Pending approvals'],
             ].map(([n, label]) => (
               <span key={label as string}>
-                <span className="tt-num" style={{ fontSize: 28, fontWeight: 500, letterSpacing: '-0.02em' }}>{n}</span>{' '}
+                <span className="tt-num" data-countup style={{ fontSize: 28, fontWeight: 500, letterSpacing: '-0.02em' }}>{n}</span>{' '}
                 <span style={{ color: 'var(--ink-muted)', fontSize: 13 }}>{label}</span>
               </span>
             ))}

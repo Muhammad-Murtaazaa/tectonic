@@ -6,10 +6,13 @@ import {
   BarChart3, Bell, Building2, Calculator, Check, ChevronDown, ChevronLeft, ChevronRight,
   Factory, Headset, KanbanSquare, LoaderCircle, LogOut, Menu, Moon, Package,
   PanelLeftOpen, Search, Settings, ShoppingCart, Sparkles, Sun,
-  TrendingUp, Truck, Users, Workflow, X, Languages } from 'lucide-react';
+  TrendingUp, Truck, Users, Workflow, X, Languages, Home, Inbox, Keyboard } from 'lucide-react';
 import { Blobby, BlobbyIcon } from '@tectonic/ui';
 import AgentDock from './AgentDock';
 import BlobbyAgent, { AGENT_MODE_EVENT } from './BlobbyAgent';
+import Motion from './Motion';
+import Shortcuts, { SHORTCUTS_EVENT } from './Shortcuts';
+import Toaster from './Toaster';
 import { act, postJson } from '../lib/api';
 import LocaleToggle from './LocaleToggle';
 export { applyLocale } from '../lib/i18n';
@@ -67,6 +70,7 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [menu, setMenu] = useState<'user' | 'notif' | null>(null);
   const [notifs, setNotifs] = useState<ShellNotification[]>(notifProp ?? []);
+  const [pending, setPending] = useState(0);
   const [initialAsk, setInitialAsk] = useState('');
   const [unreadOverride, setUnreadOverride] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -207,6 +211,13 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   };
 
+  // Approvals badge: refreshed on every navigation (the inbox is a cheap read).
+  useEffect(() => {
+    let live = true;
+    act<{ total: number }>('approvals.inbox', { slug }).then((d) => { if (live) setPending(d?.total ?? 0); }).catch(() => {});
+    return () => { live = false; };
+  }, [pathname, slug]);
+
   // Notifications: server-passed list wins; otherwise ask the action registry.
   useEffect(() => {
     if (notifProp) { setNotifs(notifProp); return; }
@@ -232,7 +243,12 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
     if (!rest) return 'Workspace';
     const item = activeGroup?.items.filter((i) => rest === i.path || rest.startsWith(`${i.path}/`))
       .sort((a, b) => b.path.length - a.path.length)[0];
-    if (item && rest !== item.path) return `${item.label} / ${humanise(rest.slice(item.path.length + 1).split('/')[0] ?? '')}`;
+    if (item && rest !== item.path) {
+      const seg = rest.slice(item.path.length + 1).split('/')[0] ?? '';
+      // Record ids (uuids, long hex) read as "Details", not as a string of digits.
+      const leaf = /^[0-9a-f-]{16,}$/i.test(seg) ? 'Details' : humanise(seg);
+      return `${item.label} / ${leaf}`;
+    }
     return item?.label ?? humanise(rest.split('/').pop() ?? rest);
   })();
 
@@ -279,6 +295,27 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
           <span className={s.grow}>Ask Tectonic</span>
           <kbd className={s.kbd} aria-hidden>{modKey}J</kbd>
         </button>
+      )}
+      {railView ? (
+        <>
+          <Link href={`/${slug}`} className={`${s.railBtn} ${rest === '' ? s.active : ''}`} aria-label="Home" title="Home  G H"
+            aria-current={rest === '' ? 'page' : undefined}><Home size={19} strokeWidth={1.5} /></Link>
+          <Link href={`/${slug}/approvals`} className={`${s.railBtn} ${rest === 'approvals' ? s.active : ''}`}
+            aria-label={`Approvals${pending ? `, ${pending} waiting` : ''}`} title="Approvals  G A"
+            aria-current={rest === 'approvals' ? 'page' : undefined}>
+            <Inbox size={19} strokeWidth={1.5} />{pending > 0 && <span className={s.badge} aria-hidden>{pending > 99 ? '99+' : pending}</span>}
+          </Link>
+        </>
+      ) : (
+        <div className={s.quick}>
+          <Link href={`/${slug}`} className={`${s.groupHead} ${rest === '' ? s.quickOn : ''}`} aria-current={rest === '' ? 'page' : undefined}>
+            <Home size={18} strokeWidth={1.5} /><span className={s.grow}>Home</span>
+          </Link>
+          <Link href={`/${slug}/approvals`} className={`${s.groupHead} ${rest === 'approvals' ? s.quickOn : ''}`} aria-current={rest === 'approvals' ? 'page' : undefined}>
+            <Inbox size={18} strokeWidth={1.5} /><span className={s.grow}>Approvals</span>
+            {pending > 0 && <span className={s.quickCount} aria-label={`${pending} waiting`}>{pending > 99 ? '99+' : pending}</span>}
+          </Link>
+        </div>
       )}
       {!railView && <span className={s.navLabel}>Modules</span>}
       {groups.map((g) => <Group key={g.key} g={g} slug={slug} rest={rest} rail={railView}
@@ -375,12 +412,32 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
                     <strong>Notifications</strong>
                     {unread > 0 && <button type="button" className={s.btn} style={{ height: 30 }} onClick={markAllRead}>Mark all read</button>}
                   </div>
+                  {pending > 0 && (
+                    <Link href={`/${slug}/approvals`} className={s.notifApprovals} onClick={() => setMenu(null)}>
+                      <Inbox size={16} strokeWidth={1.5} />
+                      <span className={s.grow}><strong>{pending} waiting for approval</strong><span>Agent drafts, purchase orders and journals</span></span>
+                      <ChevronRight size={14} strokeWidth={1.5} className={s.dirIcon} />
+                    </Link>
+                  )}
                   {notifs.length === 0 && <p style={{ padding: '8px 10px', color: 'var(--ink-muted)', margin: 0 }}>Nothing new. Approvals, low stock and overdue invoices will appear here.</p>}
-                  {notifs.slice(0, 12).map((n) => (
-                    <div key={n.id} className={s.notifItem}>
-                      {safeHref(slug, n.href)
-                        ? <Link className={s.notifLink} href={safeHref(slug, n.href)!} onClick={() => setMenu(null)}><strong>{n.title}</strong>{n.body && <div style={{ color: 'var(--ink-muted)', fontSize: 13 }}>{n.body}</div>}</Link>
-                        : <><strong>{n.title}</strong>{n.body && <div style={{ color: 'var(--ink-muted)', fontSize: 13 }}>{n.body}</div>}</>}
+                  {groupNotifs(notifs.slice(0, 15)).map(([label, items]) => (
+                    <div key={label}>
+                      <div className={s.notifGroup}>{label}</div>
+                      {items.map((n) => {
+                        const inner = <>
+                          {!n.read && <span className={s.unreadDot} aria-label="Unread" />}
+                          <strong>{n.title}</strong>
+                          {n.body && <div style={{ color: 'var(--ink-muted)', fontSize: 13 }}>{n.body}</div>}
+                          {n.createdAt && <div className={s.notifTime}>{relTime(n.createdAt)}</div>}
+                        </>;
+                        return (
+                          <div key={n.id} className={`${s.notifItem} ${n.read ? '' : s.notifUnread}`}>
+                            {safeHref(slug, n.href)
+                              ? <Link className={s.notifLink} href={safeHref(slug, n.href)!} onClick={() => setMenu(null)}>{inner}</Link>
+                              : inner}
+                          </div>
+                        );
+                      })}
                     </div>
                   ))}
                 </div>
@@ -424,6 +481,7 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
                     onClick={() => { setLocaleNow(locale === 'ur' ? 'en' : 'ur'); window.location.reload(); }}>
                     <Languages size={16} strokeWidth={1.5} /> {locale === 'ur' ? 'English' : 'اردو'}
                   </button>
+                  <button type="button" role="menuitem" className={s.menuItem} onClick={() => { setMenu(null); window.dispatchEvent(new Event(SHORTCUTS_EVENT)); }}><Keyboard size={16} strokeWidth={1.5} /> Keyboard shortcuts <kbd className={s.kbd} aria-hidden style={{ marginInlineStart: 'auto' }}>?</kbd></button>
                   <button type="button" role="menuitem" className={s.menuItem} onClick={signOut}><LogOut size={16} strokeWidth={1.5} /> Sign out</button>
                 </div>
               )}
@@ -443,6 +501,9 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
         </button>
       )}
       <BlobbyAgent slug={slug} canAct={canAct} />
+      <Shortcuts slug={slug} modules={groups.map((g) => g.key)} />
+      <Toaster />
+      <Motion />
       {dockOpen && <AgentDock slug={slug} path={pathname} canAct={canAct} initialAsk={initialAsk} modKey={modKey} onClose={() => closeDock()} />}
     </div>
   );
@@ -526,6 +587,9 @@ function Palette({ slug, groups, modKey, onClose, onAsk }: {
     return groups.flatMap((g) => [
       { title: groupLabel(g), sub: g.blurb, href: `/${slug}/${g.items[0]?.path ?? g.key}`, kind: 'Module' },
       ...g.items.map((i) => ({ title: `${groupLabel(g)} / ${i.label}`, href: `/${slug}/${i.path}`, kind: 'Screen' })),
+    ]).concat([
+      { title: 'Approvals', sub: 'Everything waiting on a person', href: `/${slug}/approvals`, kind: 'Screen' },
+      { title: 'Home', sub: 'Dashboard', href: `/${slug}`, kind: 'Screen' },
     ]).filter((h) => (seen.has(h.href) ? false : (seen.add(h.href), true)));
   }, [groups, slug]);
 
@@ -651,3 +715,24 @@ function Palette({ slug, groups, modKey, onClose, onAsk }: {
 
 /* ---------------- ⌘J agent dock ---------------- */
 
+
+function relTime(iso: string): string {
+  const d = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (!Number.isFinite(d)) return '';
+  if (d < 60) return 'just now';
+  if (d < 3600) return `${Math.floor(d / 60)} min ago`;
+  if (d < 86400) return `${Math.floor(d / 3600)} h ago`;
+  return new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+}
+/** Today / Yesterday / Earlier, keeping the list's order inside each group. */
+function groupNotifs(ns: ShellNotification[]): [string, ShellNotification[]][] {
+  const day = (iso?: string) => (iso ? new Date(iso).toDateString() : '');
+  const today = new Date().toDateString();
+  const yest = new Date(Date.now() - 86400000).toDateString();
+  const out: Record<string, ShellNotification[]> = {};
+  for (const n of ns) {
+    const k = day(n.createdAt) === today ? 'Today' : day(n.createdAt) === yest ? 'Yesterday' : 'Earlier';
+    (out[k] ||= []).push(n);
+  }
+  return (['Today', 'Yesterday', 'Earlier'] as const).filter((k) => out[k]).map((k) => [k, out[k]!]);
+}
