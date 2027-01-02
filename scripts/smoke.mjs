@@ -494,8 +494,10 @@ export function buildRoutes(cfg) {
     pub('sign-up', '/sign-up'),
     pub('verify', '/verify'),
     // Onboarding steps
-    ...['welcome', 'business-type', 'questions', 'modules', 'describe', 'follow-up', 'building', 'branding']
+    ...['welcome', 'business-type', 'questions', 'modules', 'describe', 'follow-up', 'branding']
       .map((s) => R(`onboarding ${s}`, `/onboarding/${s}`)),
+    // Opened cold there is nothing to build, so the step sends you back to pick a business type.
+    R('onboarding building', '/onboarding/building', { expect: /^\/onboarding\/(building|business-type)$/ }),
     // Dev harness
     R('dev ui', '/dev/ui'),
     R('dev screens index', '/dev/screens'),

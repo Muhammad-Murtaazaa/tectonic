@@ -120,7 +120,7 @@
 /* --- C15 visual/a11y additions --- */
 .skipLink{position:fixed;top:12px;inset-inline-start:12px;z-index:100;padding:10px 16px;border-radius:9999px;background:var(--inverse);color:var(--on-inverse);font-size:14px;font-weight:600;transform:translateY(-300%);transition:transform .15s ease}
 .skipLink:focus-visible{transform:none}
-.srOnly{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.srOnly{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .previewPill{flex:0 0 auto;padding:1px 7px;border-radius:9999px;background:var(--surface-strong);color:var(--ink-muted);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.02em}
 .railPreview{position:absolute;top:7px;inset-inline-end:7px;width:7px;height:7px;border-radius:9999px;background:var(--ink-muted);border:1px solid var(--surface)}
 .scrimBtn{padding:0;border:none;cursor:pointer;z-index:35;justify-content:flex-start}
@@ -147,8 +147,64 @@
   .paletteFoot{display:none}
   .scrim{padding:16px}
 }
+.agentBtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 6px;border-radius:9999px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--ink);font-size:13px;font-weight:600;letter-spacing:-.005em;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.agentBtn:hover{background:var(--lime-tint);border-color:color-mix(in srgb,var(--lime) 40%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 8%,transparent),0 0 18px -4px color-mix(in srgb,var(--lime) 45%,transparent)}
+.agentBtn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+@media (max-width:640px){.agentBtn span{display:none}.agentBtn{padding:0 7px}}
+.narrowOnly{display:none}
+.agentFab{display:none}
+@media (max-width:640px){
+  .searchBtn .kbd{display:none}
+}
 @media (max-width:520px){
+  .wideOnly{display:none}
+  .narrowOnly{display:flex}
+  /* the agent becomes a floating Blobby, bottom corner, above the content */
+  .agentFab{display:grid;place-items:center;position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:64px;height:64px;border-radius:9999px;border:1px solid var(--line);background:var(--surface-raised);box-shadow:var(--shadow-float);padding:0}
+  .agentFab:active{transform:scale(.96)}
   .sparkBtn{display:none}
   .crumb .mod,.crumb .sep{display:none}
   .topbar{gap:8px;padding-inline:12px}
 }
+
+/* quick links above the module groups */
+.quick{display:flex;flex-direction:column;gap:2px;margin:6px 0 4px}
+.quick .groupHead{text-decoration:none}
+.quickOn{background:var(--inverse)!important;color:var(--on-inverse)!important;font-weight:600}
+.quickCount{min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:var(--lime);color:var(--on-lime);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+/* page enter: every navigation eases the content in */
+.content>*{animation:pageIn .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.content>*{animation:none}}
+
+/* notification centre */
+.menuWide{width:min(380px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto}
+.notifApprovals{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:10px;border-radius:10px;background:var(--lime-tint);color:var(--ink);text-decoration:none}
+.notifApprovals:hover{background:var(--lime-soft)}
+.notifApprovals span span{display:block;font-size:12px;color:var(--ink-muted)}
+.notifGroup{padding:8px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-subtle)}
+.notifItem{position:relative}
+.notifUnread{padding-inline-start:22px}
+.unreadDot{position:absolute;top:15px;inset-inline-start:9px;width:7px;height:7px;border-radius:50%;background:var(--lime-text)}
+.notifTime{font-size:11px;color:var(--ink-subtle);margin-top:2px}
+@media (max-width:640px){.menuWide{position:fixed;inset-inline:8px;top:64px;width:auto}}
+/* Keep the top bar on one line on desktop: the search gives way first. */
+@media (min-width:1024px){.topbar{flex-wrap:nowrap}.topRight{flex-wrap:nowrap;flex:none}.searchBtn{min-width:180px;flex:1 1 180px}.crumb{flex:0 1 auto;overflow:hidden}.crumb>*{overflow:hidden;text-overflow:ellipsis}}
+
+/* pin this page + pinned list */
+.pinBtn{display:inline-grid;place-items:center;width:26px;height:26px;margin-inline-start:2px;border:0;border-radius:8px;background:none;color:var(--ink-subtle);cursor:pointer;flex:none;transition:color .15s ease,background-color .15s ease,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.pinBtn:hover{background:var(--surface-strong);color:var(--ink)}
+.pinOn{color:var(--lime-text)}
+.pinOn svg{fill:currentColor}
+.pinBtn:active{transform:scale(.85)}
+.pinLink{font-weight:400;font-size:13.5px;text-decoration:none}
+.pinStar{color:var(--lime-text);fill:color-mix(in srgb,var(--lime) 35%,transparent)}
+.paletteAction{color:var(--lime-text)}
+
+/* auto-hide sidebar: a rail that slides open over the page on hover or focus */
+.side.peek{position:fixed;inset-block:0;inset-inline-start:0;width:248px;flex-basis:248px;align-items:stretch;padding:16px 12px;box-shadow:24px 0 60px -20px rgb(0 0 0 / .6);z-index:60;animation:peekIn .22s cubic-bezier(.2,.8,.2,1)}
+.side.peek+*{margin-inline-start:var(--rail-width)}
+@keyframes peekIn{from{width:var(--rail-width)}}
+@media (prefers-reduced-motion:reduce){.side.peek{animation:none}}
+
+@media print{.side,.topbar,.agentFab,.skipLink,.scrim{display:none!important}.main{margin:0!important}.content{padding:0!important}}

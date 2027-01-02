@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BarsChart, TrendChart } from '../../../components/charts';
 import { NewQuoteDrawer } from './_client';
 import { customerOptions, overdueList, productOptions, salesCtx } from './_server';
 import { STAGES, fmt, fmtDate, fmtIso, fmtShort, invoiceBalance, stageLabel, today } from './_shared';
@@ -38,13 +39,15 @@ export default async function SalesDashboard({ params }: { params: Promise<{ ten
       total: issued.filter((i) => String(i.issueDate).slice(0, 7) === key)
         .reduce((a, i) => a + (i.subtotalMinor || 0), 0) - creditedIn(key) });
   }
-  const maxMonth = Math.max(1, ...months.map((m) => m.total));
+  const trend = months.map((m) => ({
+    date: `${m.key}-01T12:00:00Z`, invoiced: Math.max(0, m.total),
+    collected: d.payments.filter((p: any) => String(p.date).slice(0, 7) === m.key).reduce((a: number, p: any) => a + (p.amountMinor || 0), 0),
+  }));
   const stageTotals = STAGES.filter((s) => !['won', 'lost'].includes(s.key)).map((s) => ({
     ...s, total: openDeals.filter((x) => (x.stage || 'qualified') === s.key)
       .reduce((a, x) => a + (x.valueMinor || 0), 0),
     count: openDeals.filter((x) => (x.stage || 'qualified') === s.key).length,
   }));
-  const maxStage = Math.max(1, ...stageTotals.map((s) => s.total));
   const topDeals = [...openDeals].sort((a, b) => (b.valueMinor || 0) - (a.valueMinor || 0)).slice(0, 6);
   const recentInvoices = [...d.invoices]
     .sort((a, b) => String(b.issueDate || b.createdAt).localeCompare(String(a.issueDate || a.createdAt))).slice(0, 6);
@@ -83,23 +86,13 @@ export default async function SalesDashboard({ params }: { params: Promise<{ ten
       <div className="sx-grid2">
         <section className="sx-card">
           <h2>Revenue by month</h2><div className="hint">Issued invoices less credit notes, before sales tax</div>
-          <div className="sx-bars">
-            {months.map((m, i) => (
-              <div className="sx-bar-row" key={m.key}><span>{m.label}</span>
-                <div className="sx-bar-track" aria-hidden="true"><div className={`sx-bar-fill${i === months.length - 1 ? '' : ' muted'}`} style={{ width: `${Math.round(m.total / maxMonth * 100)}%` }} /></div>
-                <span style={{ textAlign: 'right' }}>{fmtShort(m.total)}</span></div>
-            ))}
-          </div>
+          <TrendChart label="Invoiced and collected by month" data={trend}
+            series={[{ key: 'invoiced', label: 'Invoiced' }, { key: 'collected', label: 'Collected', color: 'var(--chart-2)' }]} />
         </section>
         <section className="sx-card">
           <h2>Pipeline by stage</h2><div className="hint">{fmtShort(pipeline)} open · weighted {fmtShort(weighted)}</div>
-          <div className="sx-bars">
-            {stageTotals.map((s) => (
-              <div className="sx-bar-row" key={s.key}><span>{s.label}</span>
-                <div className="sx-bar-track" aria-hidden="true"><div className="sx-bar-fill alt" style={{ width: `${Math.round(s.total / maxStage * 100)}%` }} /></div>
-                <span style={{ textAlign: 'right' }}>{fmtShort(s.total)} · {s.count}</span></div>
-            ))}
-          </div>
+          <BarsChart label="Open pipeline by stage" horizontal aspect="4 / 3"
+            data={stageTotals.map((x) => ({ name: x.label, value: x.total }))} series={[{ key: 'value', label: 'Open value' }]} />
         </section>
       </div>
 

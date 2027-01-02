@@ -8,7 +8,7 @@
 .tt-muted { color: var(--ink-muted); }
 .tt-subtle { color: var(--ink-subtle); }
 .tt-lime { color: var(--lime-text); }
-.tt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tt-sr { position: absolute; top: 0; inset-inline-start: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tt-icon { flex: none; display: block; }
 .tt-spin.tt-icon, .tt-spin .tt-icon { animation: tt-spin 0.9s linear infinite; }
 @keyframes tt-spin { to { transform: rotate(360deg); } }

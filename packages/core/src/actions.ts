@@ -9,11 +9,14 @@ import {actions as purchasing} from './services/purchasing.actions';
 import {actions as pos} from './services/pos.actions';
 import {actions as reports} from './services/reports.actions';
 import {actions as notifications} from './services/notifications.actions';
+import {actions as workspace} from './services/workspace.actions';
+import {actions as engage} from './services/engage.actions';
+import {actions as customize} from './services/customize.actions';
 const pending={
   'agent.pendingActions':(store:any,ctx:any)=>store.all('actionCards',ctx.tenantId).filter((a:any)=>a.status==='pending'&&(['owner','manager'].includes(ctx.roleKey)||a.createdBy===ctx.userId)),
 };
 export const ACTIONS:Record<string,(store:any,ctx:any,input:any)=>any>={
-  ...waitlist,...settings,...onboarding,...agent,...finance,...inventory,...sales,...purchasing,...pos,...reports,...notifications,...pending,
+  ...waitlist,...settings,...onboarding,...agent,...finance,...inventory,...sales,...purchasing,...pos,...reports,...notifications,...workspace,...engage,...customize,...pending,
   'agent.rejectAction':(agent as any)['agent.dismissAction'],
   'agent.ask':(agent as any)['agent.chat'],
   'assistant.ask':(agent as any)['agent.chat'],

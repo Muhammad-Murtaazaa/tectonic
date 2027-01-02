@@ -3,6 +3,7 @@ import {Page, type ScreenCfg} from '@tectonic/renderer';
 import NoPermission from '../../../components/NoPermission';
 import {canViewModule, resolveInstalled} from '../../../components/nav';
 import {requireSession} from '../../../lib/session';
+import {Blobby} from '@tectonic/ui';
 // Depth check: apps/web/app/[tenant]/manufacturing/_preview.tsx -> repo root is 5 levels up.
 import screensJson from '../../../../../design/screens.json';
 
@@ -47,7 +48,8 @@ export async function LaterPreview({
   if (!session) return <NoPermission module="Manufacturing" tenant={tenant} reason="Sign in to view this module." />;
   const installed = resolveInstalled(session.tenant, session.store.all('moduleInstalls', session.tenant.id));
   if (!installed.includes('manufacturing') || !canViewModule(session.ctx.permissions, session.ctx.roleKey, 'manufacturing'))
-    return <NoPermission module="Manufacturing" tenant={tenant} />;
+    return <NoPermission module="Manufacturing" tenant={tenant} notInstalled={!installed.includes('manufacturing')}
+      canManage={['owner', 'admin'].includes(session.ctx.roleKey)} />;
   const entry = screens[screenKey];
   const base = `/${encodeURIComponent(tenant)}/manufacturing`;
   return (
@@ -75,14 +77,7 @@ export async function LaterPreview({
           padding: 'var(--space-3) var(--space-4)',
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- static brand asset */}
-        <img
-          src="/brand/mascot.png"
-          alt=""
-          width={40}
-          height={40}
-          style={{borderRadius: 'var(--radius-sm)', flexShrink: 0}}
-        />
+        <Blobby size={40} mood="thinking" label="Tectonic Agent" style={{flexShrink: 0}} />
         <div style={{minWidth: 0}}>
           <p
             style={{

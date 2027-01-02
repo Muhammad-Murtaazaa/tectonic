@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowLeft, Check, Copy } from 'lucide-react';
+import { Blobby } from '@tectonic/ui';
 
 const NEXT = [
   { n: '01', title: 'Watch your inbox', text: 'Your invite comes to the email you joined with, in cohort order.' },
@@ -57,7 +58,7 @@ function Confirmed() {
       </header>
 
       <main className="wl-done" id="main" tabIndex={-1}>
-        <img className="mascot" src="/brand/mascot.png" alt="" width={120} height={120} />
+        <Blobby size={120} mood="success" autoTricks label="Blobby celebrating" />
         <p className="wl-step">Step 2 of 2 · you are in</p>
         <h1 className="wl-h1">
           {already

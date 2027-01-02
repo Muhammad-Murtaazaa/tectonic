@@ -3,6 +3,7 @@ import { CustomerDrawer, DealDrawer, NewInvoiceDrawer, NewQuoteDrawer, RecordPay
 import { ageingOf, customerOptions, exposureOf, outstandingOf, productOptions, salesCtx } from '../../_server';
 import { displayStatus, fmt, fmtIso, fmtShort, invoiceBalance } from '../../_shared';
 import { Head, Kpi, NotFound, Pill, SignInNotice } from '../../_ui';
+import ActivityTimeline from '../../../../../components/ActivityTimeline';
 
 export const dynamic = 'force-dynamic';
 
@@ -108,6 +109,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ tenan
           {c.address ? <p className="sx-muted">{c.address}</p> : null}
         </section>
       </div>
+      <div className="sx-card"><ActivityTimeline id={c.id} entity="customer" label={c.name} /></div>
     </main>
   );
 }

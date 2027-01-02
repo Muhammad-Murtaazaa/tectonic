@@ -99,8 +99,10 @@ function byteAlphabet(): string[] {
   return out;
 }
 const BYTE_TO_CHAR = byteAlphabet();
+// Case-insensitive contractions spelled out: the inline (?i:) group needs Node 24+/V8 12.5,
+// and this must run on Node 22 (current LTS) too.
 const QWEN_PRETOKEN =
-  /(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+/gu;
+  /'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD]|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+/gu;
 
 class BpeCounter {
   readonly family: Family;

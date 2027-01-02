@@ -11,7 +11,7 @@
 .ob-progress{display:inline-block;width:160px;flex:none}
 .ob-progress-track{display:block;height:4px;border-radius:var(--radius-full);background:var(--surface-strong);overflow:hidden}
 .ob-progress-fill{display:block;height:100%;background:var(--lime);border-radius:var(--radius-full);transition:width .3s ease}
-.ob-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ob-sr{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ob :focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .ob h1[tabindex="-1"]:focus{outline:none;box-shadow:none}
 [dir="rtl"] .ob-arrow{transform:scaleX(-1)}
@@ -111,7 +111,7 @@ a.ob-card{display:block}
 .ob-swatch{width:72px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--surface);color:var(--ink);padding:var(--space-2);font-size:12px}
 .ob-swatch.sel{border-color:var(--lime);background:var(--lime-tint);font-weight:600}
 .ob-swatch i{display:block;height:36px;border-radius:var(--radius-sm);margin-bottom:6px}
-.ob-mascot{width:88px;height:88px;object-fit:contain}
+.ob-blobby{margin-bottom:var(--space-4)}
 .ob-muted{color:var(--ink-muted);font-size:13px;line-height:19px}
 .ob-loc{display:flex;gap:var(--space-2);margin-bottom:var(--space-2);flex-wrap:wrap}
 .ob-loc .ob-input{min-width:min(220px,100%)}

@@ -8,14 +8,17 @@
     "start": "next start -p 3000"
   },
   "dependencies": {
-    "@tectonic/schemas": "*",
-    "@tectonic/db": "*",
-    "@tectonic/core": "*",
-    "@tectonic/modules": "*",
-    "@tectonic/ui": "*",
-    "@tectonic/renderer": "*",
-    "@tectonic/model-gateway": "*",
+    "@bklit/ui": "0.1.0-beta.1",
     "@tectonic/agents": "*",
-    "@tectonic/eval": "*"
+    "@tectonic/core": "*",
+    "@tectonic/db": "*",
+    "@tectonic/eval": "*",
+    "@tectonic/model-gateway": "*",
+    "@tectonic/modules": "*",
+    "@tectonic/renderer": "*",
+    "@tectonic/schemas": "*",
+    "@tectonic/ui": "*",
+    "motion": "^15.1.0",
+    "sileo": "^0.1.6"
   }
 }

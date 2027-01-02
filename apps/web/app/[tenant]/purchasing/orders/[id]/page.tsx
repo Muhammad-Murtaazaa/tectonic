@@ -5,6 +5,8 @@ import { poApprovalThresholdMinor } from '@tectonic/core/services/purchasing.act
 import { ActionButton } from '../../client';
 import { linesOfPo, loadPurchasing, supplierName } from '../../data';
 import { PageHead, Pill, Stages, TableWrap, card, fmtDate, fmtQty, muted, sectionTitle, td, tdR, th, thR } from '../../ui';
+import ActivityTimeline from '../../../../../components/ActivityTimeline';
+import PrintLinks from '../../../../../components/documents/PrintLinks';
 
 export default async function OrderPage({ params }: { params: Promise<{ tenant: string; id: string }> }) {
   const { tenant: slug, id } = await params;
@@ -61,6 +63,7 @@ export default async function OrderPage({ params }: { params: Promise<{ tenant: 
             Receive goods
           </Link>
         ) : null}
+        <PrintLinks slug={slug} type="purchaseOrder" id={po.id} />
       </PageHead>
 
       <div style={{ ...card, marginBottom: 16 }}>
@@ -117,6 +120,7 @@ export default async function OrderPage({ params }: { params: Promise<{ tenant: 
           ))}
         </div>
       </div>
+      <div style={{ ...card, marginTop: 16 }}><ActivityTimeline id={po.id} entity="purchaseOrder" label={po.number} /></div>
     </>
   );
 }

@@ -1,0 +1,75 @@
+/* Blobby: Tectonic's 3D mascot (blobby.tsx). Classes are prefixed blobby-; colours are the --blobby-* tokens. */
+.blobby{--s:160px;--d:32px;position:relative;width:var(--s);height:var(--s);perspective:calc(var(--s) * 3.9);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;flex:none}
+.blobby.blobby-interactive{cursor:grab;touch-action:none}
+.blobby.blobby-interactive:active{cursor:grabbing}
+.blobby-body,.blobby-tilt,.blobby-fidget,.blobby-trick,.blobby-rim{position:absolute;inset:0;transform-style:preserve-3d}
+.blobby-body{transform-origin:50% 88%}
+.blobby-face3d{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.blobby-front{transform:translateZ(calc(var(--d) / 2))}
+.blobby-back{transform:translateZ(calc(var(--d) / -2)) rotateY(180deg)}
+.blobby-rim i{position:absolute;display:block}
+.blobby-shadow{position:absolute;left:10%;right:10%;bottom:-12%;height:10%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
+.blobby-bubble{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;max-width:min(280px,80vw);background:var(--inverse);color:var(--on-inverse);padding:var(--space-2,8px) 14px;border-radius:var(--radius-md);font:600 14px/20px var(--font-sans);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;z-index:2;animation:blobby-pop .18s ease-out}
+.blobby-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:var(--inverse);transform:translateX(-50%)}
+@keyframes blobby-pop{from{opacity:0;transform:translate(-50%,6px) scale(.96)}}
+.blobby-fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.blobby-fx span{position:absolute;top:10%;font:700 calc(var(--s) * .1)/1 var(--font-mono);color:var(--lime);animation:blobby-rise 1.6s ease-out forwards}
+@keyframes blobby-rise{from{opacity:1;transform:translate(0,0) scale(.8)}to{opacity:0;transform:translate(var(--dx),calc(var(--s) * -.5)) scale(1.2)}}
+/* body motions */
+.blobby-m-breathe .blobby-body{animation:blobby-breathe 3.2s ease-in-out infinite}
+.blobby-m-bounce .blobby-body{animation:blobby-bounce .55s ease-in-out infinite}
+.blobby-m-shake .blobby-body{animation:blobby-shake .45s ease-in-out 2}
+.blobby-m-wobble .blobby-body{animation:blobby-wobble 1.4s ease-in-out infinite}
+.blobby-m-sink .blobby-body{animation:blobby-sink 3s ease-in-out infinite}
+.blobby-m-spin .blobby-body{animation:blobby-spin .7s linear 2}
+.blobby-m-hop .blobby-body{animation:blobby-hop .6s cubic-bezier(.3,1.6,.5,1) 1}
+@keyframes blobby-breathe{50%{transform:scale(1.025,.975)}}
+@keyframes blobby-bounce{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(calc(var(--s) * -0.070)) scale(.97,1.04)}60%{transform:translateY(0) scale(1.06,.93)}}
+@keyframes blobby-shake{20%,60%{transform:translateX(calc(var(--s) * -0.035)) rotate(-3deg)}40%,80%{transform:translateX(calc(var(--s) * 0.035)) rotate(3deg)}}
+@keyframes blobby-wobble{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes blobby-sink{50%{transform:translateY(calc(var(--s) * 0.026)) scale(1.04,.95)}}
+@keyframes blobby-spin{to{transform:rotate(360deg)}}
+.blobby-t-spin .blobby-trick{animation:blobby-t-spin .95s cubic-bezier(.45,0,.25,1)}
+@keyframes blobby-t-spin{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
+.blobby-t-flip .blobby-trick{animation:blobby-t-flip 1.3s ease-in-out}
+@keyframes blobby-t-flip{0%{transform:translateY(0) rotateX(0deg) scale(1,1)}10%{transform:translateY(calc(var(--s) * 0.026)) rotateX(0deg) scale(1.06,.9)}50%{transform:translateY(calc(var(--s) * -0.522)) rotateX(540deg) scale(1,1)}88%{transform:translateY(0) rotateX(1080deg) scale(1,1)}94%{transform:translateY(calc(var(--s) * 0.022)) rotateX(1080deg) scale(1.07,.9)}100%{transform:translateY(0) rotateX(1080deg) scale(1,1)}}
+.blobby-t-backflip .blobby-trick{animation:blobby-t-backflip 1.05s cubic-bezier(.4,0,.3,1)}
+@keyframes blobby-t-backflip{0%{transform:translateY(0) rotateX(0deg) scale(1,1)}15%{transform:translateY(calc(var(--s) * 0.035)) rotateX(0deg) scale(1.06,.9)}55%{transform:translateY(calc(var(--s) * -0.391)) rotateX(-200deg) scale(1,1)}90%{transform:translateY(0) rotateX(-360deg) scale(1.06,.9)}100%{transform:translateY(0) rotateX(-360deg) scale(1,1)}}
+.blobby-t-cartwheel .blobby-trick{animation:blobby-t-cartwheel 1.15s ease-in-out}
+@keyframes blobby-t-cartwheel{0%{transform:translateY(0) rotateZ(0deg)}50%{transform:translateY(calc(var(--s) * -0.261)) rotateZ(180deg)}100%{transform:translateY(0) rotateZ(360deg)}}
+.blobby-t-tornado .blobby-trick{animation:blobby-t-tornado 2s cubic-bezier(.55,0,.45,1)}
+@keyframes blobby-t-tornado{0%{transform:translateY(0) rotateY(0deg)}50%{transform:translateY(calc(var(--s) * -0.130)) rotateY(900deg)}100%{transform:translateY(0) rotateY(1800deg)}}
+.blobby-t-wobble .blobby-trick{animation:blobby-t-wobble 2.6s linear}
+@keyframes blobby-t-wobble{0%{transform:rotateZ(0deg) rotateX(0deg) rotateZ(0deg)}10%{transform:rotateZ(0deg) rotateX(62deg) rotateZ(0deg)}18%{transform:rotateZ(120deg) rotateX(57.8deg) rotateZ(-120deg)}27%{transform:rotateZ(240deg) rotateX(53.6deg) rotateZ(-240deg)}35%{transform:rotateZ(360deg) rotateX(49.4deg) rotateZ(-360deg)}44%{transform:rotateZ(480deg) rotateX(45.2deg) rotateZ(-480deg)}52%{transform:rotateZ(600deg) rotateX(41.0deg) rotateZ(-600deg)}61%{transform:rotateZ(720deg) rotateX(36.8deg) rotateZ(-720deg)}69%{transform:rotateZ(840deg) rotateX(32.6deg) rotateZ(-840deg)}78%{transform:rotateZ(960deg) rotateX(28.4deg) rotateZ(-960deg)}86%{transform:rotateZ(1080deg) rotateX(24.2deg) rotateZ(-1080deg)}100%{transform:rotateZ(1200deg) rotateX(0deg) rotateZ(-1200deg)}}
+.blobby-t-peek .blobby-trick{animation:blobby-t-peek 1.8s ease-in-out}
+@keyframes blobby-t-peek{0%{transform:rotateY(0deg)}20%{transform:rotateY(-58deg)}40%{transform:rotateY(-58deg)}60%{transform:rotateY(58deg)}80%{transform:rotateY(58deg)}100%{transform:rotateY(0deg)}}
+.blobby-t-shy .blobby-trick{animation:blobby-t-shy 1.9s ease-in-out}
+@keyframes blobby-t-shy{0%{transform:rotateY(0deg)}25%{transform:rotateY(180deg)}70%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.blobby-t-nod .blobby-trick{animation:blobby-t-nod .9s ease-in-out}
+@keyframes blobby-t-nod{0%{transform:rotateX(0deg)}20%{transform:rotateX(30deg)}40%{transform:rotateX(-8deg)}60%{transform:rotateX(30deg)}80%{transform:rotateX(-8deg)}100%{transform:rotateX(0deg)}}
+.blobby-t-no .blobby-trick{animation:blobby-t-no .9s ease-in-out}
+@keyframes blobby-t-no{0%{transform:rotateY(0deg)}20%{transform:rotateY(-32deg)}40%{transform:rotateY(32deg)}60%{transform:rotateY(-32deg)}80%{transform:rotateY(32deg)}100%{transform:rotateY(0deg)}}
+.blobby-t-boing .blobby-trick{animation:blobby-t-boing .95s cubic-bezier(.3,1.5,.5,1)}
+@keyframes blobby-t-boing{0%{transform:scale(1,1)}30%{transform:scale(1.3,1.3)}60%{transform:scale(.86,.86)}80%{transform:scale(1.06,1.06)}100%{transform:scale(1,1)}}
+.blobby-t-pancake .blobby-trick{animation:blobby-t-pancake 1.2s cubic-bezier(.3,1.5,.5,1)}
+@keyframes blobby-t-pancake{0%{transform:scale(1,1)}20%{transform:scale(1.35,.45)}45%{transform:scale(1.35,.45)}100%{transform:scale(1,1)}}
+.blobby-t-dance .blobby-trick{animation:blobby-t-dance 2.2s ease-in-out}
+@keyframes blobby-t-dance{0%{transform:translateY(0) rotateY(0deg) rotateZ(0deg)}12.5%{transform:translateY(calc(var(--s) * -0.061)) rotateY(-32deg) rotateZ(-12deg)}25%{transform:translateY(0) rotateY(0deg) rotateZ(0deg)}37.5%{transform:translateY(calc(var(--s) * -0.061)) rotateY(32deg) rotateZ(12deg)}50%{transform:translateY(0) rotateY(0deg) rotateZ(0deg)}62.5%{transform:translateY(calc(var(--s) * -0.061)) rotateY(-32deg) rotateZ(-12deg)}75%{transform:translateY(0) rotateY(0deg) rotateZ(0deg)}87.5%{transform:translateY(calc(var(--s) * -0.061)) rotateY(32deg) rotateZ(12deg)}100%{transform:translateY(0) rotateY(0deg) rotateZ(0deg)}}
+.blobby-t-tumble .blobby-trick{animation:blobby-t-tumble 1.4s ease-in-out}
+@keyframes blobby-t-tumble{0%{transform:translateY(0) rotate3d(1,1,0,0deg)}50%{transform:translateY(calc(var(--s) * -0.174)) rotate3d(1,1,0,180deg)}100%{transform:translateY(0) rotate3d(1,1,0,360deg)}}
+.blobby-t-hover .blobby-trick{animation:blobby-t-hover 2.6s ease-in-out}
+@keyframes blobby-t-hover{0%{transform:translateY(0) rotateY(0deg) rotateX(0deg)}25%{transform:translateY(calc(var(--s) * -0.239)) rotateY(120deg) rotateX(12deg)}75%{transform:translateY(calc(var(--s) * -0.239)) rotateY(240deg) rotateX(-12deg)}100%{transform:translateY(0) rotateY(360deg) rotateX(0deg)}}
+.blobby-t-roll .blobby-trick{animation:blobby-t-roll 1.2s ease-in-out}
+@keyframes blobby-t-roll{0%{transform:rotateZ(0deg)}100%{transform:rotateZ(360deg)}}
+.blobby-t-twirl .blobby-trick{animation:blobby-t-twirl 1.6s cubic-bezier(.2,0,.2,1)}
+@keyframes blobby-t-twirl{0%{transform:rotateY(0deg)}100%{transform:rotateY(1080deg)}}
+.blobby-t-flip .blobby-shadow{animation:blobby-sh-jump 1.3s ease-in-out}
+.blobby-t-backflip .blobby-shadow{animation:blobby-sh-jump 1.05s ease-in-out}
+.blobby-t-cartwheel .blobby-shadow{animation:blobby-sh-jump 1.15s ease-in-out}
+.blobby-t-tumble .blobby-shadow{animation:blobby-sh-jump 1.4s ease-in-out}
+.blobby-t-tornado .blobby-shadow{animation:blobby-sh-jump 2s ease-in-out}
+.blobby-t-hover .blobby-shadow{animation:blobby-sh-hover 2.6s ease-in-out}
+@keyframes blobby-sh-jump{50%{transform:scale(.45);opacity:.35}}@keyframes blobby-sh-hover{25%,75%{transform:scale(.55);opacity:.4}}
+@keyframes blobby-hop{40%{transform:translateY(calc(var(--s) * -0.148)) scale(.95,1.06)}80%{transform:translateY(0) scale(1.08,.92)}}
+
+@media (prefers-reduced-motion: reduce){.blobby *,.blobby *::after{animation:none!important}}

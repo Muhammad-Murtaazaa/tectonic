@@ -5,13 +5,24 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FocusEvent as R
 import {
   BarChart3, Bell, Building2, Calculator, Check, ChevronDown, ChevronLeft, ChevronRight,
   Factory, Headset, KanbanSquare, LoaderCircle, LogOut, Menu, Moon, Package,
-  PanelLeftOpen, Search, Send, Settings, ShoppingCart, Sparkles, Sun,
-  TrendingUp, Truck, Users, Workflow, X,
-} from 'lucide-react';
+  PanelLeftOpen, Search, Settings, ShoppingCart, Sparkles, Sun,
+  TrendingUp, Truck, Users, Workflow, X, Languages, Home, Inbox, Keyboard, Star, Clock, Zap, Compass, CheckCircle2, Palette as PaletteIcon, HelpCircle } from 'lucide-react';
+import { Blobby, BlobbyIcon } from '@tectonic/ui';
+import AgentDock from './AgentDock';
+import BlobbyAgent, { AGENT_MODE_EVENT } from './BlobbyAgent';
+import Motion from './Motion';
+import Shortcuts, { SHORTCUTS_EVENT } from './Shortcuts';
+import Toaster from './Toaster';
+import { toast } from '../lib/toast';
+import ProductTour from './ProductTour';
+import AppearancePanel, { APPEARANCE_OPEN_EVENT } from './AppearancePanel';
+import HelpPanel, { HELP_EVENT } from './HelpPanel';
+import { PINS_EVENT, openNewOnNextPage, startTour } from '../lib/engage';
+import { APPEARANCE_EVENT, applyAppearance, readCachedAppearance, type Appearance } from '../lib/appearance';
 import { act, postJson } from '../lib/api';
 import LocaleToggle from './LocaleToggle';
 export { applyLocale } from '../lib/i18n';
-import { getStoredLocale, t, type Locale } from '../lib/i18n';
+import { applyLocale as setLocaleNow, getStoredLocale, t, type Locale } from '../lib/i18n';
 import { groupForPath, groupLabel, humanise, visibleGroups, type ModuleGroup } from './nav';
 import s from './shell.module.css';
 
@@ -39,9 +50,8 @@ export interface ShellProps {
   children: ReactNode;
 }
 
-interface ActionCard { id: string; title: string; text?: string; status: string; busy?: boolean; busyAction?: 'approve' | 'reject'; error?: string }
-interface ChatMsg { from: 'agent' | 'user'; text: string; steps?: string[]; cards?: ActionCard[] }
-interface PaletteHit { title: string; sub?: string; href?: string; kind: string; ask?: string }
+interface PaletteHit { title: string; sub?: string; href?: string; kind: string; ask?: string; run?: () => void; hint?: string }
+interface PinItem { id?: string; href: string; label: string; kind?: string }
 
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || '?';
 
@@ -67,6 +77,9 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [menu, setMenu] = useState<'user' | 'notif' | null>(null);
   const [notifs, setNotifs] = useState<ShellNotification[]>(notifProp ?? []);
+  const [pending, setPending] = useState(0);
+  const [pins, setPins] = useState<PinItem[]>([]);
+  const [recents, setRecents] = useState<PinItem[]>([]);
   const [initialAsk, setInitialAsk] = useState('');
   const [unreadOverride, setUnreadOverride] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -78,7 +91,15 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
   // at any point of its open/close transition. Between 901-1150px (incl.
   // 1024) the sidebar auto-collapses to the rail so the topbar keeps one
   // row instead of wrapping/clipping.
-  const railView = (rail || narrow) && !isMobile;
+  const [sidebarMode, setSidebarMode] = useState<'expanded' | 'rail' | 'autohide'>('expanded');
+  const [peek, setPeek] = useState(false);
+  const peekTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const autohide = sidebarMode === 'autohide' && !isMobile && !narrow;
+  const railView = (rail || narrow || sidebarMode === 'rail' || (autohide && !peek)) && !isMobile;
+  const peekOpen = (on: boolean) => {
+    clearTimeout(peekTimer.current);
+    peekTimer.current = setTimeout(() => setPeek(on), on ? 120 : 280);
+  };
   // Element to return focus to when an overlay (palette/dock/menu/drawer)
   // closes, so keyboard users land back where they invoked it (WCAG 2.4.3).
   const openerRef = useRef<HTMLElement | null>(null);
@@ -207,6 +228,96 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   };
 
+  // Appearance: the server copy wins over the local cache, so it follows the member across devices.
+  useEffect(() => {
+    const on = (e: Event) => { const a = (e as CustomEvent<Appearance>).detail; setSidebarMode(a.sidebar); setTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'); };
+    window.addEventListener(APPEARANCE_EVENT, on);
+    setSidebarMode(readCachedAppearance().sidebar);
+    act<Appearance>('appearance.get', {}).then((a) => { if (a) applyAppearance({ ...readCachedAppearance(), ...a }); }).catch(() => {});
+    return () => window.removeEventListener(APPEARANCE_EVENT, on);
+  }, []);
+  const saveTheme = (t: 'dark' | 'light') => {
+    const a = { ...readCachedAppearance(), theme: t };
+    try { localStorage.setItem('tectonic-appearance', JSON.stringify(a)); } catch { /* ignore */ }
+    act('appearance.set', { theme: t }).catch(() => {});
+  };
+
+  // Pins and recent pages, per member.
+  useEffect(() => {
+    const load = () => act<PinItem[]>('pins.list', {}).then(setPins).catch(() => {});
+    load();
+    act<any>('prefs.get', {}).then((p) => setRecents(p?.recents ?? [])).catch(() => {});
+    window.addEventListener(PINS_EVENT, load);
+    return () => window.removeEventListener(PINS_EVENT, load);
+  }, []);
+  // Record each page view (recent pages, last-visit mark), named by the page's own heading.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const h1 = document.querySelector('#shell-main h1')?.textContent?.trim();
+      const label = (h1 && h1.length < 60 ? h1 : '') || document.title.split('·')[0]?.trim() || pathname;
+      const href = pathname;
+      setRecents((r) => [{ href, label }, ...r.filter((x) => x.href !== href)].slice(0, 8));
+      act('prefs.visit', { href, label }).catch(() => {});
+    }, 700);
+    return () => clearTimeout(t);
+  }, [pathname]);
+  const pinned = pins.some((p) => p.href === pathname);
+  const togglePin = async () => {
+    const h1 = document.querySelector('#shell-main h1')?.textContent?.trim();
+    const label = (h1 && h1.length < 60 ? h1 : '') || pathname;
+    try {
+      const r = await act<{ pinned: boolean; pins: PinItem[] }>('pins.toggle', { href: pathname, label });
+      setPins(r.pins);
+      toast.success(r.pinned ? `Pinned ${label}` : `Unpinned ${label}`, { body: r.pinned ? 'Find it in the sidebar and in search.' : undefined });
+    } catch (e: any) { toast.error('Could not pin this page', { body: e.message }); }
+  };
+
+  // Approvals badge: refreshed on every navigation (the inbox is a cheap read).
+  useEffect(() => {
+    let live = true;
+    act<{ total: number }>('approvals.inbox', { slug }).then((d) => { if (live) setPending(d?.total ?? 0); }).catch(() => {});
+    return () => { live = false; };
+  }, [pathname, slug]);
+
+  // Live updates: every 30 s while the tab is visible, pick up new approvals and
+  // notifications (mentions, reminders) and say so once, without a reload.
+  const seenPending = useRef<number | null>(null);
+  const seenNotifs = useRef<Set<string> | null>(null);
+  useEffect(() => { seenPending.current = pending; }, [pending]);
+  useEffect(() => {
+    if (seenNotifs.current === null) seenNotifs.current = new Set(notifs.map((n) => n.id));
+  }, [notifs]);
+  useEffect(() => {
+    const poll = async () => {
+      if (document.hidden) return;
+      try {
+        const box = await act<{ total: number; items: any[] }>('approvals.inbox', { slug });
+        const before = seenPending.current ?? box.total;
+        if (box.total > before) {
+          const newest = box.items[box.items.length - 1];
+          toast({ title: box.total - before === 1 ? 'New approval waiting' : `${box.total - before} new approvals waiting`, body: newest?.title,
+            action: { label: 'Review', run: () => router.push(`/${slug}/approvals`) } });
+        }
+        setPending(box.total);
+        const rows: any[] = await act<any[]>('notifications.list', {});
+        const list = (Array.isArray(rows) ? rows : []).map(normaliseNotif);
+        const known = seenNotifs.current ?? new Set<string>();
+        const fresh = list.filter((n) => !known.has(n.id) && !n.read);
+        if (fresh.length) {
+          setNotifs(list); setUnreadOverride(null);
+          const n = fresh[0]!;
+          toast({ title: n.title, body: n.body, action: n.href && safeHref(slug, n.href) ? { label: 'Open', run: () => router.push(safeHref(slug, n.href)!) } : undefined });
+        }
+        seenNotifs.current = new Set(list.map((n) => n.id));
+      } catch { /* offline or signed out: try again next tick */ }
+    };
+    const t = setInterval(poll, 30000);
+    const onVis = () => { if (!document.hidden) poll(); };
+    document.addEventListener('visibilitychange', onVis);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', onVis); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug]);
+
   // Notifications: server-passed list wins; otherwise ask the action registry.
   useEffect(() => {
     if (notifProp) { setNotifs(notifProp); return; }
@@ -228,11 +339,33 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
   }, [menu]);
 
   const unread = unreadOverride ?? Math.max(notificationsUnread ?? 0, notifs.filter((n) => !n.read).length);
+  const has = (k: string) => groups.some((g) => g.key === k);
+  const paletteActions: PaletteHit[] = [
+    has('sales') && { title: 'New invoice', sub: 'Sales', kind: 'Action', href: `/${slug}/sales/invoices/new`, hint: 'N' },
+    has('sales') && { title: 'New customer', sub: 'Sales', kind: 'Action', run: () => { openNewOnNextPage(); router.push(`/${slug}/sales/customers`); } },
+    has('sales') && { title: 'New quote', sub: 'Sales', kind: 'Action', run: () => { openNewOnNextPage(); router.push(`/${slug}/sales`); } },
+    has('inventory') && { title: 'New product', sub: 'Inventory', kind: 'Action', run: () => { openNewOnNextPage(); router.push(`/${slug}/inventory/products`); } },
+    has('purchasing') && { title: 'New purchase order', sub: 'Purchasing', kind: 'Action', run: () => { openNewOnNextPage(); router.push(`/${slug}/purchasing/orders`); } },
+    has('finance') && { title: 'New journal entry', sub: 'Finance', kind: 'Action', href: `/${slug}/finance/journals?new=1` },
+    { title: 'Review approvals', sub: pending ? `${pending} waiting` : 'Inbox', kind: 'Action', href: `/${slug}/approvals` },
+    { title: 'Customize dashboard', sub: 'Home', kind: 'Action', href: `/${slug}?customize=1` },
+    { title: 'Give Blobby a task', sub: 'Agent mode', kind: 'Action', run: () => window.dispatchEvent(new Event(AGENT_MODE_EVENT)), hint: `${modKey}.` },
+    { title: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme', kind: 'Action', run: () => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); saveTheme(t); } },
+    { title: 'Take the product tour', sub: '2 minutes', kind: 'Action', run: () => startTour() },
+    { title: 'Appearance', sub: 'Accent colour, sidebar, density, text size', kind: 'Action', run: () => window.dispatchEvent(new Event(APPEARANCE_OPEN_EVENT)) },
+    { title: 'Help for this page', kind: 'Action', run: () => window.dispatchEvent(new Event(HELP_EVENT)), hint: 'F1' },
+    { title: 'Keyboard shortcuts', kind: 'Action', run: () => window.dispatchEvent(new Event(SHORTCUTS_EVENT)), hint: '?' },
+  ].filter(Boolean) as PaletteHit[];
   const crumbLeaf = (() => {
     if (!rest) return 'Workspace';
     const item = activeGroup?.items.filter((i) => rest === i.path || rest.startsWith(`${i.path}/`))
       .sort((a, b) => b.path.length - a.path.length)[0];
-    if (item && rest !== item.path) return `${item.label} / ${humanise(rest.slice(item.path.length + 1).split('/')[0] ?? '')}`;
+    if (item && rest !== item.path) {
+      const seg = rest.slice(item.path.length + 1).split('/')[0] ?? '';
+      // Record ids (uuids, long hex) read as "Details", not as a string of digits.
+      const leaf = /^[0-9a-f-]{16,}$/i.test(seg) ? 'Details' : humanise(seg);
+      return `${item.label} / ${leaf}`;
+    }
     return item?.label ?? humanise(rest.split('/').pop() ?? rest);
   })();
 
@@ -251,10 +384,13 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
 
   const sidebar = (
     <nav id="shell-nav" aria-label={t(locale, 'shell.mainNavigation')} onKeyDown={drawerKeys}
-      className={`${s.side} ${railView ? s.rail : ''} ${mobileOpen ? s.mobileOpen : ''}`}>
+      className={`${s.side} ${railView ? s.rail : ''} ${mobileOpen ? s.mobileOpen : ''} ${autohide && peek ? s.peek : ''}`}
+      onMouseEnter={autohide ? () => peekOpen(true) : undefined} onMouseLeave={autohide ? () => peekOpen(false) : undefined}
+      onFocus={autohide ? () => peekOpen(true) : undefined}
+      onBlur={autohide ? (e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) peekOpen(false); } : undefined}>
       <div className={s.brand}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/app-icon.png" alt="" width={32} height={32} />
+        <img src="/brand/app-icon.svg" alt="" width={32} height={32} />
         {!railView && <span className={s.brandName}>Tectonic</span>}
         {mobileOpen ? (
           <button type="button" ref={drawerCloseRef} className={`${s.iconBtn} ${s.ghost}`}
@@ -279,6 +415,35 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
           <span className={s.grow}>Ask Tectonic</span>
           <kbd className={s.kbd} aria-hidden>{modKey}J</kbd>
         </button>
+      )}
+      {railView ? (
+        <>
+          <Link href={`/${slug}`} className={`${s.railBtn} ${rest === '' ? s.active : ''}`} aria-label="Home" title="Home  G H"
+            aria-current={rest === '' ? 'page' : undefined}><Home size={19} strokeWidth={1.5} /></Link>
+          <Link href={`/${slug}/approvals`} className={`${s.railBtn} ${rest === 'approvals' ? s.active : ''}`}
+            aria-label={`Approvals${pending ? `, ${pending} waiting` : ''}`} title="Approvals  G A"
+            aria-current={rest === 'approvals' ? 'page' : undefined}>
+            <Inbox size={19} strokeWidth={1.5} />{pending > 0 && <span className={s.badge} aria-hidden>{pending > 99 ? '99+' : pending}</span>}
+          </Link>
+        </>
+      ) : (
+        <div className={s.quick}>
+          <Link href={`/${slug}`} className={`${s.groupHead} ${rest === '' ? s.quickOn : ''}`} aria-current={rest === '' ? 'page' : undefined}>
+            <Home size={18} strokeWidth={1.5} /><span className={s.grow}>Home</span>
+          </Link>
+          <Link href={`/${slug}/approvals`} className={`${s.groupHead} ${rest === 'approvals' ? s.quickOn : ''}`} aria-current={rest === 'approvals' ? 'page' : undefined}>
+            <Inbox size={18} strokeWidth={1.5} /><span className={s.grow}>Approvals</span>
+            {pending > 0 && <span className={s.quickCount} aria-label={`${pending} waiting`}>{pending > 99 ? '99+' : pending}</span>}
+          </Link>
+          {pins.length > 0 && <>
+            <span className={s.navLabel}>Pinned</span>
+            {pins.map((p) => (
+              <Link key={p.href} href={p.href} className={`${s.groupHead} ${s.pinLink} ${pathname === p.href ? s.quickOn : ''}`} title={p.label}>
+                <Star size={15} strokeWidth={1.8} className={s.pinStar} /><span className={s.grow}>{p.label}</span>
+              </Link>
+            ))}
+          </>}
+        </div>
       )}
       {!railView && <span className={s.navLabel}>Modules</span>}
       {groups.map((g) => <Group key={g.key} g={g} slug={slug} rest={rest} rail={railView}
@@ -332,6 +497,10 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
             </Link>
             <span className={s.sep} aria-hidden>/</span>
             <span className={s.leaf} title={crumbLeaf} aria-current="page">{crumbLeaf}</span>
+            <button type="button" className={`${s.pinBtn} ${pinned ? s.pinOn : ''}`} onClick={togglePin}
+              aria-pressed={pinned} aria-label={pinned ? 'Unpin this page' : 'Pin this page'} title={pinned ? 'Unpin this page' : 'Pin this page'}>
+              <Star size={14} strokeWidth={1.8} />
+            </button>
           </nav>
           <button type="button" className={s.searchBtn} onClick={openPalette} aria-keyshortcuts="Meta+K Control+K"
             aria-label={`Search or ask anything (${modKey}K)`}>
@@ -360,6 +529,10 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
               </span>
             </span>
             )}
+            <button type="button" className={`${s.iconBtn} ${s.wideOnly}`} aria-label="Help for this page (F1)" title="Help  F1"
+              onClick={() => window.dispatchEvent(new Event(HELP_EVENT))}>
+              <HelpCircle size={18} strokeWidth={1.5} />
+            </button>
             <div className={s.menuWrap} data-shell-menu onBlur={menuBlur}>
               <button type="button" className={s.iconBtn}
                 aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}
@@ -375,22 +548,46 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
                     <strong>Notifications</strong>
                     {unread > 0 && <button type="button" className={s.btn} style={{ height: 30 }} onClick={markAllRead}>Mark all read</button>}
                   </div>
+                  {pending > 0 && (
+                    <Link href={`/${slug}/approvals`} className={s.notifApprovals} onClick={() => setMenu(null)}>
+                      <Inbox size={16} strokeWidth={1.5} />
+                      <span className={s.grow}><strong>{pending} waiting for approval</strong><span>Agent drafts, purchase orders and journals</span></span>
+                      <ChevronRight size={14} strokeWidth={1.5} className={s.dirIcon} />
+                    </Link>
+                  )}
                   {notifs.length === 0 && <p style={{ padding: '8px 10px', color: 'var(--ink-muted)', margin: 0 }}>Nothing new. Approvals, low stock and overdue invoices will appear here.</p>}
-                  {notifs.slice(0, 12).map((n) => (
-                    <div key={n.id} className={s.notifItem}>
-                      {safeHref(slug, n.href)
-                        ? <Link className={s.notifLink} href={safeHref(slug, n.href)!} onClick={() => setMenu(null)}><strong>{n.title}</strong>{n.body && <div style={{ color: 'var(--ink-muted)', fontSize: 13 }}>{n.body}</div>}</Link>
-                        : <><strong>{n.title}</strong>{n.body && <div style={{ color: 'var(--ink-muted)', fontSize: 13 }}>{n.body}</div>}</>}
+                  {groupNotifs(notifs.slice(0, 15)).map(([label, items]) => (
+                    <div key={label}>
+                      <div className={s.notifGroup}>{label}</div>
+                      {items.map((n) => {
+                        const inner = <>
+                          {!n.read && <span className={s.unreadDot} aria-label="Unread" />}
+                          <strong>{n.title}</strong>
+                          {n.body && <div style={{ color: 'var(--ink-muted)', fontSize: 13 }}>{n.body}</div>}
+                          {n.createdAt && <div className={s.notifTime}>{relTime(n.createdAt)}</div>}
+                        </>;
+                        return (
+                          <div key={n.id} className={`${s.notifItem} ${n.read ? '' : s.notifUnread}`}>
+                            {safeHref(slug, n.href)
+                              ? <Link className={s.notifLink} href={safeHref(slug, n.href)!} onClick={() => setMenu(null)}>{inner}</Link>
+                              : inner}
+                          </div>
+                        );
+                      })}
                     </div>
                   ))}
                 </div>
               )}
             </div>
-            <button type="button" className={s.iconBtn} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); }}>
+            <button type="button" className={`${s.iconBtn} ${s.wideOnly}`} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); saveTheme(t); }}>
               {theme === 'dark' ? <Sun size={18} strokeWidth={1.5} /> : <Moon size={18} strokeWidth={1.5} />}
             </button>
-            <LocaleToggle />
+            <span className={s.wideOnly}><LocaleToggle /></span>
+            <button type="button" className={s.agentBtn} onClick={() => window.dispatchEvent(new Event(AGENT_MODE_EVENT))}
+              aria-keyshortcuts="Meta+Period Control+Period" aria-label={`Blobby agent: give him a task (${modKey}.)`} title={`Blobby agent  ${modKey}.`}>
+              <BlobbyIcon mood="happy" size={22} /><span>Agent</span>
+            </button>
             <button type="button" className={`${s.iconBtn} ${s.lime} ${s.sparkBtn}`} onClick={openDock}
               aria-keyshortcuts="Meta+J Control+J" aria-label={`Ask Tectonic (${modKey}J)`}>
               <Sparkles size={18} strokeWidth={1.5} />
@@ -411,6 +608,23 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
                   </div>
                   {canSettings && <Link role="menuitem" className={s.menuItem} href={`/${slug}/settings/company`}><Settings size={16} strokeWidth={1.5} /> Company settings</Link>}
                   {canSettings && <Link role="menuitem" className={s.menuItem} href={`/${slug}/settings/modules`}><Workflow size={16} strokeWidth={1.5} /> Modules</Link>}
+                  {/* on phones the theme and language switches live here instead of the top bar */}
+                  <button type="button" role="menuitem" className={`${s.menuItem} ${s.narrowOnly}`}
+                    onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); applyTheme(t); saveTheme(t); setMenu(null); }}>
+                    {theme === 'dark' ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />} {theme === 'dark' ? 'Light theme' : 'Dark theme'}
+                  </button>
+                  <button type="button" role="menuitem" className={`${s.menuItem} ${s.narrowOnly}`} lang={locale === 'ur' ? 'en' : 'ur'}
+                    onClick={() => { setLocaleNow(locale === 'ur' ? 'en' : 'ur'); window.location.reload(); }}>
+                    <Languages size={16} strokeWidth={1.5} /> {locale === 'ur' ? 'English' : 'اردو'}
+                  </button>
+                  <button type="button" role="menuitem" className={s.menuItem} onClick={() => { setMenu(null); window.dispatchEvent(new Event(SHORTCUTS_EVENT)); }}><Keyboard size={16} strokeWidth={1.5} /> Keyboard shortcuts <kbd className={s.kbd} aria-hidden style={{ marginInlineStart: 'auto' }}>?</kbd></button>
+                  <button type="button" role="menuitem" className={s.menuItem} onClick={() => { setMenu(null); window.dispatchEvent(new Event(APPEARANCE_OPEN_EVENT)); }}><PaletteIcon size={16} strokeWidth={1.5} /> Appearance</button>
+                  <button type="button" role="menuitem" className={s.menuItem} onClick={() => { setMenu(null); startTour(); }}><Compass size={16} strokeWidth={1.5} /> Take the product tour</button>
+                  <button type="button" role="menuitem" className={s.menuItem} onClick={async () => {
+                    setMenu(null);
+                    await act('onboarding.set', { key: 'setupDismissedAt', value: null }).catch(() => {});
+                    if (rest !== '') router.push(`/${slug}`); else router.refresh();
+                  }}><CheckCircle2 size={16} strokeWidth={1.5} /> Show setup guide</button>
                   <button type="button" role="menuitem" className={s.menuItem} onClick={signOut}><LogOut size={16} strokeWidth={1.5} /> Sign out</button>
                 </div>
               )}
@@ -421,8 +635,22 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
       </div>
       {paletteOpen && (
         <Palette slug={slug} groups={groups} modKey={modKey} onClose={(restore) => closePalette(restore)}
+          pins={pins} recents={recents.filter((r) => r.href !== pathname)} actions={paletteActions}
           onAsk={(q) => { setInitialAsk(q); openDock(); }} />
       )}
+      {!dockOpen && (
+        // phones: the agent lives in a floating Blobby instead of the top bar spark button
+        <button type="button" className={s.agentFab} onClick={openDock} aria-label="Ask Tectonic">
+          <Blobby size={52} mood="idle" interactive={false} followPointer={false} sleepAfterMs={60000} decorative />
+        </button>
+      )}
+      <BlobbyAgent slug={slug} canAct={canAct} />
+      <Shortcuts slug={slug} modules={groups.map((g) => g.key)} />
+      <ProductTour slug={slug} />
+      <AppearancePanel />
+      <HelpPanel slug={slug} onAsk={(q) => { setInitialAsk(q); openDock(); }} />
+      <Toaster />
+      <Motion />
       {dockOpen && <AgentDock slug={slug} path={pathname} canAct={canAct} initialAsk={initialAsk} modKey={modKey} onClose={() => closeDock()} />}
     </div>
   );
@@ -490,8 +718,9 @@ function normaliseNotif(n: any): ShellNotification {
 }
 
 /* ---------------- ⌘K palette ---------------- */
-function Palette({ slug, groups, modKey, onClose, onAsk }: {
+function Palette({ slug, groups, modKey, onClose, onAsk, pins, recents, actions }: {
   slug: string; groups: ModuleGroup[]; modKey: string; onClose: (restore?: boolean) => void; onAsk: (q: string) => void;
+  pins: PinItem[]; recents: PinItem[]; actions: PaletteHit[];
 }) {
   const router = useRouter();
   const [q, setQ] = useState('');
@@ -506,19 +735,26 @@ function Palette({ slug, groups, modKey, onClose, onAsk }: {
     return groups.flatMap((g) => [
       { title: groupLabel(g), sub: g.blurb, href: `/${slug}/${g.items[0]?.path ?? g.key}`, kind: 'Module' },
       ...g.items.map((i) => ({ title: `${groupLabel(g)} / ${i.label}`, href: `/${slug}/${i.path}`, kind: 'Screen' })),
+    ]).concat([
+      { title: 'Approvals', sub: 'Everything waiting on a person', href: `/${slug}/approvals`, kind: 'Screen' },
+      { title: 'Home', sub: 'Dashboard', href: `/${slug}`, kind: 'Screen' },
     ]).filter((h) => (seen.has(h.href) ? false : (seen.add(h.href), true)));
   }, [groups, slug]);
 
   useEffect(() => {
     const query = q.trim();
     setSel(0);
-    if (!query) { setHits(screens.filter((h) => h.kind === 'Module')); setBusy(false); return; }
+    const pinHits: PaletteHit[] = pins.map((p) => ({ title: p.label, href: p.href, kind: 'Pinned' }));
+    const recentHits: PaletteHit[] = recents.slice(0, 5).map((p) => ({ title: p.label, href: p.href, kind: 'Recent' }));
+    if (!query) { setHits([...pinHits, ...recentHits, ...actions.slice(0, 6), ...screens.filter((h) => h.kind === 'Module')]); setBusy(false); return; }
     const words = query.toLowerCase().split(/\s+/);
+    const matches = (h: PaletteHit) => words.every((w) => `${h.title} ${h.sub ?? ''} ${h.kind}`.toLowerCase().includes(w));
+    const quick = [...actions, ...pinHits, ...recentHits].filter(matches).slice(0, 6);
     const local = screens.filter((h) => {
       const hay = `${h.title} ${h.sub ?? ''}`.toLowerCase();
       return words.every((w) => hay.includes(w));
     }).slice(0, 8);
-    setHits(local);
+    setHits([...quick, ...local.filter((l) => !quick.some((x) => x.href && x.href === l.href))]);
     let live = true;
     const t = setTimeout(async () => {
       setBusy(true);
@@ -548,12 +784,12 @@ function Palette({ slug, groups, modKey, onClose, onAsk }: {
           sub: r.subtitle ?? r.sub ?? r.detail ?? r.number ?? r.sku ?? r.status,
           href: routeFor(r), kind: String(r.entity ?? r.kind ?? r.type ?? 'Record').replace(/_/g, ' '),
         })).filter((h) => h.href);
-        if (live && remote.length) setHits([...remote.slice(0, 10), ...local.filter((l) => !remote.some((r) => r.href === l.href))].slice(0, 12));
+        if (live && remote.length) setHits([...quick, ...remote.slice(0, 10), ...local.filter((l) => !remote.some((r) => r.href === l.href))].slice(0, 14));
       } catch { /* search.global not live yet: static screen list stands */ }
       if (live) setBusy(false);
     }, 220);
     return () => { live = false; clearTimeout(t); };
-  }, [q, screens, groups, slug]);
+  }, [q, screens, groups, slug, pins, recents, actions.length]);
 
   const all: PaletteHit[] = [...hits, { title: q.trim() ? `Ask Tectonic: “${q.trim()}”` : 'Ask Tectonic…', kind: 'Agent', ask: q.trim() }];
   useEffect(() => {
@@ -569,6 +805,7 @@ function Palette({ slug, groups, modKey, onClose, onAsk }: {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   };
   const choose = (h: PaletteHit) => {
+    if (h.run) { onClose(false); h.run(); return; }
     if (h.ask !== undefined && !h.href) { onAsk(h.ask); return; }
     const href = safeHref(slug, h.href);
     if (href) { onClose(false); router.push(href); }
@@ -609,8 +846,12 @@ function Palette({ slug, groups, modKey, onClose, onAsk }: {
               onMouseEnter={() => setSel(i)} onClick={() => choose(h)}>
               {h.kind === 'Agent'
                 ? <span className={s.spark}><Sparkles size={14} strokeWidth={1.5} /></span>
+                : h.kind === 'Action' ? <Zap size={16} strokeWidth={1.6} aria-hidden className={s.paletteAction} />
+                : h.kind === 'Pinned' ? <Star size={16} strokeWidth={1.6} aria-hidden className={s.pinStar} />
+                : h.kind === 'Recent' ? <Clock size={16} strokeWidth={1.5} aria-hidden />
                 : <Search size={16} strokeWidth={1.5} aria-hidden />}
               <span className={s.paletteTitle}>{h.title}{h.sub && <span className={s.sub}> · {h.sub}</span>}</span>
+              {h.hint && <kbd className={s.kbd} aria-hidden>{h.hint}</kbd>}
               <span className={s.paletteKind}>{h.kind}</span>
             </button>
           ))}
@@ -630,155 +871,25 @@ function Palette({ slug, groups, modKey, onClose, onAsk }: {
 }
 
 /* ---------------- ⌘J agent dock ---------------- */
-function AgentDock({ slug, path, canAct, initialAsk, modKey, onClose }: { slug: string; path: string; canAct: boolean; initialAsk?: string; modKey: string; onClose: () => void }) {
-  const [msgs, setMsgs] = useState<ChatMsg[]>([{
-    from: 'agent',
-    text: 'I am here on every screen. Ask me about your numbers, or tell me what to draft. I propose anything that moves money or stock, and you approve it.',
-  }]);
-  const [draft, setDraft] = useState('');
-  const [busy, setBusy] = useState(false);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const composerRef = useRef<HTMLTextAreaElement>(null);
-  useEffect(() => { composerRef.current?.focus(); }, []);
-  const conversationId = useRef<string | undefined>(undefined);
 
-  useEffect(() => { bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight }); }, [msgs, busy]);
-  const askedRef = useRef(false);
-  useEffect(() => {
-    if (initialAsk && !askedRef.current) { askedRef.current = true; void send(initialAsk); }
-  }); // once, on mount: the palette hands its query over as a prop
 
-  // Surface anything already waiting for approval.
-  useEffect(() => {
-    if (!canAct) return; // view-only roles cannot approve; do not surface cards
-    let live = true;
-    act('agent.pendingActions', {}).then((d: any) => {
-      const rows: any[] = Array.isArray(d) ? d : d?.actionCards ?? d?.cards ?? [];
-      if (live && rows.length) setMsgs((m) => [...m, {
-        from: 'agent', text: `I have ${rows.length} action${rows.length === 1 ? '' : 's'} waiting for your approval.`,
-        cards: rows.map(normaliseCard),
-      }]);
-    }).catch(() => { /* not live yet */ });
-    return () => { live = false; };
-  }, [canAct]);
-
-  async function send(text: string) {
-    const message = text.trim();
-    if (!message || busy) return;
-    setDraft('');
-    setMsgs((m) => [...m, { from: 'user', text: message }]);
-    setBusy(true);
-    try {
-      const d: any = await postJson('/api/agent/chat', {
-        message, conversationId: conversationId.current,
-        pageContext: path, context: { tenant: slug, path },
-      });
-      if (d?.conversationId) conversationId.current = d.conversationId;
-      const cards: any[] = d?.actionCards ?? d?.cards ?? d?.actions ?? [];
-      setMsgs((m) => [...m, {
-        from: 'agent',
-        text: d?.text ?? d?.message ?? d?.reply ?? d?.content ?? 'I have finished.',
-        steps: (d?.steps ?? []).map((x: any) => (typeof x === 'string' ? x : x.label ?? x.detail)?.replace(/_/g, ' ')).filter(Boolean),
-        cards: cards.length ? cards.map(normaliseCard) : undefined,
-      }]);
-    } catch (e: any) {
-      setMsgs((m) => [...m, {
-        from: 'agent',
-        text: `I could not reach the agent service just now (${e?.message ?? 'request failed'}). Your message is not lost. Try again in a moment.`,
-      }]);
-    }
-    setBusy(false);
-  }
-
-  async function decide(mi: number, card: ActionCard, approve: boolean) {
-    const patch = (p: Partial<ActionCard>) => setMsgs((m) => m.map((msg, i) => i !== mi ? msg : {
-      ...msg, cards: msg.cards?.map((c) => c.id === card.id ? { ...c, ...p } : c),
-    }));
-    patch({ busy: true, busyAction: approve ? 'approve' : 'reject', error: undefined });
-    try {
-      await act(approve ? 'agent.approveAction' : 'agent.rejectAction', { id: card.id, actionCardId: card.id });
-      patch({ busy: false, busyAction: undefined, status: approve ? 'approved' : 'rejected' });
-    } catch (e: any) {
-      patch({ busy: false, busyAction: undefined, error: e?.message ?? 'That did not go through. Try again.' });
-    }
-  }
-
-  return (
-    <aside className={s.dock} aria-label="Tectonic Agent">
-      <div className={s.dockHead}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/mascot.png" alt="" width={32} height={32} style={{ borderRadius: 8 }} />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <h2 style={{ fontWeight: 600, fontSize: 14, margin: 0 }}>Tectonic Agent</h2>
-          <div title={path} style={{ color: 'var(--ink-muted)', fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Viewing {path}</div>
-        </div>
-        <kbd className={s.kbd} aria-hidden>{modKey}J</kbd>
-        <button type="button" className={`${s.iconBtn} ${s.ghost}`} onClick={onClose} aria-label="Close agent panel">
-          <X size={18} strokeWidth={1.5} />
-        </button>
-      </div>
-      <div className={s.dockBody} ref={bodyRef} role="log" aria-live="polite" aria-label="Conversation with Tectonic Agent">
-        {msgs.map((m, mi) => (
-          <div key={mi} className={`${s.msg} ${m.from === 'agent' ? s.agent : s.user}`}>
-            {m.text}
-            {m.steps && m.steps.length > 0 && (
-              <div className={s.steps}>{m.steps.map((st, i) => <span key={i}>· {st}</span>)}</div>
-            )}
-            {m.cards?.map((c) => (
-              <div key={c.id} className={s.card} aria-busy={!!c.busy}>
-                <div className={s.cardTitle}>{c.title}</div>
-                {c.text && <div className={s.cardText}>{c.text}</div>}
-                {c.status === 'pending' ? (
-                  <div className={s.cardBtns}>
-                    <button type="button" className={`${s.btn} ${s.primary}`} disabled={c.busy} onClick={() => decide(mi, c, true)}>
-                      {c.busy && c.busyAction === 'approve' ? <LoaderCircle size={14} className={s.spin} aria-hidden /> : <Check size={14} strokeWidth={1.5} />} Approve
-                    </button>
-                    <button type="button" className={s.btn} disabled={c.busy} onClick={() => decide(mi, c, false)}>
-                      {c.busy && c.busyAction === 'reject' && <LoaderCircle size={14} className={s.spin} aria-hidden />} Reject
-                    </button>
-                  </div>
-                ) : (
-                  <div className={s.cardText} style={{ marginTop: 8, fontWeight: 600 }}>
-                    {c.status === 'approved' ? 'Approved.' : c.status === 'rejected' || c.status === 'dismissed' ? 'Rejected. Nothing changed.' : `${humanise(c.status)}.`}
-                  </div>
-                )}
-                {c.error && <div className={s.err} role="alert" style={{ marginTop: 8 }}>{c.error}</div>}
-              </div>
-            ))}
-          </div>
-        ))}
-        {busy && <div className={`${s.msg} ${s.agent}`} role="status"><LoaderCircle size={16} className={s.spin} aria-hidden /> Working on it…</div>}
-        {msgs.length <= 1 && !busy && (
-          <div className={s.chips}>
-            {['What needs my attention today?', 'Which invoices are overdue?', 'What stock is running low?'].map((q) => (
-              <button key={q} type="button" className={s.chip} onClick={() => send(q)}>{q}</button>
-            ))}
-          </div>
-        )}
-      </div>
-      <form className={s.composer} onSubmit={(e) => { e.preventDefault(); void send(draft); }}>
-        <textarea ref={composerRef} value={draft} onChange={(e) => setDraft(e.target.value)} rows={1}
-          placeholder="Ask in English, Urdu or Roman Urdu…" aria-label="Message Tectonic Agent"
-          aria-describedby="dock-composer-hint" title="Enter to send · Shift+Enter for a new line"
-          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(draft); } }} />
-        <button type="submit" className={`${s.iconBtn} ${s.lime}`} disabled={busy || !draft.trim()}
-          aria-label="Send message" style={{ width: 44, height: 44 }}>
-          <Send size={18} strokeWidth={1.5} />
-        </button>
-        <span id="dock-composer-hint" className={s.srOnly}>Enter to send. Shift and Enter for a new line.</span>
-      </form>
-    </aside>
-  );
+function relTime(iso: string): string {
+  const d = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (!Number.isFinite(d)) return '';
+  if (d < 60) return 'just now';
+  if (d < 3600) return `${Math.floor(d / 60)} min ago`;
+  if (d < 86400) return `${Math.floor(d / 3600)} h ago`;
+  return new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
 }
-
-function normaliseCard(c: any): ActionCard {
-  const title = c.title ?? c.label ?? c.action ?? 'Proposed action';
-  const text = c.description ?? c.text ?? c.detail ?? c.summary;
-  return {
-    id: String(c.id ?? c.actionCardId ?? Math.random()),
-    title,
-    text: text && text !== title ? text : undefined,
-    status: String(c.status ?? 'pending').toLowerCase(),
-  };
+/** Today / Yesterday / Earlier, keeping the list's order inside each group. */
+function groupNotifs(ns: ShellNotification[]): [string, ShellNotification[]][] {
+  const day = (iso?: string) => (iso ? new Date(iso).toDateString() : '');
+  const today = new Date().toDateString();
+  const yest = new Date(Date.now() - 86400000).toDateString();
+  const out: Record<string, ShellNotification[]> = {};
+  for (const n of ns) {
+    const k = day(n.createdAt) === today ? 'Today' : day(n.createdAt) === yest ? 'Yesterday' : 'Earlier';
+    (out[k] ||= []).push(n);
+  }
+  return (['Today', 'Yesterday', 'Earlier'] as const).filter((k) => out[k]).map((k) => [k, out[k]!]);
 }
-

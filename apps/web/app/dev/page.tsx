@@ -5,6 +5,7 @@ export default function DevIndex() {
   const cards = [
     { href: '/dev/ui', title: 'UI gallery', text: 'Every design-system component from packages/ui, in both themes and both directions.' },
     { href: '/dev/screens', title: 'Screens', text: 'Every entry in design/screens.json rendered through the block renderer — the visual test harness.' },
+    { href: '/dev/blobby', title: 'Blobby', text: 'The agent mascot: every mood and trick, any size, with the speech bubble.' },
   ];
   return (
     <DevChrome title="Visual test harness">

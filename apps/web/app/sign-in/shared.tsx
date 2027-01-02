@@ -1,5 +1,7 @@
 'use client';
 import type {CSSProperties,ReactNode} from 'react';
+import Link from 'next/link';
+import {Blobby} from '@tectonic/ui';
 
 export const card:CSSProperties={background:'var(--surface)',border:'1px solid var(--line)',borderRadius:'var(--radius-xl)',
   padding:28,width:'100%',maxWidth:420,boxShadow:'var(--shadow-float)'};
@@ -14,10 +16,18 @@ export const muted:CSSProperties={color:'var(--ink-muted)',fontSize:13,lineHeigh
 export function AuthShell({title,sub,children,footer}:{title:string;sub:string;children:ReactNode;footer?:ReactNode}){
   return <main style={{minHeight:'100vh',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',
     padding:24,background:'var(--canvas)'}}>
-    <div style={{fontWeight:800,fontSize:22,letterSpacing:-0.5,marginBottom:20}}>Tectonic</div>
+    <Link href="/" aria-label="Tectonic home" style={{display:'inline-flex',alignItems:'center',gap:10,fontWeight:700,fontSize:20,letterSpacing:-0.4,marginBottom:20}}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/app-icon.svg" alt="" width={32} height={32} style={{borderRadius:8,display:'block'}}/>Tectonic
+    </Link>
     <section style={card} aria-labelledby="auth-title">
-      <h1 id="auth-title" style={{margin:'0 0 6px',fontSize:22}}>{title}</h1>
-      <p style={{...muted,margin:0}}>{sub}</p>
+      <div style={{display:'flex',alignItems:'center',gap:14}}>
+        <Blobby size={56} mood="happy" decorative sleepAfterMs={null}/>
+        <div style={{minWidth:0}}>
+          <h1 id="auth-title" style={{margin:'0 0 4px',fontSize:22}}>{title}</h1>
+          <p style={{...muted,margin:0}}>{sub}</p>
+        </div>
+      </div>
       {children}
       {footer&&<div style={{...muted,marginTop:18,textAlign:'center'}}>{footer}</div>}
     </section>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { AlertTriangle, BookOpen, Inbox, Lock, SearchX } from 'lucide-react';
+import { BookOpen, Lock } from 'lucide-react';
+import { Blobby } from '@tectonic/ui';
 import { can } from '@tectonic/core';
 import { requireSession } from '../../../../lib/session';
 import { STATUS_LABELS } from './format';
@@ -113,7 +114,7 @@ export function StatePanel({ state, emptyTitle, emptyBody, retryHref, actions }:
   if (state === 'error') {
     return (
       <div className="fin-state" role="alert">
-        <span className="fin-ic"><AlertTriangle size={24} strokeWidth={1.5} aria-hidden /></span>
+        <Blobby size={64} mood="sad" decorative className="fin-state-blobby" />
         <h2>The accounts service returned an error</h2>
         <p>Nothing was changed. Try again, or come back in a minute — posting from other modules still works.</p>
         <Link className="fin-btn fin-btn-primary" href={retryHref}>Retry</Link>
@@ -122,7 +123,7 @@ export function StatePanel({ state, emptyTitle, emptyBody, retryHref, actions }:
   }
   return (
     <div className="fin-state">
-      <span className="fin-ic"><Inbox size={24} strokeWidth={1.5} aria-hidden /></span>
+      <Blobby size={64} mood="idle" decorative className="fin-state-blobby" />
       <h2>{emptyTitle}</h2>
       <p>{emptyBody}</p>
       {actions?.length ? (
@@ -139,7 +140,7 @@ export function StatePanel({ state, emptyTitle, emptyBody, retryHref, actions }:
 export function NoMatch({ query, clearHref }: { query: string; clearHref: string }) {
   return (
     <div className="fin-state">
-      <span className="fin-ic"><SearchX size={24} strokeWidth={1.5} aria-hidden /></span>
+      <Blobby size={64} mood="confused" decorative className="fin-state-blobby" />
       <h2>No matches for “{query}”</h2>
       <p>Clear the search to see everything again.</p>
       <Link className="fin-btn" href={clearHref}>Clear search</Link>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fmtDate, fmtMoney, fmtQty, inv } from '../../_data';
 import { EditProductButton } from '../../_client';
+import ActivityTimeline from '../../../../../components/ActivityTimeline';
 
 export default async function ProductPage({ params }: { params: Promise<{ tenant: string; id: string }> }) {
   const { tenant, id } = await params;
@@ -66,5 +67,6 @@ export default async function ProductPage({ params }: { params: Promise<{ tenant
           <td>{d.userName(m.createdBy)}</td></tr>)}</tbody></table></div>
       : <div className="inv-empty">No movements yet for this product.</div>}
     </section>
+    <section className="inv-panel"><ActivityTimeline id={p.id} entity="product" label={p.name} /></section>
   </>);
 }

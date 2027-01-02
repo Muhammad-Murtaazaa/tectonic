@@ -25,7 +25,7 @@ export default function DevChrome({ title, children }: { title: string; children
         borderBottom: '1px solid var(--line)', background: 'var(--surface)', position: 'sticky', top: 0, zIndex: 20,
       }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {logoOk ? <img src="/brand/app-icon.png" alt="" width={28} height={28} style={{ borderRadius: 7 }} onError={() => setLogoOk(false)} /> : null}
+        {logoOk ? <img src="/brand/app-icon.svg" alt="" width={28} height={28} style={{ borderRadius: 7 }} onError={() => setLogoOk(false)} /> : null}
         <strong>Tectonic dev</strong>
         <nav style={{ display: 'flex', gap: 16, fontSize: 14 }}>
           <Link href="/dev/ui">UI gallery</Link>

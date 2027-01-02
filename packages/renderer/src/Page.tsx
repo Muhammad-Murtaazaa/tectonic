@@ -249,7 +249,7 @@ function BareHeader({ cfg }: { cfg: ScreenCfg }) {
         // Brand asset copied to apps/web/public/brand by the landing stream.
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src="/brand/app-icon.png"
+          src="/brand/app-icon.svg"
           alt=""
           width={34}
           height={34}
@@ -295,7 +295,7 @@ function PosHeader({ cfg }: { cfg: ScreenCfg }) {
       {logoOk ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src="/brand/app-icon.png"
+          src="/brand/app-icon.svg"
           alt=""
           width={34}
           height={34}

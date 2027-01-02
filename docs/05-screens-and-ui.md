@@ -13,7 +13,7 @@ Everything visual comes from `design/`. This doc tells you how to turn those fil
 | Block renderer (reference) | `design/screens/P_Block.dc.html`, `P_Page.dc.html`, `App_Sidebar.dc.html`, `App_Topbar.dc.html` | Exactly how each block and cell format looks |
 | Finance & GL | `design/screens-extra/finance/*` (+ `states/`) | Hand-built pages incl. empty, loading, error, drawer, combobox states |
 | Landing + waitlist | `design/screens-extra/landing/*` | Marketing pages |
-| Brand | `design/brand/` | Logo (dark/light SVG+PNG), app icon, mascot (used in the agent card and empty states) |
+| Brand | `design/brand/` | Logo (dark/light SVG+PNG), app icon. The mascot is the `Blobby` component in `packages/ui` (agent card, agent dock, onboarding, empty states); see `/dev/blobby` |
 
 `.dc.html` files are design-canvas files: the markup between `<template>` tags is the page; the `<script>` holds the screen's `cfg`. They need the canvas runtime to render, so **read them as source**, and use `screens.json` (already extracted) for data. To see them rendered, open the canvas links in `design/README.md`.
 
@@ -63,7 +63,7 @@ Charts: implement LineChart/BarChart as plain SVG components as in the bundle (n
 | `palette` | Colour swatch picker (branding) | `sub`, `swatches`, `title` |
 | `hero` | Big headline block (onboarding/landing) | `actions`, `big`, `eyebrow`, `heroTitle`, `input`, `left`, `mark`, `text` |
 | `actions` | Button row | `items`, `justify` |
-| `agent` | Agent card: AgentMessage with actions (mascot) | `actions`, `agentTitle`, `size`, `text`, `who` |
+| `agent` | Agent card: AgentMessage with actions (Blobby) | `actions`, `agentTitle`, `mood`, `size`, `text`, `who` |
 ### Table cell formats (DataTable)
 
 | Cell value | Meaning |
@@ -257,6 +257,25 @@ Routes are App Router paths under `apps/web/app`. Blocks list what each page is 
 - **Sidebar** (`App_Sidebar`): logo, workspace switcher, module groups with items exactly as listed in the design (Sales & CRM, Point of sale, Inventory, Purchasing, Manufacturing, Finance, People, Projects, Service desk, Reports, Settings). Show only installed modules the user may view. Rail collapses to icons (`--rail-width`).
 - **Topbar** (`App_Topbar`): breadcrumb, global search (⌘K command palette: records, screens, "Ask the agent…"), notifications, theme toggle, user menu.
 - **Agent dock**: a right-hand panel (or ⌘J) available on every app page with AgentComposer; context = current page + selected records.
+- **Quick links** above the module groups: Home and **Approvals** (`/[tenant]/approvals`), with a live count of everything waiting on a person: agent drafts, purchase orders, requisitions and journals. Approve with A, reject with R, move with J/K. Decisions are optimistic and audited.
+- **Lists** use `DataGrid` (`apps/web/components/DataGrid.tsx`): search (`/`), filter chips with counts, sortable sticky headers, column picker, row density, CSV export, saved views per member (`views.*` actions, `savedViews` collection), bulk select (click, shift-click range, X) with a bulk bar (export, copy, domain actions such as *Send reminders* or *Approve*), inline editing on double-click or E (optimistic, with an Undo toast) and J/K/Enter row navigation. Columns are plain data, so server pages describe the grid and pass serializable rows. In use on customers, invoices, products, stock levels, purchase orders and suppliers.
+- **Activity timeline** (`ActivityTimeline`) on customer, invoice, product and PO records: who changed which field, from what to what, read from the audit log by `audit.forRecord` and filtered by the member's module permissions.
+- **Keyboard layer**: `?` opens the shortcuts sheet; G then a letter jumps (G C customers, G I invoices, G A approvals …); N opens the page's "New" action. Toasts (`lib/toast.ts`) confirm every change and carry Undo where it applies.
+- **Charts**: Bklit charts through `components/charts.tsx` (`TrendChart`, `BarsChart`, `ShareDonut`, `Spark`, `StageFunnel`). Server pages pass plain rows; charts render on the client with a same-shape shimmer first. Home has a Business pulse row (12-week sparklines) and a 30-day sales trend; Sales, Finance and Inventory dashboards use animated area, bar and donut charts with tooltips.
+- **Documents & letterhead** (Settings → Documents): layout (modern, classic, bold, minimal), brand colour, font, paper (A4, Letter, A5), margins, logo position, header details, line columns, per-document titles, terms, bank details, signature line, PAID/DRAFT stamp; live A4 preview. Invoices, quotes and POs print from `/print/[tenant]/[type]/[id]` (Print, or PDF via the browser's Save as PDF).
+- **Row ⋯ menus** on every DataGrid: Open, Open in new tab, Copy link plus per-list actions (Print, Download PDF, Send reminder, Approve, Email, Call, New invoice for this customer). Press . on a highlighted row. Lists print with the ⎙ button.
+- **Appearance** (account menu or Ctrl+K): theme, accent colour (six presets or any colour), sidebar (expanded, icons only, auto-hide that slides out on hover), density, corners, text size, motion. Saved per member and applied before first paint.
+- **Form fields** (Settings → Form fields): hide, rename or require fields on the customer and product forms; the server enforces required fields. Each form links to its settings.
+- **Help** (? in the top bar or F1): a guide for the current screen, search across all guides, Ask Blobby, tour and shortcuts.
+- **Setup guide** on Home: a progress ring and steps checked against real data (team invited, customers, products, first invoice, tour taken, agent tried, dashboard customized, a page pinned). Collapse or dismiss it; "Show setup guide" in the account menu brings it back.
+- **Product tour**: a spotlight walkthrough with Blobby over the sidebar, search, pins, approvals, agent mode and the dashboard. Starts from the setup guide, the account menu or the palette; arrow keys and Esc work.
+- **Since you were last here**: a strip on Home summarising what teammates and the agent did since your previous session, plus unread mentions (`digest.sinceLastVisit`).
+- **Pins and recents**: star any page in the breadcrumb to pin it to the sidebar; pins and recent pages lead the Ctrl+K palette, which also runs actions (New invoice, New customer, New product, New purchase order, Customize dashboard, agent mode, theme, tour).
+- **Comments**: every record thread (`ActivityTimeline`) takes comments with @mentions; mentioned people get a notification linking back to the record.
+- **Live updates**: every 30 s while the tab is visible (and on returning to it), new approvals and notifications show as toasts and update the badges.
+- **Home dashboard** (`components/dashboard/`): a wall of widgets (KPIs with sparklines, sales running total with 7D/30D/90D, invoiced vs collected, pipeline, top customers owing, collection-rate gauge, revenue vs expenses, stock by category, stock flow, waiting-on-you). Customize mode: drag to reorder, S/M/L sizes, arrow buttons for keyboard users, remove with Undo, add from a widget picker, reset. Saved per member through `views.save` (list `dashboard.home`); only widgets for modules the member may view are offered (`lib/dashboard-layout.ts`, data from `lib/dashboard-data.ts`).
+- **Toasts**: Sileo, bottom-right, always called through `lib/toast.ts` (`toast`, `toast.success`, `toast.error`, `toast.promise`). Approvals and bulk actions use `toast.promise`, so one toast morphs from working to done or failed.
+- **Motion**: pages ease in on navigation, KPI figures count up once (skipped for reduced motion), popovers and the bulk bar rise in, and every workspace route shows a skeleton while it renders.
 - Shells: `app` (sidebar + topbar), `bare` (onboarding: centred column, step + progress from `bare.step/pct`), `pos` (full-screen register, no sidebar).
 
 ## 6. States every page must have

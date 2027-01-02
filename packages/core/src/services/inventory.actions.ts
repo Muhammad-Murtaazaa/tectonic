@@ -7,6 +7,7 @@ import { accountByCode, periodForDate, postEntry } from '../posting';
 import { adjustStock, allowNegative, convertQty, issueStock, onHand, receiveStock, transferStock } from '../stock';
 import type { Store } from '../store';
 import type { Ctx } from '../types';
+import { enforceRequired } from './customize.actions';
 
 /**
  * Inventory actions (stream 15). All stock quantity changes go through the
@@ -207,6 +208,7 @@ export function upsertProduct(store: Store, ctx: Ctx, input: Input = {}): any {
     trackLots: parseBool(input.trackLots ?? input.track_lots, Boolean(existing?.trackLots)),
     custom: coerceCustom(store, ctx, input.custom, existing?.custom ?? {}),
   };
+  enforceRequired(store, ctx, 'product', { ...fields, salePrice: salePriceMinor || null, cost: costMinor || null });
   if (existing) {
     const before = { ...existing };
     const updated = store.update('products', existing.id, ctx.tenantId, fields);

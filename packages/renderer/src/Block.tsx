@@ -2,10 +2,10 @@
 
 import React, { useMemo, useState } from 'react';
 import {
-  ActivityFeed, AgentComposer, AgentMark, AgentMessage, Alert, BarChart, BreakdownBar,
+  ActivityFeed, AgentComposer, AgentMark, AgentMessage, Alert, BarChart, Blobby, BreakdownBar,
   Button, CartLine, Chip, Icon, IconButton, KpiCard, LineChart, ProductTile,
   ProgressBar, RecordHeader, SearchField, StageTracker, StatusPill, Switch,
-  Tabs, TextField, Totals, WorkItemCard,
+  Tabs, TextField, Totals, WorkItemCard, isBlobbyMood,
 } from '@tectonic/ui';
 import type { ActionCfg, BlockCfg, ColCfg, FieldCfg, RowCfg } from './types';
 import { BLOCK_TYPES } from './types';
@@ -1249,23 +1249,10 @@ function ActionsBlock({ b }: { b: BlockCfg }) {
 
 function AgentBlock({ b }: { b: BlockCfg }) {
   const size = num(b.size, 72);
-  const [mascotOk, setMascotOk] = useState(true);
+  const mood = isBlobbyMood(b.mood) ? b.mood : 'idle';
   return (
     <div className="r-agent">
-      {mascotOk ? (
-        // Brand asset copied to apps/web/public/brand by the landing stream.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/brand/mascot.png"
-          alt="Tectonic agent"
-          width={size}
-          height={size}
-          className="r-agent-mascot"
-          onError={() => setMascotOk(false)}
-        />
-      ) : (
-        <AgentMark size={size} />
-      )}
+      <Blobby size={size} mood={mood} className="r-agent-mascot" label="Tectonic agent" />
       <div className="r-agent-text">
         <span className="r-agent-who">{str(b.who, 'Tectonic agent')}</span>
         {b.agentTitle ? <span className="r-agent-title">{str(b.agentTitle)}</span> : null}

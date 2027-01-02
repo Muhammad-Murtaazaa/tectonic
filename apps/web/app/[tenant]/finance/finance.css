@@ -23,7 +23,9 @@
 .fin-card h2{font-size:15px;margin:0 0 4px;font-weight:620}
 .fin-card .fin-hint{color:var(--ink-muted);font-size:13px;margin:0}
 .fin-kpi-label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-subtle);margin:0 0 8px;display:flex;align-items:center;gap:6px}
-.fin-kpi{font-size:24px;font-weight:680;font-variant-numeric:tabular-nums;margin:0;overflow-wrap:anywhere}
+.fin-card:has(> .fin-kpi){container-type:inline-size}
+/* money never breaks mid-number: it shrinks to fit its card instead */
+.fin-kpi{font-size:clamp(13px,8.6cqi,24px);font-weight:680;font-variant-numeric:tabular-nums;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fin-kpi-note{color:var(--ink-muted);font-size:13px;margin:6px 0 0}
 .fin-pos{color:var(--positive-text)}.fin-neg{color:var(--danger-text)}
 .fin-tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:auto}
@@ -111,7 +113,7 @@ th.fin-num{text-align:right}
 @media print{.fin-nav,.fin-toolbar,.fin-scrim,.fin-actions{display:none!important}.fin-page{padding:0;max-width:none}}
 
 /* a11y + responsive additions */
-.fin-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.fin-sr-only{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .fin-rowbtn{background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:var(--radius-sm)}
 .fin-rowbtn:hover{text-decoration:underline}
 .fin-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
@@ -123,3 +125,5 @@ th.fin-num{text-align:right}
 @media(max-width:640px){.fin-totals{grid-template-columns:1fr}.fin-linehead,.fin-linerow{grid-template-columns:minmax(0,1fr) 96px 96px 40px}.fin-drawer{padding:18px 16px}}
 @media(prefers-reduced-motion:reduce){.fin-skel{animation:none}.fin-progress>div{transition:none}}
 @media print{.fin-tablewrap{overflow:visible}.fin-table{min-width:0}}
+
+.fin-state-blobby{margin:0 auto 12px}

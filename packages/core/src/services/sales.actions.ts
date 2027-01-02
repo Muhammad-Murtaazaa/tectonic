@@ -1,4 +1,5 @@
 import { audit } from '../audit';
+import { enforceRequired } from './customize.actions';
 import { err } from '../errors';
 import { fmtPKR, qty as roundQty } from '../money';
 import { nextNumber } from '../numbering';
@@ -240,6 +241,7 @@ export function upsertCustomer(store: Store, ctx: Ctx, input: any = {}) {
     status: input.status !== undefined ? (input.status === 'inactive' ? 'inactive' : 'active')
       : existing?.status ?? 'active',
   };
+  enforceRequired(store, ctx, 'customer', fields);
   if (input.id) {
     const before = { ...existing };
     const after = store.update('customers', before.id, ctx.tenantId, fields);

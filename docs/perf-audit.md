@@ -150,7 +150,7 @@ the renderer, most routes pay for both libraries' CSS. Move ui/renderer CSS
 imports into the segments that use them (`[tenant]` layout / preview routes /
 dev), keeping tokens+globals at root.
 
-**M6. Images: 584 KB mascot served raw at 32–340 px, no `next/image`, some missing dimensions.**
+**M6. Images: 584 KB mascot served raw at 32–340 px, no `next/image`, some missing dimensions.** *Mascot part resolved 2027-01-01 (ADR 15): every `mascot.png` is now the `Blobby` component; no image download.*
 29 raw `<img>` tags, 0 `next/image`. `mascot.png` (584 KB) is referenced in
 13 places including `Shell.tsx` at 32×32 on every tenant page, landing at
 56×56 and 340×340, onboarding, waitlist. Every tenant page therefore

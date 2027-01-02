@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import DataGrid, { type GridColumn } from '../../../components/DataGrid';
+import { useFormRules } from '../../../lib/form-rules';
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { act } from '../../../lib/api';
@@ -69,6 +71,7 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
     custom: { ...(product?.custom ?? {}) },
   });
   const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
+  const r = useFormRules('product');
   const set = (k: string, v: any) => setF((s: any) => ({ ...s, [k]: v }));
   async function save() {
     setBusy(true); setErr('');
@@ -94,9 +97,9 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
       router.refresh(); onDone?.(saved);
     } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
   }
-  const field = (label: string, k: string, type = 'text', extra: any = {}) => (
-    <label className="inv-field">{label}
-      <input className="inv-input" type={type} value={f[k]} onChange={(e) => set(k, e.target.value)} {...extra} />
+  const field = (label: string, k: string, type = 'text', extra: any = {}) => (!r.show(k) ? null :
+    <label className="inv-field">{r.label(k, label.replace(/ \*$/, ''))}{extra.required && !r.required(k) ? ' *' : ''}
+      <input className="inv-input" type={type} value={f[k]} onChange={(e) => set(k, e.target.value)} required={r.required(k) || extra.required} {...extra} />
     </label>
   );
   return (
@@ -104,10 +107,10 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
       {err && <div className="inv-err" role="alert">{err}</div>}
       <div className="inv-form">
         {field('Name *', 'name', 'text', { required: true, autoComplete: 'off' })}{field('SKU *', 'sku', 'text', { required: true, autoComplete: 'off' })}
-        <label className="inv-field">Category
+        {r.show('category') && <label className="inv-field">{r.label('category', 'Category')}
           <input className="inv-input" list="inv-cats" value={f.category} onChange={(e) => set('category', e.target.value)} />
           <datalist id="inv-cats">{(categories ?? []).map((c: string) => <option key={c} value={c} />)}</datalist>
-        </label>
+        </label>}
         {field('Base unit *', 'baseUom', 'text', { required: true, autoComplete: 'off' })}{field('Barcode', 'barcode')}
         {field('Sale price (PKR)', 'salePrice', 'number', { min: 0, step: '0.01' })}
         {field(product && product.onHand ? 'Cost (PKR, follows stock on hand)' : 'Cost (PKR)', 'cost', 'number',
@@ -115,11 +118,11 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
         {field('Reorder at', 'reorderPoint', 'number', { min: 0, step: 'any' })}
         {field('Reorder quantity', 'reorderQty', 'number', { min: 0, step: 'any' })}
         {field('Tax rate %', 'taxRate', 'number', { min: 0, max: 100, step: 'any' })}
-        <label className="inv-field">Status
+        {r.show('status') && <label className="inv-field">{r.label('status', 'Status')}
           <select className="inv-select" value={f.status} onChange={(e) => set('status', e.target.value)}>
             <option value="active">Active</option><option value="inactive">Inactive</option><option value="archived">Archived</option><option value="discontinued">Discontinued</option>
           </select>
-        </label>
+        </label>}
         <label className="inv-field wide">Unit conversions (e.g. bale=170, box=12)
           <input className="inv-input" value={f.conversions} onChange={(e) => set('conversions', e.target.value)} placeholder="bale=170" />
         </label>
@@ -155,51 +158,51 @@ export function ProductForm({ tenant, product, customFields, categories, onDone 
 }
 
 export function ProductsTable({ tenant, rows, customFields, categories }: any) {
-  const [search, setSearch] = useState(''); const [cat, setCat] = useState(''); const [status, setStatus] = useState('');
-  const [editing, setEditing] = useState<any>(undefined); // undefined closed, null new, row edit
-  const shown = useMemo(() => rows.filter((r: any) =>
-    (!search || `${r.name} ${r.sku} ${r.barcode} ${Object.values(r.custom ?? {}).join(' ')}`.toLowerCase().includes(search.toLowerCase())) &&
-    (!cat || r.category === cat) && (!status || r.status === status)), [rows, search, cat, status]);
+  const [editing, setEditing] = useState<any>(undefined); // undefined closed, null new
+  const cf: any[] = customFields ?? [];
+  const cfText = (r: any, f: any) => {
+    const v = r.custom?.[f.key];
+    if (v === undefined || v === null || v === '') return null;
+    return `${typeof v === 'boolean' ? (v ? 'Yes' : 'No') : String(v)}${f.unit ? ` ${f.unit}` : ''}`;
+  };
   return (
     <div className="inv-stack">
       <div className="inv-toolbar">
-        <input className="inv-input" type="search" autoComplete="off" placeholder="Search name, SKU or barcode" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search products" />
-        <select className="inv-select" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Filter by category">
-          <option value="">All categories</option>{categories.map((c: string) => <option key={c}>{c}</option>)}
-        </select>
-        <select className="inv-select" value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status">
-          <option value="">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="archived">Archived</option><option value="discontinued">Discontinued</option>
-        </select>
         <span className="inv-spacer" />
         <Link className="inv-btn" href={`/${tenant}/reports/import`}>Import products</Link>
-        <button type="button" className="inv-btn primary" onClick={() => setEditing(null)}>New product</button>
-        <span className="inv-sr-only" role="status">{shown.length} of {rows.length} products shown</span>
+        <button type="button" className="inv-btn primary" data-shortcut="new" onClick={() => setEditing(null)}>New product</button>
       </div>
-      <div className="inv-tablewrap" tabIndex={0} role="region" aria-label="Products table, scrollable"><table className="inv-table">
-        <thead><tr><th scope="col">Product</th><th scope="col">Category</th>
-          {(customFields ?? []).map((cf: any) => <th scope="col" key={cf.key}>{cf.label}</th>)}
-          <th scope="col" className="num">On hand</th><th scope="col" className="num">Reserved</th><th scope="col" className="num">Available</th>
-          <th scope="col" className="num">Reorder at</th><th scope="col" className="num">Value</th><th scope="col">Status</th><th scope="col"><span className="inv-sr-only">Actions</span></th></tr></thead>
-        <tbody>
-          {shown.map((r: any) => (
-            <tr key={r.id}>
-              <td><Link href={`/${tenant}/inventory/products/${r.id}`} className="inv-rowlink">{r.name}</Link>
-                <div className="inv-small mono">{r.sku}{r.barcode ? ` · ${r.barcode}` : ''}</div></td>
-              <td>{r.category}</td>
-              {(customFields ?? []).map((cf: any) => <td key={cf.key}>{r.custom?.[cf.key] === undefined ? '—' : typeof r.custom[cf.key] === 'boolean' ? (r.custom[cf.key] ? 'Yes' : 'No') : String(r.custom[cf.key])}{cf.unit && r.custom?.[cf.key] !== undefined ? ` ${cf.unit}` : ''}</td>)}
-              <td className="num">{q(r.onHand)} {r.baseUom}</td><td className="num">{q(r.reservedQty)}</td>
-              <td className="num">{q(r.availableQty)}</td><td className="num">{q(r.reorderPoint)}</td>
-              <td className="num">{money(r.valueMinor)}</td>
-              <td>{r.low ? <span className="inv-pill danger">Reorder now</span>
-                : <span className={`inv-pill ${r.status === 'active' ? 'positive' : ''}`}>{r.status}</span>}</td>
-              <td><button type="button" className="inv-btn" aria-label={`Edit ${r.name} (${r.sku})`} onClick={() => setEditing(r)}>Edit</button></td>
-            </tr>))}
-          {!shown.length && <tr><td colSpan={10 + (customFields?.length ?? 0)}><div className="inv-empty">
-            {rows.length ? 'No products match that search.' : 'No products yet. Create your first product or import a list.'}
-          </div></td></tr>}
-        </tbody></table></div>
+      <DataGrid list="inventory.products" caption="Products" exportName="products"
+        searchKeys={['name', 'sku', 'barcode', 'category', 'customText']}
+        columns={[
+          { key: 'name', label: 'Product', href: `/${tenant}/inventory/products/{id}`, sub: 'code', edit: { action: 'inventory.upsertProduct', field: 'name', kind: 'text', label: 'Name' } },
+          { key: 'category', label: 'Category', edit: { action: 'inventory.upsertProduct', field: 'category', kind: 'text' } },
+          ...cf.map((f: any) => ({ key: `cf_${f.key}`, label: f.label })),
+          { key: 'onHand', label: 'On hand', type: 'number', align: 'right', sub: 'baseUom' },
+          { key: 'reservedQty', label: 'Reserved', type: 'number', align: 'right', hidden: true },
+          { key: 'availableQty', label: 'Available', type: 'number', align: 'right' },
+          { key: 'reorderPoint', label: 'Reorder at', type: 'number', align: 'right', edit: { action: 'inventory.setReorderPoint', field: 'reorderPoint', kind: 'number', label: 'Reorder point' } },
+          { key: 'salePriceMinor', label: 'Price', type: 'money', align: 'right', edit: { action: 'inventory.upsertProduct', field: 'salePriceMinor', kind: 'money', label: 'Sale price' } },
+          { key: 'costMinor', label: 'Cost', type: 'money', align: 'right', hidden: true },
+          { key: 'valueMinor', label: 'Stock value', type: 'money', align: 'right' },
+          { key: 'stock', label: 'Status', type: 'status' },
+        ] as GridColumn[]}
+        filters={[{ key: 'category', label: 'Category', options: categories.map((c: string) => ({ value: c, label: c })) }, { key: 'stock', label: 'Status' }]}
+        rowActions={[
+          { label: 'Stock movements', icon: 'open', href: `/${tenant}/inventory/movements?q={sku}` },
+          { label: 'Reorder list', icon: 'bell', href: `/${tenant}/inventory/reorder`, only: { key: 'stock', values: ['low'] } },
+        ]}
+        empty="No products yet. Create your first product or import a list."
+        rows={rows.map((r: any) => ({
+          id: r.id, name: r.name, code: [r.sku, r.barcode].filter(Boolean).join(' · '), sku: r.sku, barcode: r.barcode,
+          category: r.category, onHand: r.onHand, baseUom: r.baseUom, reservedQty: r.reservedQty, availableQty: r.availableQty,
+          reorderPoint: r.reorderPoint, salePriceMinor: r.salePriceMinor, costMinor: r.costMinor, valueMinor: r.valueMinor,
+          stock: r.low ? 'low' : r.status,
+          customText: Object.values(r.custom ?? {}).join(' '),
+          ...Object.fromEntries(cf.map((f: any) => [`cf_${f.key}`, cfText(r, f)])),
+        }))} />
       {editing !== undefined && (
-        <Drawer title={editing ? `Edit ${editing.name}` : 'New product'}
+        <Drawer title="New product"
           sub="Prices in PKR. Stock changes go through movements, counts and transfers."
           onClose={() => setEditing(undefined)}>
           <ProductForm tenant={tenant} product={editing} customFields={customFields} categories={categories}

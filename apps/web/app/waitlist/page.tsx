@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, Suspense, useState } from 'react';
 import { ArrowLeft, ArrowRight, Clock, Layers, MessagesSquare, Tag } from 'lucide-react';
 import { act } from '../../lib/api';
+import { Blobby } from '@tectonic/ui';
 
 const BUSINESS_TYPES = [
   'Textile manufacturing',
@@ -168,7 +169,7 @@ function WaitlistForm() {
         </section>
 
         <aside className="wl-perks" aria-label="What founding members get">
-          <img src="/brand/mascot.png" alt="" width={84} height={84} />
+          <Blobby size={84} mood="happy" label="Blobby" />
           <h2>What founding members get</h2>
           {PERKS.map(({ icon: Icon, title, text }) => (
             <div className="wl-perk" key={title}>

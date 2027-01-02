@@ -1,5 +1,6 @@
 // Presentational helpers for Purchasing pages (server-safe, token vars only).
 import type { CSSProperties, ReactNode } from 'react';
+import { Blobby } from '@tectonic/ui';
 
 export const fmtDate = (iso?: string | null) => {
   if (!iso) return '—';
@@ -84,14 +85,20 @@ export function TableWrap({ children, label, minWidth = 640 }: { children: React
 }
 
 export function Empty({ text }: { text: string }) {
-  return <div style={{ ...card, color: 'var(--ink-muted)', textAlign: 'center', padding: 32 }}>{text}</div>;
+  return (
+    <div style={{ ...card, color: 'var(--ink-muted)', textAlign: 'center', padding: 32, display: 'grid', justifyItems: 'center', gap: 12 }}>
+      <Blobby size={56} mood="idle" decorative />
+      {text}
+    </div>
+  );
 }
 
 export function Kpi({ label, value, caption }: { label: string; value: string; caption?: string }) {
   return (
-    <div style={{ ...card, padding: 16 }}>
+    <div style={{ ...card, padding: 16, containerType: 'inline-size' }}>
       <div style={{ fontSize: 12, lineHeight: '16px', fontWeight: 600, color: 'var(--ink-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{label}</div>
-      <div style={{ fontSize: 'clamp(22px, 2.4vw, 32px)', lineHeight: '36px', fontWeight: 500, letterSpacing: '-0.03em', marginTop: 6, fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{value}</div>
+      {/* money shrinks to fit the card instead of breaking mid-number */}
+      <div style={{ fontSize: 'clamp(18px, 11cqi, 32px)', lineHeight: '36px', fontWeight: 500, letterSpacing: '-0.03em', marginTop: 6, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{value}</div>
       {caption ? <div style={{ ...muted, marginTop: 2 }}>{caption}</div> : null}
     </div>
   );
