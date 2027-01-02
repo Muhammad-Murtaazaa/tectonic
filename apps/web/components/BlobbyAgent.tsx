@@ -224,14 +224,14 @@ export default function BlobbyAgent({ slug, canAct }: { slug: string; canAct: bo
       {focus && <div className={s.focus} style={{ top: focus.top - 4, left: focus.left - 4, width: focus.width + 8, height: focus.height + 8 }} aria-hidden />}
       <div className={`${s.cursor} ${cursor.on ? s.cursorOn : ''} ${cursor.clicking ? s.clicking : ''}`}
         style={{ transform: `translate(${cursor.x}px, ${cursor.y}px)` }} aria-hidden>
-        <svg width="26" height="26" viewBox="0 0 24 24" className={s.arrow}><path d="M3 2l7.5 19 2.6-7.9L21 10.6z" /></svg>
+        <svg viewBox="0 0 24 24" className={s.arrow}><path d="M3 2l7.5 19 2.6-7.9L21 10.6z" /></svg>
         <span className={s.ripple} />
         <span className={s.tag}><BlobbyIcon mood={mood} size={18} />{say}</span>
       </div>
 
-      <section className={`${s.pill} ${answer ? s.pillTall : ''}`} role="dialog" aria-label="Blobby agent" aria-modal="false">
+      <section className={`${s.pill} ${answer ? s.pillTall : ''} ${running ? s.pillBusy : ''}`} role="dialog" aria-label="Blobby agent" aria-modal="false">
         <div className={s.head}>
-          <span data-agent-origin><Blobby ref={blobby} size={48} mood={mood} decorative sleepAfterMs={null} /></span>
+          <span data-agent-origin><Blobby ref={blobby} size={42} mood={mood} decorative sleepAfterMs={null} /></span>
           <div className={s.headText}>
             <div className={s.title}>{plan?.title ?? 'Blobby agent'}</div>
             <div className={s.say} role="status">{running && <LoaderCircle size={13} className={s.spin} aria-hidden />}{say}</div>
@@ -288,7 +288,7 @@ export default function BlobbyAgent({ slug, canAct }: { slug: string; canAct: bo
             <form className={s.ask} onSubmit={(e) => { e.preventDefault(); submit(); }}>
               <input ref={inputRef} value={task} onChange={(e) => setTask(e.target.value)} aria-label="Give Blobby a task or ask anything"
                 placeholder={phase === 'done' ? 'Give Blobby another task…' : 'Give Blobby a task or ask anything…'} />
-              <button type="submit" className={s.go} disabled={!task.trim()} aria-label="Start"><CornerDownLeft size={16} strokeWidth={2} /></button>
+              <button type="submit" className={s.go} disabled={!task.trim()} aria-label="Start"><CornerDownLeft size={15} strokeWidth={2.25} /></button>
             </form>
             {phase === 'idle' && (
               <div className={s.sugg} aria-label="Try">
@@ -297,7 +297,7 @@ export default function BlobbyAgent({ slug, canAct }: { slug: string; canAct: bo
             )}
           </>
         )}
-        <p className={s.fine}>Blobby opens pages, reads and fills in. You press Save or Approve. Esc to {running ? 'stop' : 'close'}.</p>
+        <p className={s.fine}>Blobby opens, reads and fills in. Saving and approving stay with you · Esc to {running ? 'stop' : 'close'}</p>
       </section>
     </>
   );
