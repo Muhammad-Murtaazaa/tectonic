@@ -169,11 +169,13 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
       return;
     }
     try {
-      const res: any = await act(b.action, { [b.idsKey]: eligible.map((r) => r.id) });
-      const n = res?.queued ?? res?.count ?? eligible.length;
-      toast.success(`${b.label}: ${n} done`, res?.skipped?.length ? { body: `${res.skipped.length} skipped` } : {});
+      await toast.promise(act<any>(b.action, { [b.idsKey]: eligible.map((r) => r.id) }), {
+        loading: `${b.label}: working on ${eligible.length}…`,
+        success: (res: any) => `${b.label}: ${res?.queued ?? res?.count ?? eligible.length} done${res?.skipped?.length ? `, ${res.skipped.length} skipped` : ''}`,
+        error: `${b.label} failed`,
+      });
       setSel(new Set()); router.refresh();
-    } catch (e: any) { toast.error(`${b.label} failed`, { body: e.message }); }
+    } catch { /* the toast shows the failure */ }
   };
 
   /* ---- inline edit ---- */

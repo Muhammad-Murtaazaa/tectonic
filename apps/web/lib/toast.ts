@@ -25,3 +25,16 @@ export function toast(t: ToastInput | string): number {
 }
 toast.success = (title: string, rest: Omit<ToastInput, 'title' | 'tone'> = {}) => toast({ ...rest, title, tone: 'positive' });
 toast.error = (title: string, rest: Omit<ToastInput, 'title' | 'tone'> = {}) => toast({ ...rest, title, tone: 'danger' });
+
+export const TOAST_PROMISE_EVENT = 'tectonic:toast-promise';
+export interface ToastPromise<T> {
+  promise: Promise<T>;
+  loading: string;
+  success: string | ((v: T) => string);
+  error: string | ((e: any) => string);
+}
+/** One toast that morphs from "working…" to done or failed. Returns the promise. */
+toast.promise = <T,>(promise: Promise<T>, msgs: Omit<ToastPromise<T>, 'promise'>): Promise<T> => {
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(TOAST_PROMISE_EVENT, { detail: { ...msgs, promise } }));
+  return promise;
+};

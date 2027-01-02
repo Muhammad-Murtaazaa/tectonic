@@ -1,3 +1,4 @@
+import '@bklit/ui/styles.css';
 import './globals.css';
 import '../../../packages/ui/src/ui.css';
 import '../../../packages/renderer/src/renderer.css';

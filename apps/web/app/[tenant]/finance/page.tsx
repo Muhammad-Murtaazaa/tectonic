@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BarsChart } from '../../../components/charts';
 import { ArrowDownCircle, ArrowUpCircle, Landmark, Plus, Sparkles, TrendingUp, Wallet } from 'lucide-react';
 import { can, fmtPKR } from '@tectonic/core';
 import { trialBalance } from '@tectonic/core/posting';
@@ -69,8 +70,6 @@ export default async function FinanceDashboard({
     if (type === 'income') m.revenue += (line.creditMinor || 0) - (line.debitMinor || 0);
     if (type === 'expense') m.expense += (line.debitMinor || 0) - (line.creditMinor || 0);
   }
-  const chartMax = Math.max(1, ...months.flatMap((m) => [Math.abs(m.revenue), Math.abs(m.expense)]));
-  const W = 640, H = 190, base = 160, groupW = W / months.length, barW = 26;
 
   const briefingParts: string[] = [];
   briefingParts.push(`I checked your ledger: cash and bank stand at ${fmtPKR(cashMinor)}, customers owe you ${fmtPKR(arMinor)}, and you owe suppliers ${fmtPKR(apMinor)}.`);
@@ -132,26 +131,9 @@ export default async function FinanceDashboard({
             <div className="fin-card">
               <h2>Profit &amp; loss trend</h2>
               <p className="fin-hint">Revenue vs expenses, last 6 months, posted entries only.</p>
-              <svg className="fin-chart" viewBox={`0 0 ${W} ${H}`} role="img"
-                aria-label={months.map((m) => `${m.label}: revenue ${fmtPKR(m.revenue)}, expenses ${fmtPKR(m.expense)}`).join('; ')}>
-                <line x1="0" y1={base} x2={W} y2={base} style={{ stroke: 'var(--chart-axis)' }} strokeWidth="1" />
-                {months.map((m, i) => {
-                  const x = i * groupW + groupW / 2;
-                  const rh = Math.max(2, (Math.abs(m.revenue) / chartMax) * 130);
-                  const eh = Math.max(2, (Math.abs(m.expense) / chartMax) * 130);
-                  return (
-                    <g key={m.key}>
-                      <rect x={x - barW - 3} y={base - rh} width={barW} height={rh} rx="4" style={{ fill: 'var(--chart-1)' }} />
-                      <rect x={x + 3} y={base - eh} width={barW} height={eh} rx="4" style={{ fill: 'var(--chart-2)' }} />
-                      <text x={x} y={base + 20} textAnchor="middle" fontSize="12" style={{ fill: 'var(--ink-muted)' }}>{m.label}</text>
-                    </g>
-                  );
-                })}
-              </svg>
-              <div className="fin-legend">
-                <span><i aria-hidden style={{ background: 'var(--chart-1)' }} />Revenue</span>
-                <span><i aria-hidden style={{ background: 'var(--chart-2)' }} />Expenses</span>
-              </div>
+              <BarsChart label="Revenue and expenses by month" aspect="16 / 7"
+                data={months.map((m) => ({ name: m.label, revenue: Math.max(0, m.revenue), expense: Math.max(0, m.expense) }))}
+                series={[{ key: 'revenue', label: 'Revenue' }, { key: 'expense', label: 'Expenses', color: 'var(--chart-2)' }]} />
               <table className="fin-sr-only">
                 <caption>Profit and loss by month, last 6 months</caption>
                 <thead><tr><th scope="col">Month</th><th scope="col">Revenue</th><th scope="col">Expenses</th></tr></thead>

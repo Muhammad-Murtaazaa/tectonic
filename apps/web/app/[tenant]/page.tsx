@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { Spark, TrendChart } from '../../components/charts';
+import { fmtValue } from '../../lib/chart-format';
 import { redirect } from 'next/navigation';
 import {
   ArrowUpRight, BarChart3, Calculator, CheckCircle2, Factory, Headset, KanbanSquare,
@@ -103,6 +105,26 @@ export default async function WorkspaceHome({ params }: { params: Promise<{ tena
 
   const openTasks = tasks.filter((t) => !t.done);
 
+  // Business pulse: 12 weekly buckets of real activity, for the sparklines.
+  const WEEK = 7 * 86400000;
+  const weekOf = (iso: unknown) => Math.floor((Date.now() - new Date(String(iso)).getTime()) / WEEK);
+  const weekly = (rows: any[], dateKey: string, value: (r: any) => number) => {
+    const out = Array(12).fill(0) as number[];
+    for (const r of rows) { const w = weekOf(r[dateKey] ?? r.createdAt); if (w >= 0 && w < 12) out[11 - w] += value(r); }
+    return out;
+  };
+  const issuedInv = invoices.filter((i: any) => OPEN(i.status) || i.status === 'paid');
+  const pulse = [
+    canSee('sales') && { key: 'sales', label: 'Invoiced · 12 weeks', values: weekly(issuedInv, 'issueDate', (i) => i.subtotalMinor ?? i.totalMinor ?? 0), money: true, href: `/${slug}/sales` },
+    canSee('sales') && { key: 'cash', label: 'Collected · 12 weeks', values: weekly(all('paymentsIn'), 'date', (p) => p.amountMinor ?? 0), money: true, href: `/${slug}/sales/invoices` },
+    canSee('inventory') && { key: 'stock', label: 'Stock moves · 12 weeks', values: weekly(all('stockMoves'), 'date', () => 1), money: false, href: `/${slug}/inventory/movements` },
+    canSee('purchasing') && { key: 'po', label: 'Purchase orders · 12 weeks', values: weekly(all('purchaseOrders'), 'orderDate', (p) => p.totalMinor ?? 0), money: true, href: `/${slug}/purchasing/orders` },
+  ].filter(Boolean) as { key: string; label: string; values: number[]; money: boolean; href: string }[];
+  const daily = canSee('sales') ? Array.from({ length: 30 }, (_, k) => {
+    const day = new Date(Date.now() - (29 - k) * 86400000).toISOString().slice(0, 10);
+    return { date: `${day}T12:00:00Z`, sales: issuedInv.filter((i: any) => String(i.issueDate).slice(0, 10) === day).reduce((a: number, i: any) => a + (i.subtotalMinor ?? 0), 0) };
+  }) : [];
+
   return (
     <div style={{ padding: '32px 24px 56px', maxWidth: 1240, margin: '0 auto', boxSizing: 'border-box' }}>
       <p style={{ color: 'var(--ink-muted)', margin: '0 0 4px', fontSize: 13 }}>{tenant.name} · Workspace</p>
@@ -136,6 +158,36 @@ export default async function WorkspaceHome({ params }: { params: Promise<{ tena
           </div>
         </div>
       </section>
+
+      {pulse.length > 0 && (
+        <section aria-label="Business pulse" style={{ marginBottom: 32 }}>
+          <h2 className="heading" style={{ margin: '0 0 16px' }}>Business pulse</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+            {pulse.map((p) => {
+              const total = p.values.reduce((a, v) => a + v, 0);
+              const last = p.values[11] ?? 0, prev = p.values[10] ?? 0;
+              const delta = prev ? Math.round(((last - prev) / prev) * 100) : null;
+              return (
+                <Link key={p.key} href={p.href} className="tx-pulse">
+                  <span className="tx-pulse-label">{p.label}</span>
+                  <span className="tx-pulse-row">
+                    <strong className="tt-num">{p.money ? fmtValue(total, 'money') : fmtValue(total)}</strong>
+                    <Spark values={p.values} label={`${p.label} trend`} color={p.key === 'cash' ? 'var(--chart-2)' : 'var(--chart-1)'} />
+                  </span>
+                  {delta !== null && <span className={`tx-delta ${delta >= 0 ? 'up' : 'down'}`}>{delta >= 0 ? '▲' : '▼'} {Math.abs(delta)}% vs last week</span>}
+                </Link>
+              );
+            })}
+          </div>
+          {daily.some((d) => d.sales > 0) && (
+            <div style={{ marginTop: 12, padding: 20, borderRadius: 20, background: 'var(--surface)', border: '1px solid var(--line)' }}>
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>Sales, last 30 days</h3>
+              <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--ink-muted)' }}>Invoices issued per day, before tax</p>
+              <TrendChart label="Sales per day, last 30 days" data={daily} series={[{ key: 'sales', label: 'Sales' }]} aspect="4 / 1" />
+            </div>
+          )}
+        </section>
+      )}
 
       <h2 className="heading" style={{ margin: '0 0 16px' }}>Your modules</h2>
       {groups.length === 0 ? (

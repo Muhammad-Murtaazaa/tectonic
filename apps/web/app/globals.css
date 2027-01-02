@@ -19,3 +19,38 @@ td .mono,td.mono,td:first-child>a,td:first-child>button{white-space:nowrap}
 :where(.sx-table,.inv-table,.fin-table,.rpt-table) tbody tr{transition:background-color .12s ease}
 :where(.sx-card,.inv-panel,.fin-card,.sx-kpi,.inv-kpi){transition:border-color .2s ease,box-shadow .2s ease}
 @media (prefers-reduced-motion:reduce){:where(.sx-btn,.inv-btn,.pur-btn,.fin-btn,.rpt-btn,.tt-btn):active{transform:none}}
+/* Bklit charts in Tectonic colours. Bklit sets its variables on every element
+   inside a dark theme, so the overrides sit on the chart frame and its children. */
+.tx-chart,.tx-chart *{
+  --bklit-foreground:var(--ink);--bklit-muted-foreground:var(--ink-muted);--bklit-border:var(--line);
+  --bklit-background:var(--surface);--bklit-card:var(--surface);--bklit-muted:var(--surface-muted);
+  --bklit-popover:var(--surface-raised);--bklit-popover-foreground:var(--ink);--bklit-ring:var(--line-strong);
+  --chart-background:var(--surface);--chart-foreground:var(--ink);--chart-foreground-muted:var(--ink-muted);
+  --chart-label:var(--ink-muted);--chart-crosshair:var(--line-strong);--chart-grid:var(--line);
+  --chart-tooltip-background:var(--surface-raised);--chart-tooltip-foreground:var(--ink);--chart-tooltip-muted:var(--ink-muted);
+  --chart-positive:var(--positive-text);--chart-negative:var(--danger-text);--bklit-font-mono:var(--font-mono);
+}
+.tx-chart{margin:8px 0 0;position:relative;font-family:var(--font-sans)}
+.tx-chart-empty{color:var(--ink-muted);font-size:14px;margin:16px 0}
+.tx-donut{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.tx-donut>:first-child{flex:none}
+.tx-donut-center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.tx-donut-center strong{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tx-donut-center span{font-size:12px;color:var(--ink-muted);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-legend{flex:1;min-width:200px}
+.tx-spark{display:inline-block;vertical-align:middle}
+/* Sileo toasts: success in Tectonic lime, the rest from the status tokens. */
+[data-sileo-viewport]{--sileo-state-success:var(--lime);--sileo-state-error:var(--danger-text);--sileo-state-warning:var(--warning-text);--sileo-state-info:var(--chart-2);--sileo-state-action:var(--lime)}
+.tx-pulse{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:20px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.tx-pulse:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow-float)}
+.tx-pulse-label{font-size:13px;color:var(--ink-muted)}
+.tx-pulse-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.tx-pulse-row strong{font-size:22px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.tx-delta{font-size:12px;font-variant-numeric:tabular-nums}
+.tx-delta.up{color:var(--positive-text)}.tx-delta.down{color:var(--danger-text)}
+@media (prefers-reduced-motion:reduce){.tx-pulse:hover{transform:none}}
+[data-sileo-viewport] [data-sileo-title]{text-transform:none;letter-spacing:-.005em}
+[data-sileo-viewport] [data-sileo-toast]{font-family:var(--font-sans);filter:drop-shadow(0 12px 28px rgb(0 0 0 / .45))}
+.tx-chart-skel{width:100%;border-radius:12px;background:linear-gradient(90deg,var(--surface-muted),var(--surface-strong),var(--surface-muted));background-size:200% 100%;animation:txShimmer 1.4s ease-in-out infinite}
+@keyframes txShimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.tx-chart-skel{animation:none}}

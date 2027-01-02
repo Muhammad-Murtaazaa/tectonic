@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BarsChart, ShareDonut } from '../../../components/charts';
 import { fmtDate, fmtMoney, fmtQty, inv } from './_data';
 
 export default async function InventoryDashboard({ params }: { params: Promise<{ tenant: string }> }) {
@@ -23,11 +24,9 @@ export default async function InventoryDashboard({ params }: { params: Promise<{
       out: inWeek.filter((m: any) => (m.qty ?? 0) < 0).reduce((a: number, m: any) => a - m.qty, 0),
     };
   });
-  const maxWeek = Math.max(1, ...weeks.flatMap((w) => [w.inn, w.out]));
   const byCat = new Map<string, number>();
   for (const r of d.levelRows) byCat.set(r.category || 'Uncategorised', (byCat.get(r.category || 'Uncategorised') ?? 0) + r.valueMinor);
   const cats = [...byCat.entries()].sort((a:any,b:any) => b[1] - a[1]);
-  const chartVars = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
   const worst = low[0];
   return (<>
     <div className="inv-head">
@@ -58,24 +57,13 @@ export default async function InventoryDashboard({ params }: { params: Promise<{
     </section>
     <section className="inv-grid2">
       <div className="inv-panel"><h2>Stock in and out</h2><div className="psub">Units per week · last 8 weeks</div>
-        <div className="inv-bars" role="img" aria-label={`Units per week, last 8 weeks. ${weeks.map((w) => `Week of ${w.label}: received ${fmtQty(w.inn)}, issued ${fmtQty(w.out)}`).join('. ')}`}>
-          {weeks.map((w) => (
-          <div className="inv-barcol" key={w.label} aria-hidden="true"><div className="inv-bargrp">
-            <div className="inv-bar in" style={{ height: `${Math.max(2, (w.inn / maxWeek) * 100)}%` }} title={`In ${fmtQty(w.inn)}`} />
-            <div className="inv-bar out" style={{ height: `${Math.max(2, (w.out / maxWeek) * 100)}%` }} title={`Out ${fmtQty(w.out)}`} />
-          </div><span className="inv-small">{w.label}</span></div>))}
-        </div>
-        <div className="inv-legend"><span><span className="inv-swatch" style={{ background: 'var(--chart-1)' }} aria-hidden="true" />Received {fmtQty(weeks.reduce((a, w) => a + w.inn, 0))}</span><span><span className="inv-swatch" style={{ background: 'var(--chart-2)' }} aria-hidden="true" />Issued {fmtQty(weeks.reduce((a, w) => a + w.out, 0))}</span></div>
+        <BarsChart label="Units received and issued per week" format="qty" aspect="16 / 8"
+          data={weeks.map((w) => ({ name: w.label, received: w.inn, issued: w.out }))}
+          series={[{ key: 'received', label: 'Received' }, { key: 'issued', label: 'Issued', color: 'var(--chart-2)' }]} />
       </div>
       <div className="inv-panel"><h2>Value by category</h2><div className="psub">{fmtMoney(totalValue)} total</div>
-        {cats.length ? (<>
-          <div className="inv-break" role="img" aria-label={`Stock value by category: ${cats.map(([c, v]) => `${c} ${fmtMoney(v)}`).join(', ')}`}>
-            {cats.map(([c, v], i) => (
-            <div key={c} aria-hidden="true" style={{ width: `${totalValue > 0 && v > 0 ? (v / totalValue) * 100 : 0}%`, background: chartVars[i % chartVars.length] }} title={`${c} ${fmtMoney(v)}`} />))}
-          </div>
-          {cats.map(([c, v], i) => <div key={c} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '4px 0' }}>
-            <span><span className="inv-swatch" style={{ background: chartVars[i % chartVars.length] }} aria-hidden="true" />{c}</span><strong>{fmtMoney(v)}</strong></div>)}
-        </>) : <div className="inv-empty">No stock value yet. Receive stock from Movements.</div>}
+        {cats.length ? <ShareDonut label="Stock value by category" total="Stock value" data={cats.map(([c, v]) => ({ label: c, value: v }))} />
+          : <div className="inv-empty">No stock value yet. Receive stock from Movements.</div>}
       </div>
     </section>
     <section className="inv-grid11">

@@ -53,12 +53,14 @@ export default function ApprovalsInbox({ slug }: { slug: string }) {
     const before = items;
     setItems((xs) => (xs || []).filter((x) => x.id !== it.id)); // optimistic
     try {
-      await act(call.action, call.input);
-      toast.success(yes ? `Approved: ${it.title}` : `Rejected: ${it.title}`, { body: yes ? 'Saved and recorded in the audit log.' : 'Nothing was posted.' });
+      await toast.promise(act(call.action, call.input), {
+        loading: yes ? `Approving ${it.title}…` : `Rejecting ${it.title}…`,
+        success: yes ? `Approved: ${it.title}` : `Rejected: ${it.title}`,
+        error: `Could not ${yes ? 'approve' : 'reject'} ${it.title}`,
+      });
       router.refresh();
-    } catch (e: any) {
+    } catch {
       setItems(before);
-      toast.error(`Could not ${yes ? 'approve' : 'reject'} ${it.title}`, { body: e.message });
     } finally { setBusy(null); }
   }, [busy, items, router]);
 
