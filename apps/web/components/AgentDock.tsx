@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowUpRight, BellRing, Check, ChevronRight, ListChecks, LoaderCircle, Maximize2, Mic, MicOff,
-  Minimize2, Send, Sparkles, Truck, X,
+  Minimize2, MousePointerClick, Send, Sparkles, Truck, X,
 } from 'lucide-react';
 import { Blobby, BlobbyIcon, type BlobbyHandle, type BlobbyMood } from '@tectonic/ui';
 import { act, postJson } from '../lib/api';
@@ -205,6 +205,10 @@ export default function AgentDock({ slug, path, canAct, initialAsk, modKey, onCl
           <div className={s.where}>On {where}</div>
         </div>
         <div className={s.stageBtns}>
+          <button type="button" className={s.iconBtn} onClick={() => { onClose(); window.dispatchEvent(new Event('tectonic:agent-mode')); }}
+            aria-label="Let Blobby do it: open agent mode" title="Let Blobby do it (agent mode)">
+            <MousePointerClick size={16} strokeWidth={1.75} />
+          </button>
           <button type="button" className={s.iconBtn} onClick={() => setWide((w) => !w)} aria-label={wide ? 'Make the panel narrow' : 'Make the panel wide'} aria-pressed={wide}>
             {wide ? <Minimize2 size={16} strokeWidth={1.75} /> : <Maximize2 size={16} strokeWidth={1.75} />}
           </button>

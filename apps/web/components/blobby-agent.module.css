@@ -1,0 +1,90 @@
+/* Blobby agent mode (BlobbyAgent.tsx). Tokens only; the glow colours are --agent-glow-*. */
+@property --agent-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+/* Siri-style glowing screen edge */
+.glow{position:fixed;inset:0;z-index:200;pointer-events:none;--agent-angle:0deg;animation:agent-spin 5s linear infinite, agent-in .45s ease-out}
+.glow::before,.glow::after{content:"";position:absolute;inset:0;padding:3px;border-radius:inherit;
+  background:conic-gradient(from var(--agent-angle),var(--agent-glow-1),var(--agent-glow-2),var(--agent-glow-3),var(--agent-glow-4),var(--agent-glow-1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glow::after{padding:14px;filter:blur(22px);opacity:.75}
+.glowFast{animation-duration:1.8s,.45s}
+.glowFast::after{opacity:1}
+@keyframes agent-spin{to{--agent-angle:360deg}}
+@keyframes agent-in{from{opacity:0}}
+
+/* while Blobby works, clicks on the page wait (the pill and Stop stay live) */
+.shield{position:fixed;inset:0;z-index:198;cursor:progress}
+
+.rowMark{position:fixed;z-index:199;pointer-events:none;border-radius:8px;background:color-mix(in srgb,var(--lime) 14%,transparent);box-shadow:inset 3px 0 0 var(--lime);animation:agent-in .2s ease-out}
+.focus{position:fixed;z-index:199;pointer-events:none;border-radius:12px;border:2px solid var(--lime);box-shadow:0 0 0 6px color-mix(in srgb,var(--lime) 22%,transparent),0 0 28px color-mix(in srgb,var(--lime) 45%,transparent);transition:top .5s cubic-bezier(.2,.8,.2,1),left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1)}
+
+/* Blobby's cursor */
+.cursor{position:fixed;top:0;left:0;z-index:210;pointer-events:none;opacity:0;transition:transform .65s cubic-bezier(.3,.9,.25,1),opacity .25s ease}
+.cursorOn{opacity:1}
+.arrow{display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.arrow path{fill:var(--lime);stroke:var(--on-lime);stroke-width:1.6;stroke-linejoin:round}
+.clicking .arrow{transform:scale(.86);transition:transform .12s ease}
+.ripple{position:absolute;top:-10px;left:-10px;width:24px;height:24px;border-radius:9999px;border:2px solid var(--lime);opacity:0}
+.clicking .ripple{animation:agent-ripple .45s ease-out}
+@keyframes agent-ripple{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(2.2)}}
+.tag{position:absolute;top:24px;left:18px;display:inline-flex;align-items:center;gap:6px;max-width:260px;padding:5px 10px 5px 5px;border-radius:9999px;background:var(--inverse);color:var(--on-inverse);font-size:12px;line-height:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:var(--shadow-float)}
+
+/* the command pill */
+.pill{position:fixed;z-index:205;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(640px,calc(100vw - 24px));max-height:min(72vh,640px);display:flex;flex-direction:column;gap:12px;padding:14px 14px 10px;border-radius:24px;
+  background:color-mix(in srgb,var(--surface-raised) 88%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid color-mix(in srgb,var(--lime) 35%,var(--line));box-shadow:var(--shadow-float),0 0 0 6px var(--lime-tint);animation:pill-in .35s cubic-bezier(.2,.9,.2,1)}
+@keyframes pill-in{from{opacity:0;transform:translate(-50%,16px) scale(.98)}}
+.pillTall{overflow-y:auto}
+.head{display:flex;align-items:center;gap:12px}
+.headText{flex:1;min-width:0;display:grid;gap:3px}
+.title{font-size:15px;line-height:20px;font-weight:700;letter-spacing:-.01em}
+.say{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.dots{list-style:none;margin:2px 0 0;padding:0;display:flex;gap:4px}
+.dots li{width:16px;height:4px;border-radius:9999px;background:var(--line-strong);transition:background-color .3s ease,width .3s ease}
+.dots .dotNow{background:var(--lime);width:28px;animation:agent-pulse 1s ease-in-out infinite}
+.dots .dotDone{background:var(--lime-text)}
+@keyframes agent-pulse{50%{opacity:.45}}
+.stop{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:9999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:13px;font-weight:650;cursor:pointer}
+.x{width:34px;height:34px;display:grid;place-items:center;border-radius:9999px;border:0;background:transparent;color:var(--ink-muted);cursor:pointer}
+.x:hover,.stop:hover{background:var(--surface-strong);color:var(--ink)}
+.stop:focus-visible,.x:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+.answer{display:grid;gap:10px;animation:agent-in .3s ease-out}
+.headline{margin:0;font-size:14px;line-height:21px}
+.stat{font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.row{width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;text-align:start;cursor:pointer}
+.row:disabled{cursor:default}
+.row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--ink-subtle);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt{margin-inline-start:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row:not(:disabled):hover{border-color:color-mix(in srgb,var(--lime) 50%,var(--line))}
+.more{font-size:12px;color:var(--ink-subtle);padding-inline-start:4px}
+.card{display:grid;gap:8px;padding:12px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--lime) 45%,var(--line));background:var(--surface)}
+.card p{margin:0;font-size:13px;line-height:19px;color:var(--ink-muted)}
+.cardBtns{display:flex;gap:8px}
+.approve,.reject{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:9999px;font-size:13px;font-weight:650;cursor:pointer}
+.approve{border:0;background:var(--lime);color:var(--on-lime)}
+.reject{border:1px solid var(--line-strong);background:transparent;color:var(--ink)}
+.result{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--lime-text)}
+.err{font-size:13px;color:var(--danger-text)}
+
+.ask{display:flex;gap:8px;align-items:center;padding:6px 6px 6px 14px;border-radius:9999px;border:1px solid var(--line-strong);background:var(--surface)}
+.ask:focus-within{border-color:var(--lime-text);box-shadow:var(--focus-ring)}
+.ask input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;outline:none;height:36px}
+.go{width:36px;height:36px;border-radius:9999px;border:0;background:var(--lime);color:var(--on-lime);display:grid;place-items:center;cursor:pointer}
+.go:disabled{opacity:.4;cursor:default}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}
+.sugg button{padding:6px 12px;border-radius:9999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
+.sugg button:hover{background:var(--surface-strong)}
+.sugg button:focus-visible,.go:focus-visible,.row:focus-visible,.approve:focus-visible,.reject:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.fine{margin:0;font-size:11px;line-height:14px;color:var(--ink-subtle);text-align:center}
+.spin{animation:agent-rot .8s linear infinite}
+@keyframes agent-rot{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  .glow{animation:none}
+  .cursor,.focus{transition:none}
+  .pill,.answer,.rowMark{animation:none}
+  .dots .dotNow,.spin{animation:none}
+}

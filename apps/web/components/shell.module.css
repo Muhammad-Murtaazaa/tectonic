@@ -147,6 +147,11 @@
   .paletteFoot{display:none}
   .scrim{padding:16px}
 }
+.agentBtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 7px;border-radius:9999px;border:1px solid color-mix(in srgb,var(--lime) 45%,var(--line));background:var(--lime-tint);color:var(--ink);font-size:13px;font-weight:650;cursor:pointer;position:relative;overflow:hidden}
+.agentBtn::after{content:"";position:absolute;inset:-2px;border-radius:inherit;background:conic-gradient(from 0deg,transparent 70%,var(--agent-glow-2),var(--agent-glow-3),transparent);opacity:0;transition:opacity .2s ease;pointer-events:none;mix-blend-mode:screen}
+.agentBtn:hover::after{opacity:.5}
+.agentBtn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+@media (max-width:640px){.agentBtn span{display:none}.agentBtn{padding:0 7px}}
 .narrowOnly{display:none}
 .agentFab{display:none}
 @media (max-width:640px){

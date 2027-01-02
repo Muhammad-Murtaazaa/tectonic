@@ -7,8 +7,9 @@ import {
   Factory, Headset, KanbanSquare, LoaderCircle, LogOut, Menu, Moon, Package,
   PanelLeftOpen, Search, Settings, ShoppingCart, Sparkles, Sun,
   TrendingUp, Truck, Users, Workflow, X, Languages } from 'lucide-react';
-import { Blobby } from '@tectonic/ui';
+import { Blobby, BlobbyIcon } from '@tectonic/ui';
 import AgentDock from './AgentDock';
+import BlobbyAgent, { AGENT_MODE_EVENT } from './BlobbyAgent';
 import { act, postJson } from '../lib/api';
 import LocaleToggle from './LocaleToggle';
 export { applyLocale } from '../lib/i18n';
@@ -390,6 +391,10 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
               {theme === 'dark' ? <Sun size={18} strokeWidth={1.5} /> : <Moon size={18} strokeWidth={1.5} />}
             </button>
             <span className={s.wideOnly}><LocaleToggle /></span>
+            <button type="button" className={s.agentBtn} onClick={() => window.dispatchEvent(new Event(AGENT_MODE_EVENT))}
+              aria-keyshortcuts="Meta+Period Control+Period" aria-label={`Blobby agent: give him a task (${modKey}.)`} title={`Blobby agent  ${modKey}.`}>
+              <BlobbyIcon mood="happy" size={22} /><span>Agent</span>
+            </button>
             <button type="button" className={`${s.iconBtn} ${s.lime} ${s.sparkBtn}`} onClick={openDock}
               aria-keyshortcuts="Meta+J Control+J" aria-label={`Ask Tectonic (${modKey}J)`}>
               <Sparkles size={18} strokeWidth={1.5} />
@@ -437,6 +442,7 @@ export default function Shell({ tenant: tenantProp, user, modules, permissions, 
           <Blobby size={52} mood="idle" interactive={false} followPointer={false} sleepAfterMs={60000} decorative />
         </button>
       )}
+      <BlobbyAgent slug={slug} canAct={canAct} />
       {dockOpen && <AgentDock slug={slug} path={pathname} canAct={canAct} initialAsk={initialAsk} modKey={modKey} onClose={() => closeDock()} />}
     </div>
   );
