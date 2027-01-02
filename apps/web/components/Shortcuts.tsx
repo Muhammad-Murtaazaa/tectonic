@@ -1,6 +1,7 @@
 'use client';
 import { X } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { takeOpenNew } from '../lib/engage';
 import { useEffect, useRef, useState } from 'react';
 import s from './workspace.module.css';
 
@@ -30,6 +31,17 @@ const SHEET: [string, [string, string][]][] = [
   ['Approvals', [['A', 'Approve the focused item'], ['R', 'Reject it'], ['J / K', 'Move between items']]],
 ];
 
+/** Click the page's primary "New …" control. Returns whether one was found. */
+export function clickNew(): boolean {
+  const main = document.getElementById('shell-main');
+  const explicit = main?.querySelector<HTMLElement>('[data-shortcut="new"]');
+  const byText = [...(main?.querySelectorAll<HTMLElement>('button, a') ?? [])]
+    .find((b) => b.offsetParent && /^\s*(\+\s*)?(new|add)\b/i.test(b.textContent || ''));
+  const target = explicit || byText;
+  target?.click();
+  return !!target;
+}
+
 export function typingIn(el: EventTarget | null): boolean {
   const t = el as HTMLElement | null;
   if (!t || !t.tagName) return false;
@@ -44,6 +56,14 @@ export default function Shortcuts({ slug, modules }: { slug: string; modules: st
   const leaderTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const closeRef = useRef<HTMLButtonElement>(null);
   const go = GO.filter((g) => !g.module || modules.includes(g.module));
+  const pathname = usePathname();
+  // A palette action like "New customer" navigates, then opens the form here.
+  useEffect(() => {
+    if (!takeOpenNew()) return;
+    let tries = 0;
+    const t = setInterval(() => { if (clickNew() || ++tries > 20) clearInterval(t); }, 150);
+    return () => clearInterval(t);
+  }, [pathname]);
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
@@ -65,12 +85,7 @@ export default function Shortcuts({ slug, modules }: { slug: string; modules: st
         return;
       }
       if (e.key === 'n' || e.key === 'N') {
-        const main = document.getElementById('shell-main');
-        const explicit = main?.querySelector<HTMLElement>('[data-shortcut="new"]');
-        const byText = [...(main?.querySelectorAll<HTMLElement>('button, a') ?? [])]
-          .find((b) => b.offsetParent && /^\s*(\+\s*)?(new|add)\b/i.test(b.textContent || ''));
-        const target = explicit || byText;
-        if (target) { e.preventDefault(); target.click(); }
+        if (clickNew()) e.preventDefault();
       }
     };
     window.addEventListener('keydown', onKey);

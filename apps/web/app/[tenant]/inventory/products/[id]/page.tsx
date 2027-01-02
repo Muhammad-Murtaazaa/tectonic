@@ -67,6 +67,6 @@ export default async function ProductPage({ params }: { params: Promise<{ tenant
           <td>{d.userName(m.createdBy)}</td></tr>)}</tbody></table></div>
       : <div className="inv-empty">No movements yet for this product.</div>}
     </section>
-    <section className="inv-panel"><ActivityTimeline id={p.id} /></section>
+    <section className="inv-panel"><ActivityTimeline id={p.id} entity="product" label={p.name} /></section>
   </>);
 }

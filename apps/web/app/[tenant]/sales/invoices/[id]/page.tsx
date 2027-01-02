@@ -80,7 +80,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ tenant
           </section>
         </div>
       </div>
-      <div className="sx-card"><ActivityTimeline id={inv.id} /></div>
+      <div className="sx-card"><ActivityTimeline id={inv.id} entity="invoice" label={inv.number} /></div>
     </main>
   );
 }

@@ -8,6 +8,8 @@ import {
   Area, AreaChart, AreaSparkline, Bar, BarChart, BarXAxis, BarYAxis, ChartLegend, ChartTooltip, FunnelChart, Gauge, Grid,
   LineSparkline, PieCenter, PieChart, PieSlice, XAxis, YAxis,
 } from '@bklit/ui';
+import { ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
 import { fmtValue, type Fmt } from '../lib/chart-format';
 
@@ -34,9 +36,9 @@ function Frame({ children, label, aspect }: { children: ReactNode; label: string
 }
 
 /** A card that frames a chart: title, headline figure, change chip and optional controls. */
-export function ChartCard({ title, sub, value, delta, deltaLabel = 'vs previous', controls, children, glow = true, className }: {
+export function ChartCard({ title, sub, value, delta, deltaLabel = 'vs previous', controls, children, glow = true, className, href }: {
   title: string; sub?: string; value?: string; delta?: number | null; deltaLabel?: string; controls?: ReactNode;
-  children: ReactNode; glow?: boolean; className?: string;
+  children: ReactNode; glow?: boolean; className?: string; href?: string;
 }) {
   return (
     <section className={`tx-card ${glow ? 'tx-card-glow' : ''} ${className || ''}`}>
@@ -45,7 +47,12 @@ export function ChartCard({ title, sub, value, delta, deltaLabel = 'vs previous'
           <h3>{title}</h3>
           {sub && <p>{sub}</p>}
         </div>
-        {controls && <div className="tx-card-controls">{controls}</div>}
+        {(controls || href) && (
+          <div className="tx-card-controls">
+            {controls}
+            {href && <Link href={href} className="tx-card-open" aria-label={`Open ${title}`} title="Open the list behind this"><ArrowUpRight size={15} /></Link>}
+          </div>
+        )}
       </header>
       {(value || delta != null) && (
         <div className="tx-card-figure">

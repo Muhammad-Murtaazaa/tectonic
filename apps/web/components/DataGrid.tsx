@@ -64,6 +64,19 @@ export default function DataGrid({ list, caption, columns, rows, filters = [], b
   const router = useRouter();
   const initial = useMemo<GridState>(() => ({ ...BLANK, sort: defaultSort, hidden: columns.filter((c) => c.hidden).map((c) => c.key) }), [columns, defaultSort]);
   const [st, setSt] = useState<GridState>(initial);
+  // Deep links from dashboards: ?q=text&f.status=overdue,issued&sort=balanceMinor:desc
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const filtersFromUrl: Record<string, string[]> = {};
+    p.forEach((v, k) => { if (k.startsWith('f.') && filters.some((f) => f.key === k.slice(2))) filtersFromUrl[k.slice(2)] = v.split(',').filter(Boolean); });
+    const [sk, sd] = (p.get('sort') || '').split(':');
+    const sort = sk && columns.some((c) => c.key === sk) ? { key: sk, dir: (sd === 'asc' ? 'asc' : 'desc') as 'asc' | 'desc' } : null;
+    if (p.get('q') || Object.keys(filtersFromUrl).length || sort) {
+      setSt((x) => ({ ...x, q: p.get('q') || x.q, filters: { ...x.filters, ...filtersFromUrl }, sort: sort || x.sort }));
+      requestAnimationFrame(() => rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [views, setViews] = useState<View[]>([]);
   const [viewId, setViewId] = useState<string | null>(null);
   const [naming, setNaming] = useState(false);

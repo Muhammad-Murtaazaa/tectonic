@@ -109,7 +109,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ tenan
           {c.address ? <p className="sx-muted">{c.address}</p> : null}
         </section>
       </div>
-      <div className="sx-card"><ActivityTimeline id={c.id} /></div>
+      <div className="sx-card"><ActivityTimeline id={c.id} entity="customer" label={c.name} /></div>
     </main>
   );
 }

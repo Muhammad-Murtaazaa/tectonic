@@ -190,3 +190,13 @@
 @media (max-width:640px){.menuWide{position:fixed;inset-inline:8px;top:64px;width:auto}}
 /* Keep the top bar on one line on desktop: the search gives way first. */
 @media (min-width:1024px){.topbar{flex-wrap:nowrap}.topRight{flex-wrap:nowrap;flex:none}.searchBtn{min-width:180px;flex:1 1 180px}.crumb{flex:0 1 auto;overflow:hidden}.crumb>*{overflow:hidden;text-overflow:ellipsis}}
+
+/* pin this page + pinned list */
+.pinBtn{display:inline-grid;place-items:center;width:26px;height:26px;margin-inline-start:2px;border:0;border-radius:8px;background:none;color:var(--ink-subtle);cursor:pointer;flex:none;transition:color .15s ease,background-color .15s ease,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.pinBtn:hover{background:var(--surface-strong);color:var(--ink)}
+.pinOn{color:var(--lime-text)}
+.pinOn svg{fill:currentColor}
+.pinBtn:active{transform:scale(.85)}
+.pinLink{font-weight:400;font-size:13.5px;text-decoration:none}
+.pinStar{color:var(--lime-text);fill:color-mix(in srgb,var(--lime) 35%,transparent)}
+.paletteAction{color:var(--lime-text)}

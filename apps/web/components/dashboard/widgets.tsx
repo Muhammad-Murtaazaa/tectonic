@@ -95,46 +95,46 @@ export function renderWidget(id: string, { data, slug, size }: WidgetCtx): React
     case 'kpi.collected': return s && <Kpi size={size} icon={<HandCoins size={16} />} label="Collected · 12 weeks" value={fmtValue(sum(s.weeklyCollected), 'money')}
       delta={wow(s.weeklyCollected)} sub="vs last week" spark={s.weeklyCollected} color="var(--chart-2)" href={`/${slug}/sales/invoices`} />;
     case 'kpi.receivable': return s && <Kpi size={size} icon={<Banknote size={16} />} label="Receivable" value={fmtValue(s.receivable, 'money')}
-      sub={s.overdueCount ? `${s.overdueCount} invoices overdue` : 'Nothing overdue'} color="var(--chart-4)" href={`/${slug}/sales/customers`}
+      sub={s.overdueCount ? `${s.overdueCount} invoices overdue` : 'Nothing overdue'} color="var(--chart-4)" href={`/${slug}/sales/invoices?f.status=overdue&sort=balanceMinor:desc`}
       progress={{ value: s.receivable ? (s.overdue / s.receivable) * 100 : 0, label: `${fmtValue(s.overdue, 'money')} overdue · ${s.receivable ? Math.round((s.overdue / s.receivable) * 100) : 0}% of receivable` }} />;
     case 'kpi.cash': return f && <Kpi size={size} icon={<Banknote size={16} />} label="Cash & bank" value={fmtValue(f.cash, 'money')}
       sub="net flow per week" spark={f.weeklyNet} color="var(--chart-2)" href={`/${slug}/finance`} />;
     case 'kpi.stock': return inv && <Kpi size={size} icon={<Boxes size={16} />} label="Stock value" value={fmtValue(inv.stockValue, 'money')}
-      sub={inv.lowCount ? `${inv.lowCount} items running low` : 'Nothing below reorder point'} spark={inv.weeklyMoves} color="var(--chart-5)" href={`/${slug}/inventory`} />;
+      sub={inv.lowCount ? `${inv.lowCount} items running low` : 'Nothing below reorder point'} spark={inv.weeklyMoves} color="var(--chart-5)" href={`/${slug}/inventory/products?f.stock=low`} />;
     case 'kpi.purchases': return p && <Kpi size={size} icon={<ShoppingCart size={16} />} label="Purchase orders · 12 weeks" value={fmtValue(sum(p.weeklyPo), 'money')}
-      sub={`${p.openPo} open · ${fmtValue(p.openPoValue, 'money')}`} spark={p.weeklyPo} color="var(--chart-3)" href={`/${slug}/purchasing/orders`} />;
+      sub={`${p.openPo} open · ${fmtValue(p.openPoValue, 'money')}`} spark={p.weeklyPo} color="var(--chart-3)" href={`/${slug}/purchasing/orders?f.status=pending_approval,approved,part_received`} />;
     case 'chart.sales': return s && <SalesTrend data={s} size={size} />;
     case 'chart.monthly': return s && (
-      <ChartCard title="Invoiced vs collected" sub="Last six months" value={fmtValue(sum(s.monthly.map((m) => m.invoiced)), 'money')}>
+      <ChartCard href={`/${slug}/sales/invoices`} title="Invoiced vs collected" sub="Last six months" value={fmtValue(sum(s.monthly.map((m) => m.invoiced)), 'money')}>
         <TrendChart label="Invoiced and collected by month" data={s.monthly} aspect={wide ? '4 / 1' : '16 / 7'}
           series={[{ key: 'invoiced', label: 'Invoiced' }, { key: 'collected', label: 'Collected', color: 'var(--chart-2)' }]} />
       </ChartCard>);
     case 'chart.pipeline': return s && (
-      <ChartCard title="Pipeline by stage" sub={`${s.pipeline.reduce((a, x) => a + x.count, 0)} open deals`} value={fmtValue(sum(s.pipeline.map((x) => x.value)), 'money')}>
+      <ChartCard href={`/${slug}/sales/pipeline`} title="Pipeline by stage" sub={`${s.pipeline.reduce((a, x) => a + x.count, 0)} open deals`} value={fmtValue(sum(s.pipeline.map((x) => x.value)), 'money')}>
         <BarsChart label="Open pipeline by stage" horizontal aspect={wide ? '4 / 1' : '16 / 8'} data={s.pipeline.map((x) => ({ name: x.name, value: x.value }))}
           series={[{ key: 'value', label: 'Open value' }]} />
       </ChartCard>);
     case 'chart.customers': return s && (
-      <ChartCard title="Top customers owing" sub="Largest open balances" value={fmtValue(sum(s.topCustomers.map((x) => x.value)), 'money')}>
+      <ChartCard href={`/${slug}/sales/customers?sort=outstandingMinor:desc`} title="Top customers owing" sub="Largest open balances" value={fmtValue(sum(s.topCustomers.map((x) => x.value)), 'money')}>
         {s.topCustomers.length ? <BarsChart label="Top customers by balance" horizontal aspect={wide ? '4 / 1' : '16 / 8'}
           data={s.topCustomers.map((x) => ({ name: x.name.length > 18 ? `${x.name.slice(0, 17)}…` : x.name, value: x.value }))}
           series={[{ key: 'value', label: 'Balance', color: 'var(--chart-4)' }]} /> : <p className="tx-chart-empty">Nobody owes you anything.</p>}
       </ChartCard>);
     case 'chart.collection': return s && (
-      <ChartCard title="Collection rate" sub="Cash in as a share of sales, 90 days" glow={false}>
+      <ChartCard href={`/${slug}/sales/invoices?f.status=overdue`} title="Collection rate" sub="Cash in as a share of sales, 90 days" glow={false}>
         <ScoreGauge value={s.collectionRate} label="Collection rate" caption="collected" />
       </ChartCard>);
     case 'chart.pnl': return f && (
-      <ChartCard title="Revenue vs expenses" sub="Posted entries, last six months · net result" value={fmtValue(sum(f.pnl.map((m) => m.revenue - m.expense)), 'money')}>
+      <ChartCard href={`/${slug}/finance`} title="Revenue vs expenses" sub="Posted entries, last six months · net result" value={fmtValue(sum(f.pnl.map((m) => m.revenue - m.expense)), 'money')}>
         <BarsChart label="Revenue and expenses by month" aspect={wide ? '4 / 1' : '16 / 8'} data={f.pnl}
           series={[{ key: 'revenue', label: 'Revenue' }, { key: 'expense', label: 'Expenses', color: 'var(--chart-2)' }]} />
       </ChartCard>);
     case 'chart.category': return inv && (
-      <ChartCard title="Stock by category" sub="Value at average cost">
+      <ChartCard href={`/${slug}/inventory/products`} title="Stock by category" sub="Value at average cost">
         <ShareDonut label="Stock value by category" total="Stock value" data={inv.byCategory} size={190} />
       </ChartCard>);
     case 'chart.flow': return inv && (
-      <ChartCard title="Stock in and out" sub="Units per week, last 8 weeks" value={`${fmtValue(sum(inv.flow.map((w) => w.received)), 'qty')} in`}>
+      <ChartCard href={`/${slug}/inventory/movements`} title="Stock in and out" sub="Units per week, last 8 weeks" value={`${fmtValue(sum(inv.flow.map((w) => w.received)), 'qty')} in`}>
         <BarsChart label="Units received and issued per week" format="qty" aspect={wide ? '4 / 1' : '16 / 8'} data={inv.flow}
           series={[{ key: 'received', label: 'Received' }, { key: 'issued', label: 'Issued', color: 'var(--chart-2)' }]} />
       </ChartCard>);

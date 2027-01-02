@@ -27,6 +27,15 @@ export default function DashboardWall({ slug, data, available, initialLayout }: 
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const change = (next: Tile[]) => { dirty.current = true; setLayout(next); };
+  // ?customize=1 (from search or the setup guide) opens edit mode.
+  useEffect(() => {
+    const u = new URL(window.location.href);
+    if (u.searchParams.get('customize') === '1') {
+      setEditing(true);
+      u.searchParams.delete('customize'); window.history.replaceState(null, '', u.pathname + u.search);
+      requestAnimationFrame(() => document.getElementById('dash-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }, []);
   // Save shortly after each change, per member.
   useEffect(() => {
     if (!dirty.current) return;

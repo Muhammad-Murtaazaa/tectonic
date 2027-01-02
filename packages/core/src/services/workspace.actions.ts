@@ -11,7 +11,7 @@ import { assertValid, reqString } from '../validate';
  * Every mutation writes an audit row (golden rule 6).
  */
 
-function member(ctx: Ctx) {
+export function member(ctx: Ctx) {
   if (!ctx?.tenantId || !ctx?.userId || ctx.userId === 'guest') throw err('UNAUTHENTICATED', 'Sign in first');
 }
 
@@ -74,7 +74,7 @@ const MODULE_OF: Record<string, string> = {
   purchaseOrder: 'purchasing', requisition: 'purchasing', supplier: 'purchasing', bill: 'purchasing', rfq: 'purchasing', goodsReceipt: 'purchasing',
   journalEntry: 'finance', account: 'finance', period: 'finance',
 };
-const moduleOf = (entity: string) => MODULE_OF[entity] || (entity.includes('.') ? entity.split('.')[0] : 'settings');
+export const moduleOf = (entity: string) => MODULE_OF[entity] || (entity.includes('.') ? entity.split('.')[0] : 'settings');
 function forRecord(store: Store, ctx: Ctx, input: any) {
   member(ctx);
   const id = reqString(input?.id, 'id', 'Record');
